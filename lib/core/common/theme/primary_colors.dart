@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class PrimaryColors {
-  static Color get onboardingButtonColor => Color(0xff12CCB7);
+  static Color get darkGreenColor => Color(0xff12CCB7);
+  static Color get greyBlackColor => Color(0xff2A2A2A);
   //
   static Color get primary => const Color(0xFFFF0F7B);
   static Color get secondary => const Color(0xFFF89B29);

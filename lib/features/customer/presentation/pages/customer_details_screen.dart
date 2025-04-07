@@ -1,3 +1,4 @@
+import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
@@ -77,11 +78,8 @@ class CustomerDetailsScreen extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(
-              Icons.person_outline,
-              size: 20,
-              color: Color(0xff2A2A2A),
-            ),
+            Icon(Icons.person_outline,
+                size: 20, color: PrimaryColors.greyBlackColor),
             SizedBox(width: 8),
             Expanded(
               child: TextFieldWidget(
@@ -95,11 +93,8 @@ class CustomerDetailsScreen extends StatelessWidget {
         const Gap(20),
         Row(
           children: [
-            Icon(
-              Icons.person_outline,
-              size: 20,
-              color: Color(0xff2A2A2A),
-            ),
+            Icon(Icons.person_outline,
+                size: 20, color: PrimaryColors.greyBlackColor),
             SizedBox(width: 8),
             Expanded(
               child: TextFieldWidget(
@@ -113,11 +108,8 @@ class CustomerDetailsScreen extends StatelessWidget {
         const Gap(20),
         Row(
           children: [
-            Icon(
-              Icons.email_outlined,
-              size: 20,
-              color: Color(0xff2A2A2A),
-            ),
+            Icon(Icons.email_outlined,
+                size: 20, color: PrimaryColors.greyBlackColor),
             SizedBox(width: 8),
             Expanded(
               child: TextFieldWidget(
@@ -131,11 +123,8 @@ class CustomerDetailsScreen extends StatelessWidget {
         const Gap(20),
         Row(
           children: [
-            Icon(
-              Icons.phone_outlined,
-              size: 20,
-              color: Color(0xff2A2A2A),
-            ),
+            Icon(Icons.phone_outlined,
+                size: 20, color: PrimaryColors.greyBlackColor),
             SizedBox(width: 8),
             Expanded(
               child: TextFieldWidget(
@@ -149,11 +138,8 @@ class CustomerDetailsScreen extends StatelessWidget {
         const Gap(20),
         Row(
           children: [
-            Icon(
-              Icons.lock_open_outlined,
-              size: 20,
-              color: Color(0xff2A2A2A),
-            ),
+            Icon(Icons.lock_open_outlined,
+                size: 20, color: PrimaryColors.greyBlackColor),
             SizedBox(width: 8),
             Expanded(
               child: TextFieldWidget(
@@ -197,11 +183,8 @@ class CustomerDetailsScreen extends StatelessWidget {
         const Gap(20),
         Row(
           children: [
-            Icon(
-              Icons.notes_outlined,
-              size: 20,
-              color: Color(0xff2A2A2A),
-            ),
+            Icon(Icons.notes_outlined,
+                size: 20, color: PrimaryColors.greyBlackColor),
             SizedBox(width: 8),
             Expanded(
               child: TextFieldWidget(
@@ -219,7 +202,7 @@ class CustomerDetailsScreen extends StatelessWidget {
               alignment: Alignment.centerLeft,
               scale: 0.8,
               child: Checkbox(
-                activeColor: Color(0xff0ff12CCB7),
+                activeColor: PrimaryColors.darkGreenColor,
                 value: true,
                 onChanged: (value) {},
               ),
@@ -239,7 +222,7 @@ class CustomerDetailsScreen extends StatelessWidget {
                       text: "terms and conditions and privacy policy",
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontSize: 14,
-                            color: Color(0xff12CCB7),
+                            color: PrimaryColors.darkGreenColor,
                           ),
                     ),
                   ],
@@ -255,7 +238,7 @@ class CustomerDetailsScreen extends StatelessWidget {
               alignment: Alignment.centerLeft,
               scale: 0.8,
               child: Checkbox(
-                activeColor: Color(0xff0ff12CCB7),
+                activeColor: PrimaryColors.darkGreenColor,
                 value: true,
                 onChanged: (value) {},
               ),
@@ -287,7 +270,7 @@ class CustomerDetailsScreen extends StatelessWidget {
         const Gap(30),
         ButtonWidget(
           borderRadius: 31,
-          color: Color(0xff12CCB7),
+          color: PrimaryColors.darkGreenColor,
           label: "Next",
           onTap: () {},
         ),

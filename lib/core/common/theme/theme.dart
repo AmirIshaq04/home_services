@@ -1,6 +1,7 @@
 import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
 import 'package:beatask_flutter/core/common/strings/strings.dart';
 import 'package:beatask_flutter/core/services/storage/storage.dart';
+import 'package:beatask_flutter/gen/fonts.gen.dart';
 import 'package:flutter/material.dart';
 
 //import 'package:get_started_boilerplate/gen/fonts.gen.dart';
@@ -9,7 +10,7 @@ import 'primary_colors.dart';
 import 'text_themes.dart';
 
 abstract class ThemeOptions {
-  //static String get font => FontFamily.poppins;
+static String get font => FontFamily.segoeUI;
 }
 
 class ThemeHelper {
@@ -49,7 +50,7 @@ class ThemeHelper {
   static ThemeData themeData(ColorScheme colorScheme, Color focusColor) {
     return ThemeData(
       visualDensity: VisualDensity.standard,
-      // fontFamily: ThemeOptions.font,
+       fontFamily: ThemeOptions.font,
       colorScheme: colorScheme,
       canvasColor: colorScheme.surface,
       scaffoldBackgroundColor: colorScheme.surface,
