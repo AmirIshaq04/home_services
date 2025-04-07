@@ -1,0 +1,95 @@
+import 'package:beatask_flutter/core/services/log/log.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/account_type/account_type.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/login/login_screen.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_screen.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_success.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/register/sign_up_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/customer_details_screen.dart';
+import 'package:beatask_flutter/features/onboarding/presentation/pages/onboarding/onboarding_screen.dart';
+import 'package:flutter/material.dart';
+
+abstract class Routes {
+  ///--> define your routes here!
+  static const INITIAL = '/initial';
+  static const HOME = '/home';
+  static const ONBOARDING = '/onboarding';
+  static const LOGINSCREEN = '/loginscreen';
+  static const REGISTER = '/signup';
+  static const OTPVERIFICATION = '/otpverification';
+  static const OTPSUCCESS = '/otpsuccess';
+  static const ACCOUNTTYPE = '/accountType';
+  static const CUSTOMERDETAILSSCREEN = '/customerDetailsScreen';
+}
+
+abstract class RouteServices {
+  const RouteServices._();
+  //static const STARTING_POINT = Routes.CANDIDATE_SETTING;
+
+  ///--> Add your application routes here!
+  static Map<String, Widget Function(BuildContext context)> routes = {
+    // Routes.INITIAL: (context) => const InitialPage(),
+    Routes.ONBOARDING: (context) => const OnboardingScreen(),
+    Routes.LOGINSCREEN: (context) => const LoginScreen(),
+    Routes.REGISTER: (context) => const SignUpScreen(),
+    Routes.OTPVERIFICATION: (context) => const OtpScreen(),
+    Routes.OTPSUCCESS: (context) => const OtpSuccess(),
+    Routes.ACCOUNTTYPE: (context) => const AccountType(),
+    Routes.CUSTOMERDETAILSSCREEN: (context) => CustomerDetailsScreen(),
+  };
+
+  //  add routing animation here!!
+  static PageRoute onGenerateRoute(RouteSettings settings) {
+    return MaterialPageRoute(
+      builder: (context) {
+        // if (settings.name == Routes.OTP) {
+        //   if (settings.arguments != null) {
+        //     final arg = settings.arguments as Map<String, dynamic>;
+        //     kLog(arg.toString());
+        //     return OtpScreen(
+        //       user: User.fromJson(arg["user"]),
+        //       isCompany: arg["isCompany"],
+        //     );
+        //   }
+        // }
+        // if (settings.name == Routes.NEW_PASSWORD) {
+        //   if (settings.arguments != null) {
+        //     final arg = settings.arguments as Map<String, dynamic>;
+        //     return NewPasswordScreen(
+        //       token: arg["token"],
+        //     );
+        //   }
+        // }
+
+        // if (settings.name == Routes.FORGOT_PASSWORD_OTP) {
+        //   if (settings.arguments != null) {
+        //     final arg = settings.arguments as Map<String, dynamic>;
+        //     return ForgotPasswordOtpScreen(
+        //       user: User.fromJson(arg["user"]),
+        //     );
+        //   }
+        // }
+        // if (settings.name == Routes.CANDIDATE_SETTING_EMAIL_OTP) {
+        //   if (settings.arguments != null) {
+        //     final arg = settings.arguments as Map<String, dynamic>;
+        //     kLog(arg.toString());
+        //     return EmailOtpVerification(
+        //       email: arg['email'],
+        //     );
+        //   }
+        // }
+        // if (settings.name == Routes.LOGIN) {
+        //   if (settings.arguments != null) {
+        //     final arg = settings.arguments as Map<String, dynamic>;
+        //     return LoginScreen(
+        //       isCompany: arg["isCompany"],
+        //     );
+        //   }
+        //   return const LoginScreen();
+        // }
+        return RouteServices.routes[settings.name] == null
+            ? Container()
+            : RouteServices.routes[settings.name]!(context);
+      },
+    );
+  }
+}

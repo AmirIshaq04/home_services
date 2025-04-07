@@ -1,0 +1,71 @@
+import 'package:beatask_flutter/core/services/http/base_http.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:get_it/get_it.dart';
+
+final sl = GetIt.instance;
+Future<void> initializeDependencies() async {
+  //external
+  await BaseHttp.initializeAPIServices();
+  sl.registerSingleton(baseHttp);
+
+  // //data sources
+  // sl.registerLazySingleton<AuthDatasource>(() => AuthDatasource(sl()));
+  // sl.registerLazySingleton<CandidateSettingDatasource>(
+  //     () => CandidateSettingDatasource(sl()));
+  // sl.registerLazySingleton<CompanyFeedDatasource>(
+  //     () => CompanyFeedDatasource(sl()));
+
+  // //repositories
+  // sl.registerLazySingleton<AuthRepository>(() => AuthRepositoriesImpl(sl()));
+  // sl.registerLazySingleton<CandidateSettingRepository>(
+  //     () => CandidateSettingRepositoriesImpl(sl()));
+  // sl.registerLazySingleton<CompanyFeedRepository>(
+  //     () => CompanyFeedRepositoriesImpl(sl()));
+
+  // //use case
+  // sl.registerLazySingleton(() => CandidateRegisterUsecase(sl()));
+  // sl.registerLazySingleton(() => CompanyRegisterUsecase(sl()));
+  // sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
+  // sl.registerLazySingleton(() => LoginUsecase(sl()));
+  // sl.registerLazySingleton(() => CandidateSettingUseCase(sl()));
+  // sl.registerLazySingleton(() => VerifyOtpEmailUpdateUseCase(sl()));
+  // sl.registerLazySingleton(() => ChangePasswordUseCase(sl()));
+  // sl.registerLazySingleton(() => ChangeUserNameUseCase(sl()));
+  // sl.registerLazySingleton(() => ForgotPasswordUseCase(sl()));
+  // sl.registerLazySingleton(() => ResendOtpUseCase(sl()));
+  // sl.registerLazySingleton(() => IndustriesUseCase(sl()));
+  // sl.registerFactory(() => DesignationUseCase(sl()));
+  // sl.registerLazySingleton(() => ComapanyJobsUsecase(sl()));
+
+  // //bloc
+  sl.registerFactory(() => AuthCubit());
+  sl.registerFactory(() => AccountTypeCubit());
+  // sl.registerFactory(() => BorderRadiusCubit());
+  // sl.registerFactory(() => InboxCubit());
+  // sl.registerFactory(() => ProfileCubit());
+  // sl.registerFactory(() => CandidateProfileCubit());
+  // sl.registerFactory(() => PinFaceAuthCubit());
+  // sl.registerFactory(() => ForgotPasswordCubit(sl()));
+  // sl.registerFactory(() => AuthCubit(sl()));
+  // sl.registerFactory(() => FindTalentBotCubit());
+
+  // //register
+  // sl.registerFactory(() => CandidateRegisterCubit(sl()));
+  // sl.registerFactory(() => OtpCubit(sl()));
+  // sl.registerFactory(() => CompanyRegisterCubit(sl(), sl(), sl()));
+  // sl.registerFactory(() => LoginCubit(sl()));
+
+  // //setting... SettingsCubit
+  // sl.registerFactory(() => CandidateSettingCubit(sl()));
+  // sl.registerFactory(() => OtpVerifyEmailCubit(sl()));
+  // sl.registerFactory(() => ChangePasswordCubit(sl()));
+  // sl.registerFactory(() => ChangeUserNameCubit(sl()));
+  // sl.registerFactory(() => SettingsCubit());
+
+  // //company_side
+  // sl.registerFactory(() => AvailableCandidatesCubit());
+  // sl.registerFactory(() => FilterCubit());
+  // sl.registerFactory(() => JobsCubit(sl()));
+  // sl.registerFactory(() => FeedCubit());
+}

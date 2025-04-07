@@ -1,0 +1,7 @@
+abstract class StorageKeys {
+  static const String themeKey = "theme";
+  static const String user = "user";
+  static const String savedPin = 'saved_pin';
+  static const String notificationValue = 'notification_value';
+  static const String rememberMe = 'rememberMe';
+}

@@ -1,0 +1,259 @@
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+
+import 'package:beatask_flutter/core/common/theme/border_radius.dart';
+import 'package:beatask_flutter/core/utils/extensions.dart';
+import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/widgets/button.dart';
+import 'package:beatask_flutter/features/widgets/textfield_widget.dart';
+import 'package:beatask_flutter/gen/assets.gen.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+
+class SignUpScreen extends StatelessWidget {
+  const SignUpScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _header(context),
+              const Gap(30),
+              _body(context),
+              const Gap(10),
+              //  _footer(context),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _header(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: context.height * 0.32,
+      child: ImageView(
+        Assets.images.userProfile.loginHeader.path,
+        fit: BoxFit.cover,
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Signup",
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: Color(0xff181818),
+                fontSize: 30,
+              ),
+        ),
+        const Gap(10),
+        Row(
+          children: [
+            Icon(
+              Icons.email_outlined,
+              size: 20,
+              color: Color(0xff2A2A2A),
+            ),
+            SizedBox(width: 8),
+            Expanded(
+              child: TextFieldWidget(
+                keyboardType: TextInputType.emailAddress,
+                hint: "Email Address",
+              ),
+            ),
+          ],
+        ),
+        const Gap(20),
+        Row(
+          children: [
+            Icon(
+              Icons.lock_outline_rounded,
+              size: 20,
+              color: Color(0xff2A2A2A),
+            ),
+            SizedBox(width: 8),
+            Expanded(
+              child: TextFieldWidget(
+                keyboardType: TextInputType.text,
+                postfixIcon: Icon(
+                  Icons.visibility,
+                  color: Color(0xffB8B8B8),
+                ),
+                hint: "Password",
+              ),
+            ),
+          ],
+        ),
+        const Gap(10),
+        Text(
+          "Atleast 8 Characters with combination Special Characters.",
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Color(0xffB8B8B8),
+                fontSize: 10,
+              ),
+        ).padding(
+          EdgeInsets.only(left: 25),
+        ),
+        const Gap(30),
+        RichText(
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text:
+                    "By continuing to use Beatask, you agree with the Beatask's ",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: Color(0xff5A5A5A),
+                    ),
+              ),
+              TextSpan(
+                text: "Terms ",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: Colors.black,
+                      decoration: TextDecoration.underline,
+                      decorationThickness: 1,
+                      decorationColor: Colors.black,
+                      decorationStyle: TextDecorationStyle.solid,
+                    ),
+              ),
+              TextSpan(
+                text: "and ",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: Color(0xff5A5A5A),
+                    ),
+              ),
+              TextSpan(
+                text: "Privacy Notice.",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: Colors.black,
+                      decoration: TextDecoration.underline,
+                      decorationThickness: 1,
+                      decorationColor: Colors.black,
+                      decorationStyle: TextDecorationStyle.solid,
+                    ),
+              ),
+            ],
+          ),
+        ),
+        const Gap(50),
+        Column(
+          children: [
+            ButtonWidget(
+              label: "Signup",
+              color: Color(0xff12CCB7),
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontSize: 15,
+                  ),
+              onTap: () {
+                navigationService.to(name: Routes.OTPVERIFICATION);
+              },
+              borderRadius: 31,
+            ),
+            const Gap(20),
+            RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: "Already have an account? ",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: 14,
+                          color: Color(0xff1E1E1E),
+                        ),
+                  ),
+                  TextSpan(
+                    text: "Login",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: 14,
+                          color: Color(0xff12CCB7),
+                        ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    ).padding(
+      EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+    );
+  }
+
+  Widget _footer(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Divider(
+                color: Color(0xffB8B8B8),
+                thickness: 1,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text("Or",
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontSize: 14,
+                        color: Color(0xffB8B8B8),
+                      )),
+            ),
+            Expanded(
+              child: Divider(
+                color: Color(0xffB8B8B8),
+                thickness: 1,
+              ),
+            ),
+          ],
+        ),
+        const Gap(10),
+        ButtonWidget(
+          label: "Continue as a Guest",
+          color: Color(0xff053138),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontSize: 15,
+              ),
+          borderRadius: 31,
+          onTap: () {},
+        ),
+        const Gap(15),
+        RichText(
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: "Don’t have an account? ",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: Color(0xff1E1E1E),
+                    ),
+              ),
+              TextSpan(
+                text: "Sign Up",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: Color(0xff12CCB7),
+                    ),
+              )
+            ],
+          ),
+        ),
+      ],
+    ).padding(
+      EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+    );
+  }
+}
