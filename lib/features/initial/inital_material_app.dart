@@ -15,7 +15,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 
 class InitialMaterialApp extends StatelessWidget {
   InitialMaterialApp({super.key});
-  final GetStorage _storage = GetStorage(); // Initialize storage
+  final GetStorage _storage = GetStorage();
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,8 @@ class InitialMaterialApp extends StatelessWidget {
         localizationsDelegates: context.localizationDelegates,
         supportedLocales: context.supportedLocales,
         locale: context.locale,
-        themeMode: ThemeHelper.getTheme(),
+        themeMode: 
+        ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
         home: SplashScreen(),

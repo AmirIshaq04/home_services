@@ -3,6 +3,13 @@ import 'package:flutter/material.dart';
 class PrimaryColors {
   static Color get darkGreenColor => Color(0xff12CCB7);
   static Color get greyBlackColor => Color(0xff2A2A2A);
+  static Color get lightBlack => Color(0xffB8B8B8);
+  static Color get darkBlack => Color(0xff181818);
+  static Color get lightRed => Color(0xffFF9890);
+  static Color get dimBlack => Color(0xffE8E8E8);
+  static Color get documentscontainerColor => Color(0xffF9F9F9);
+  static Color get whiteColor => Color(0xffFFFFFF);
+  static Color get dimGrey => Color(0xffB8B8B8);
   //
   static Color get primary => const Color(0xFFFF0F7B);
   static Color get secondary => const Color(0xFFF89B29);

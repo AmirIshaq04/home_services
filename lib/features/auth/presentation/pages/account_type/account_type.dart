@@ -100,7 +100,8 @@ class AccountType extends StatelessWidget {
                 navigationService.replaceAll(
                     name: Routes.CUSTOMERDETAILSSCREEN);
               } else if (state.selected == SelectedAccountType.professional) {
-                //navigationService.replaceAll(name: Routes.REGISTER);
+                navigationService.replaceAll(
+                    name: Routes.PROFESSIONALDETAILSSCREEN);
               }
             },
           ).padding(

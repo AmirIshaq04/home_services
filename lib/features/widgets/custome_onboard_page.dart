@@ -1,13 +1,9 @@
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
-import 'package:beatask_flutter/core/utils/extensions.dart';
+
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
-import 'package:beatask_flutter/features/widgets/custom_onboard_button.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-
 class CustomeOnboardPage extends StatelessWidget {
   final String backgroundImage;
   final String text;

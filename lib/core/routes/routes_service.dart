@@ -4,8 +4,13 @@ import 'package:beatask_flutter/features/auth/presentation/pages/login/login_scr
 import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_screen.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_success.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/register/sign_up_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/background_check.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_details_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_otp.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
 import 'package:beatask_flutter/features/onboarding/presentation/pages/onboarding/onboarding_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/upload_documents.dart';
 import 'package:flutter/material.dart';
 
 abstract class Routes {
@@ -19,6 +24,11 @@ abstract class Routes {
   static const OTPSUCCESS = '/otpsuccess';
   static const ACCOUNTTYPE = '/accountType';
   static const CUSTOMERDETAILSSCREEN = '/customerDetailsScreen';
+  static const CUSTOMERREGISTERATIONSUCCESS = '/customerRegisterationSuccess';
+  static const CUSTOMERREGISTERATIONOTP = 'customerRegisterationOtp';
+  static const BACKGROUNDCHECK = 'backgrounCheck';
+  static const PROFESSIONALDETAILSSCREEN = 'professionalProfileRegisteration';
+  static const UPLOADDOCUMENTS = 'uploadDocuments';
 }
 
 abstract class RouteServices {
@@ -35,6 +45,12 @@ abstract class RouteServices {
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
     Routes.ACCOUNTTYPE: (context) => const AccountType(),
     Routes.CUSTOMERDETAILSSCREEN: (context) => CustomerDetailsScreen(),
+    Routes.CUSTOMERREGISTERATIONSUCCESS: (context) =>
+        CustomerRegisterationSuccess(),
+    Routes.CUSTOMERREGISTERATIONOTP: (context) => CustomerRegisterationOtp(),
+    Routes.BACKGROUNDCHECK: (context) => BackgroundCheck(),
+    Routes.PROFESSIONALDETAILSSCREEN: (context) => ProfessionalDetailsScreen(),
+    Routes.UPLOADDOCUMENTS: (context) => UploadDocuments(),
   };
 
   //  add routing animation here!!

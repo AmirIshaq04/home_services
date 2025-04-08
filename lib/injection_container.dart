@@ -1,6 +1,7 @@
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:beatask_flutter/features/professional/presentation/bloc/upload_documents/upload_documents_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 final sl = GetIt.instance;
@@ -41,6 +42,7 @@ Future<void> initializeDependencies() async {
   // //bloc
   sl.registerFactory(() => AuthCubit());
   sl.registerFactory(() => AccountTypeCubit());
+  sl.registerFactory(() => UploadDocumentsCubit());
   // sl.registerFactory(() => BorderRadiusCubit());
   // sl.registerFactory(() => InboxCubit());
   // sl.registerFactory(() => ProfileCubit());
