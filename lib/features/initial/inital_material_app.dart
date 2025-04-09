@@ -6,6 +6,7 @@ import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/initial/inital_page.dart';
 import 'package:beatask_flutter/features/initial/providers.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/home_screen_professional.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,8 +32,7 @@ class InitialMaterialApp extends StatelessWidget {
         localizationsDelegates: context.localizationDelegates,
         supportedLocales: context.supportedLocales,
         locale: context.locale,
-        themeMode: 
-        ThemeHelper.getTheme(),
+        themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
         home: SplashScreen(),
@@ -41,7 +41,7 @@ class InitialMaterialApp extends StatelessWidget {
         //const CompanyHomeScreen(),
         //const InitialPage(),
         builder: (context, widget) {
-        //  print('user at start${_storage.read(StorageKeys.user)}');
+          //  print('user at start${_storage.read(StorageKeys.user)}');
           final mediaQuery = MediaQuery.of(context);
           const maxTextScaleFactor = 0.98;
           final constrainedTextScaleFactor =

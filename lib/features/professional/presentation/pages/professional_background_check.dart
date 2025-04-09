@@ -1,3 +1,5 @@
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/features/widgets/success_widget.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +31,9 @@ class ProfessionalBackgroundCheck extends StatelessWidget {
       body: SuccessWidget(
           haederText: "Background Check",
           text: "Your account is now fully active.",
-          onTap: () {},
+          onTap: () {
+            navigationService.to(name: Routes.HOMESCREENPROFESSIONAL);
+          },
           buttonText: "Go to Home Page"),
     );
   }

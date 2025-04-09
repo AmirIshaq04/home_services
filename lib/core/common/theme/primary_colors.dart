@@ -10,6 +10,11 @@ class PrimaryColors {
   static Color get documentscontainerColor => Color(0xffF9F9F9);
   static Color get whiteColor => Color(0xffFFFFFF);
   static Color get dimGrey => Color(0xffB8B8B8);
+  static Color get darkPurple => Color(0xff053138);
+  static Color get lightPurpleColor => Color(0xff667085);
+  static Color get servicesHomeColor => const Color(0xff5A5A5A);
+  static Color get starColor => const Color(0xffFCD301);
+  static Color get favoriteColor => const Color(0xff242424);
   //
   static Color get primary => const Color(0xFFFF0F7B);
   static Color get secondary => const Color(0xFFF89B29);
@@ -63,7 +68,7 @@ class PrimaryColors {
   static Color get aiBasedTextColor => const Color(0xffBBBBBB);
   static Color get completeProfileColor => const Color(0xff5192EF);
   static Color get lightDark => const Color(0xff666464);
-  static Color get jobRadarReportIconColor => const Color(0xff5A5A5A);
+
   static Color get dividerColor => const Color(0xff3A3A3A);
   static Color get searchtextColor => const Color(0xff494949);
   static Color get jobLocationColor => const Color(0xff767676);

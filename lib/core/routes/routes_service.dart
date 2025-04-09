@@ -10,6 +10,7 @@ import 'package:beatask_flutter/features/customer/presentation/pages/customer_de
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_otp.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
 import 'package:beatask_flutter/features/onboarding/presentation/pages/onboarding/onboarding_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/home_screen_professional.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
@@ -36,6 +37,7 @@ abstract class Routes {
       'professionalRegisterationSuccess';
   static const PROFESSIONALBACKGROUNDCHECK = 'professionalBackgroundCheck';
   static const FORGOTPASSWORD = 'forgotPassword';
+  static const HOMESCREENPROFESSIONAL = 'homeScreenProfessional';
 }
 
 abstract class RouteServices {
@@ -62,7 +64,8 @@ abstract class RouteServices {
         ProfessionalRegisterationSuccess(),
     Routes.PROFESSIONALBACKGROUNDCHECK: (context) =>
         ProfessionalBackgroundCheck(),
-        Routes.FORGOTPASSWORD:(context)=> ForgotPassword(),
+    Routes.FORGOTPASSWORD: (context) => ForgotPassword(),
+    Routes.HOMESCREENPROFESSIONAL:(context)=> HomeScreenProfessional(),
   };
 
   //  add routing animation here!!

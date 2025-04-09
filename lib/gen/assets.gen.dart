@@ -15,6 +15,10 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/main
   $AssetsImagesMainGen get main => const $AssetsImagesMainGen();
 
+  /// Directory path: assets/images/professional
+  $AssetsImagesProfessionalGen get professional =>
+      const $AssetsImagesProfessionalGen();
+
   /// Directory path: assets/images/user_profile
   $AssetsImagesUserProfileGen get userProfile =>
       const $AssetsImagesUserProfileGen();
@@ -59,6 +63,55 @@ class $AssetsImagesMainGen {
     one,
     splashText,
     two,
+  ];
+}
+
+class $AssetsImagesProfessionalGen {
+  const $AssetsImagesProfessionalGen();
+
+  /// File path: assets/images/professional/image_1.png
+  AssetGenImage get image1 =>
+      const AssetGenImage('assets/images/professional/image_1.png');
+
+  /// File path: assets/images/professional/image_2.png
+  AssetGenImage get image2 =>
+      const AssetGenImage('assets/images/professional/image_2.png');
+
+  /// File path: assets/images/professional/image_3.png
+  AssetGenImage get image3 =>
+      const AssetGenImage('assets/images/professional/image_3.png');
+
+  /// File path: assets/images/professional/image_4.png
+  AssetGenImage get image4 =>
+      const AssetGenImage('assets/images/professional/image_4.png');
+
+  /// File path: assets/images/professional/image_5.png
+  AssetGenImage get image5 =>
+      const AssetGenImage('assets/images/professional/image_5.png');
+
+  /// File path: assets/images/professional/image_6.png
+  AssetGenImage get image6 =>
+      const AssetGenImage('assets/images/professional/image_6.png');
+
+  /// File path: assets/images/professional/professional_profile_p.png
+  AssetGenImage get professionalProfileP => const AssetGenImage(
+    'assets/images/professional/professional_profile_p.png',
+  );
+
+  /// File path: assets/images/professional/providers_image.png
+  AssetGenImage get providersImage =>
+      const AssetGenImage('assets/images/professional/providers_image.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    image1,
+    image2,
+    image3,
+    image4,
+    image5,
+    image6,
+    professionalProfileP,
+    providersImage,
   ];
 }
 
