@@ -41,7 +41,7 @@ class InitialMaterialApp extends StatelessWidget {
         //const CompanyHomeScreen(),
         //const InitialPage(),
         builder: (context, widget) {
-          print('user at start${_storage.read(StorageKeys.user)}');
+        //  print('user at start${_storage.read(StorageKeys.user)}');
           final mediaQuery = MediaQuery.of(context);
           const maxTextScaleFactor = 0.98;
           final constrainedTextScaleFactor =
