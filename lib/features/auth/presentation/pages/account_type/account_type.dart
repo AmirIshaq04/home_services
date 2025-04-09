@@ -29,7 +29,7 @@ class AccountType extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ImageView(
-          Assets.images.userProfile.loginHeader.path,
+          Assets.images.main.forgotPasswordHeader.path,
           width: double.infinity,
           height: context.height * 0.32,
           fit: BoxFit.cover,

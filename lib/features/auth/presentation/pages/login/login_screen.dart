@@ -119,12 +119,17 @@ class LoginScreen extends StatelessWidget {
             ),
             Row(
               children: [
-                Text(
-                  "Forgot Password",
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Color(0xff12CCB7),
-                        fontSize: 14,
-                      ),
+                InkWell(
+                  onTap: () {
+                    navigationService.to(name: Routes.FORGOTPASSWORD);
+                  },
+                  child: Text(
+                    "Forgot Password",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Color(0xff12CCB7),
+                          fontSize: 14,
+                        ),
+                  ),
                 ),
               ],
             ),

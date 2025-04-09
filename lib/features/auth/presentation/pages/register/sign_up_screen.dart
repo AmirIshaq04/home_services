@@ -1,15 +1,12 @@
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/widgets/button.dart';
 import 'package:beatask_flutter/features/widgets/textfield_widget.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class SignUpScreen extends StatelessWidget {
@@ -41,7 +38,7 @@ class SignUpScreen extends StatelessWidget {
       width: double.infinity,
       height: context.height * 0.32,
       child: ImageView(
-        Assets.images.userProfile.loginHeader.path,
+        Assets.images.main.logoSignUp.path,
         fit: BoxFit.cover,
       ),
     );

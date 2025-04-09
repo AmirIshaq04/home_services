@@ -18,7 +18,6 @@ class UploadDocumentsCubit extends Cubit<UploadDocumentsState> {
     final newControllers =
         Map<String, TextEditingController>.from(state.controllers);
 
-    // Only create new controllers if they don't exist
     for (final field in fields) {
       if (!newControllers.containsKey(field.key)) {
         newControllers[field.key] = TextEditingController();

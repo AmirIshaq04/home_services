@@ -23,7 +23,7 @@ class OtpScreen extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         children: [
-          ImageView(Assets.images.userProfile.loginHeader.path),
+          ImageView(Assets.images.main.forgotPasswordHeader.path),
           Gap(70),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

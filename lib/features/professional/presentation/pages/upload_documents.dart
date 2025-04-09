@@ -1,5 +1,7 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/features/professional/data/models/upload_documents_model.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/upload_documents/upload_documents_cubit.dart';
@@ -238,7 +240,10 @@ class _UploadDocumentsState extends State<UploadDocuments> {
             borderRadius: 31,
             color: PrimaryColors.darkGreenColor,
             label: "Next",
-            onTap: () {},
+            onTap: () {
+              navigationService.to(
+                  name: Routes.PROFESSIONALREGISTERATIONSUCCESS);
+            },
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/account_type/account_type.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/forgot_password.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_screen.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_success.dart';
@@ -9,7 +10,9 @@ import 'package:beatask_flutter/features/customer/presentation/pages/customer_de
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_otp.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
 import 'package:beatask_flutter/features/onboarding/presentation/pages/onboarding/onboarding_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/upload_documents.dart';
 import 'package:flutter/material.dart';
 
@@ -29,6 +32,10 @@ abstract class Routes {
   static const BACKGROUNDCHECK = 'backgrounCheck';
   static const PROFESSIONALDETAILSSCREEN = 'professionalProfileRegisteration';
   static const UPLOADDOCUMENTS = 'uploadDocuments';
+  static const PROFESSIONALREGISTERATIONSUCCESS =
+      'professionalRegisterationSuccess';
+  static const PROFESSIONALBACKGROUNDCHECK = 'professionalBackgroundCheck';
+  static const FORGOTPASSWORD = 'forgotPassword';
 }
 
 abstract class RouteServices {
@@ -51,6 +58,11 @@ abstract class RouteServices {
     Routes.BACKGROUNDCHECK: (context) => BackgroundCheck(),
     Routes.PROFESSIONALDETAILSSCREEN: (context) => ProfessionalDetailsScreen(),
     Routes.UPLOADDOCUMENTS: (context) => UploadDocuments(),
+    Routes.PROFESSIONALREGISTERATIONSUCCESS: (context) =>
+        ProfessionalRegisterationSuccess(),
+    Routes.PROFESSIONALBACKGROUNDCHECK: (context) =>
+        ProfessionalBackgroundCheck(),
+        Routes.FORGOTPASSWORD:(context)=> ForgotPassword(),
   };
 
   //  add routing animation here!!
