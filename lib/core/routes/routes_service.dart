@@ -9,8 +9,10 @@ import 'package:beatask_flutter/features/customer/presentation/pages/background_
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_details_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_otp.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/search_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/serach_results_screen.dart';
 import 'package:beatask_flutter/features/onboarding/presentation/pages/onboarding/onboarding_screen.dart';
-import 'package:beatask_flutter/features/professional/presentation/pages/home_screen_professional.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home_screen_customer.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
@@ -37,7 +39,9 @@ abstract class Routes {
       'professionalRegisterationSuccess';
   static const PROFESSIONALBACKGROUNDCHECK = 'professionalBackgroundCheck';
   static const FORGOTPASSWORD = 'forgotPassword';
-  static const HOMESCREENPROFESSIONAL = 'homeScreenProfessional';
+  static const HOMESCREENCUSTOMER = 'homeScreenCustomer';
+  static const SEARCHSCREEN = 'searchScreen';
+  static const SEARCHRESULTSSCREEN = 'searchResultsScreen';
 }
 
 abstract class RouteServices {
@@ -65,13 +69,24 @@ abstract class RouteServices {
     Routes.PROFESSIONALBACKGROUNDCHECK: (context) =>
         ProfessionalBackgroundCheck(),
     Routes.FORGOTPASSWORD: (context) => ForgotPassword(),
-    Routes.HOMESCREENPROFESSIONAL:(context)=> HomeScreenProfessional(),
+    Routes.HOMESCREENCUSTOMER: (context) => HomeScreenCustomer(),
+    Routes.SEARCHSCREEN: (context) => SearchScreen(),
+    //Routes.SEARCHRESULTSSCREEN: (context) => SerachResultsScreen(),
   };
 
   //  add routing animation here!!
   static PageRoute onGenerateRoute(RouteSettings settings) {
     return MaterialPageRoute(
       builder: (context) {
+        if (settings.name == Routes.SEARCHRESULTSSCREEN) {
+          final args = settings.arguments as Map<String, dynamic>;
+          return SerachResultsScreen(selectedText: args["selectedText"]);
+        }
+        // if (settings.name == Routes.SEARCHRESULTSSCREEN) {
+        //   //final selectedText = settings.arguments as String;
+        //   final arg = settings.arguments as Map<String, dynamic>;
+        //   return SerachResultsScreen(selectedText: arg["selectedText"]);
+        // }
         // if (settings.name == Routes.OTP) {
         //   if (settings.arguments != null) {
         //     final arg = settings.arguments as Map<String, dynamic>;

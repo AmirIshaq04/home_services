@@ -125,6 +125,9 @@ class $AssetsImagesUserProfileGen {
   /// File path: assets/images/user_profile/customer_bag.svg
   String get customerBag => 'assets/images/user_profile/customer_bag.svg';
 
+  /// File path: assets/images/user_profile/fillter.svg
+  String get fillter => 'assets/images/user_profile/fillter.svg';
+
   /// File path: assets/images/user_profile/login_header.png
   AssetGenImage get loginHeader =>
       const AssetGenImage('assets/images/user_profile/login_header.png');
@@ -144,15 +147,20 @@ class $AssetsImagesUserProfileGen {
   String get professionalHand =>
       'assets/images/user_profile/professional_hand.svg';
 
+  /// File path: assets/images/user_profile/sort.svg
+  String get sort => 'assets/images/user_profile/sort.svg';
+
   /// List of all assets
   List<dynamic> get values => [
     addPictureImage,
     customerBag,
+    fillter,
     loginHeader,
     loginHeaderImage,
     otpSuccess,
     otpSuccessP,
     professionalHand,
+    sort,
   ];
 }
 

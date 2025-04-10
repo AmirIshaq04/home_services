@@ -4,19 +4,31 @@ import 'package:flutter/material.dart';
 
 class SearchWidget extends StatelessWidget {
   final String hintText;
+  final Function()? onTap;
   final ValueChanged<String>? onChanged;
   final TextEditingController? controller;
+  final bool readOnly;
+  final IconData? icon;
+  final IconData? postfixIcon;
+  final Function()? postfixOnTap;
 
   const SearchWidget({
     super.key,
     required this.hintText,
     this.onChanged,
+    this.postfixIcon,
+    this.postfixOnTap,
+    this.onTap,
+    this.icon,
+    this.readOnly = false,
     this.controller,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      readOnly: readOnly,
+      onTap: onTap,
       style: TextStyle(color: PrimaryColors.darkBlack),
       cursorHeight: 18,
       cursorColor: PrimaryColors.lightBlack,
@@ -28,12 +40,20 @@ class SearchWidget extends StatelessWidget {
                 color: PrimaryColors.lightBlack,
                 fontSize: 15,
               ),
+          suffixIcon: InkWell(
+            onTap: postfixOnTap,
+            child: Icon(
+              postfixIcon,
+              color: PrimaryColors.darkBlack,
+              size: 18,
+            ),
+          ),
           prefixIcon: Padding(
             padding: const EdgeInsets.only(
               top: 5.0,
             ),
             child: Icon(
-              Icons.search,
+              icon,
               color: PrimaryColors.lightGray,
             ),
           ),
