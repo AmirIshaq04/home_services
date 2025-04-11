@@ -163,6 +163,7 @@ class HomeScreenCustomer extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               child: Container(
                 decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: PrimaryColors.lightGray),
                 ),
                 child: Column(
@@ -180,108 +181,100 @@ class HomeScreenCustomer extends StatelessWidget {
                             bottom: 0,
                             left: 0,
                             right: 0,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(8),
-                                topRight: Radius.circular(8),
-                              ),
-                              child: Container(
-                                color: PrimaryColors.whiteColor,
-                                child: Column(
-                                  mainAxisSize:
-                                      MainAxisSize.min, // Add this line
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "Home Care",
+                            child: Container(
+                              color: PrimaryColors.whiteColor,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min, // Add this line
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Home Care",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                          color:
+                                              PrimaryColors.servicesHomeColor,
+                                          fontSize: 15,
+                                        ),
+                                  ),
+                                  const Gap(5),
+                                  SizedBox(
+                                    width: double.infinity,
+                                    child: Text(
+                                      "Top Home Services with experienced workers",
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleMedium
                                           ?.copyWith(
+                                            fontWeight: FontWeight.w300,
                                             color:
                                                 PrimaryColors.servicesHomeColor,
-                                            fontSize: 15,
+                                            fontSize: 12,
                                           ),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      softWrap: true,
                                     ),
-                                    const Gap(5),
-                                    SizedBox(
-                                      width: double.infinity,
-                                      child: Text(
-                                        "Top Home Services with experienced workers",
+                                  ),
+                                  const Gap(5),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "\$98",
                                         style: Theme.of(context)
                                             .textTheme
                                             .titleMedium
                                             ?.copyWith(
                                               fontWeight: FontWeight.w300,
-                                              color: PrimaryColors
-                                                  .servicesHomeColor,
-                                              fontSize: 12,
+                                              color:
+                                                  PrimaryColors.darkGreenColor,
+                                              fontSize: 18,
                                             ),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         softWrap: true,
                                       ),
-                                    ),
-                                    const Gap(5),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          "\$98",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleMedium
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.w300,
-                                                color: PrimaryColors
-                                                    .darkGreenColor,
-                                                fontSize: 18,
-                                              ),
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          softWrap: true,
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          color: Color.fromARGB(
+                                              255, 230, 236, 237),
+                                          borderRadius:
+                                              AppBorderRadius.BORDER_RADIUS_4,
+                                          border: Border.all(
+                                              color: PrimaryColors.darkPurple),
                                         ),
-                                        Container(
-                                          decoration: BoxDecoration(
-                                            color: Color.fromARGB(
-                                                255, 230, 236, 237),
-                                            borderRadius:
-                                                AppBorderRadius.BORDER_RADIUS_4,
-                                            border: Border.all(
-                                                color:
-                                                    PrimaryColors.darkPurple),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: 4,
+                                            right: 4,
+                                            bottom: 2,
+                                            top: 2,
                                           ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 4,
-                                              right: 4,
-                                              bottom: 2,
-                                              top: 2,
-                                            ),
-                                            child: Text(
-                                              "View",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleMedium
-                                                  ?.copyWith(
-                                                    fontSize: 10,
-                                                    color: PrimaryColors
-                                                        .darkPurple,
-                                                  ),
-                                            ),
+                                          child: Text(
+                                            "View",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleMedium
+                                                ?.copyWith(
+                                                  fontSize: 10,
+                                                  color:
+                                                      PrimaryColors.darkPurple,
+                                                ),
                                           ),
-                                        )
-                                      ],
-                                    ),
-                                  ],
-                                ).padding(
-                                  EdgeInsets.only(
-                                    left: 5,
-                                    right: 5,
-                                    top: 7,
-                                    bottom: 5, // Add bottom padding
+                                        ),
+                                      )
+                                    ],
                                   ),
+                                ],
+                              ).padding(
+                                EdgeInsets.only(
+                                  left: 5,
+                                  right: 5,
+                                  top: 7,
+                                  bottom: 5,
                                 ),
                               ),
                             ),
@@ -313,6 +306,7 @@ class HomeScreenCustomer extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               child: Container(
                 decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: PrimaryColors.lightGray),
                 ),
                 child: Column(
@@ -347,107 +341,99 @@ class HomeScreenCustomer extends StatelessWidget {
                             bottom: 0,
                             left: 0,
                             right: 0,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(8),
-                                topRight: Radius.circular(8),
-                              ),
-                              child: Container(
-                                color: PrimaryColors.whiteColor,
-                                child: Column(
-                                  mainAxisSize:
-                                      MainAxisSize.min, // Add this line
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "Andy Omena",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                            color:
-                                                PrimaryColors.servicesHomeColor,
-                                            fontSize: 15,
-                                          ),
-                                    ),
-                                    const Gap(5),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Icon(
-                                              Icons.star,
-                                              size: 15,
-                                              color: PrimaryColors.starColor,
-                                            ),
-                                            const Gap(5),
-                                            Text(
-                                              "4.6",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleMedium
-                                                  ?.copyWith(
-                                                    fontSize: 14,
-                                                    color: PrimaryColors
-                                                        .lightPurpleColor,
-                                                  ),
-                                            ),
-                                            const Gap(5),
-                                            Text(
-                                              "(20)",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                    fontSize: 12,
-                                                    color: PrimaryColors
-                                                        .lightPurpleColor,
-                                                  ),
-                                            ),
-                                          ],
+                            child: Container(
+                              color: PrimaryColors.whiteColor,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Andy Omena",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                          color:
+                                              PrimaryColors.servicesHomeColor,
+                                          fontSize: 15,
                                         ),
-                                        Container(
-                                          decoration: BoxDecoration(
-                                            color: Color.fromARGB(
-                                                255, 230, 236, 237),
-                                            borderRadius:
-                                                AppBorderRadius.BORDER_RADIUS_4,
-                                            border: Border.all(
-                                                color:
-                                                    PrimaryColors.darkPurple),
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 4,
-                                              right: 4,
-                                              bottom: 2,
-                                              top: 2,
-                                            ),
-                                            child: Text(
-                                              "View",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleMedium
-                                                  ?.copyWith(
-                                                    fontSize: 10,
-                                                    color: PrimaryColors
-                                                        .darkPurple,
-                                                  ),
-                                            ),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ],
-                                ).padding(
-                                  EdgeInsets.only(
-                                    left: 5,
-                                    right: 5,
-                                    top: 7,
-                                    bottom: 5,
                                   ),
+                                  const Gap(5),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            Icons.star,
+                                            size: 15,
+                                            color: PrimaryColors.starColor,
+                                          ),
+                                          const Gap(5),
+                                          Text(
+                                            "4.6",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleMedium
+                                                ?.copyWith(
+                                                  fontSize: 14,
+                                                  color: PrimaryColors
+                                                      .lightPurpleColor,
+                                                ),
+                                          ),
+                                          const Gap(5),
+                                          Text(
+                                            "(20)",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall
+                                                ?.copyWith(
+                                                  fontSize: 12,
+                                                  color: PrimaryColors
+                                                      .lightPurpleColor,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          color: Color.fromARGB(
+                                              255, 230, 236, 237),
+                                          borderRadius:
+                                              AppBorderRadius.BORDER_RADIUS_4,
+                                          border: Border.all(
+                                              color: PrimaryColors.darkPurple),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: 4,
+                                            right: 4,
+                                            bottom: 2,
+                                            top: 2,
+                                          ),
+                                          child: Text(
+                                            "View",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleMedium
+                                                ?.copyWith(
+                                                  fontSize: 10,
+                                                  color:
+                                                      PrimaryColors.darkPurple,
+                                                ),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ],
+                              ).padding(
+                                EdgeInsets.only(
+                                  left: 5,
+                                  right: 5,
+                                  top: 7,
+                                  bottom: 5,
                                 ),
                               ),
                             ),

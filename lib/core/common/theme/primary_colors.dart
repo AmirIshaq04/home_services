@@ -15,6 +15,16 @@ class PrimaryColors {
   static Color get servicesHomeColor => const Color(0xff5A5A5A);
   static Color get starColor => const Color(0xffFCD301);
   static Color get favoriteColor => const Color(0xff242424);
+  static Color get lightGreen => const Color(0xff43A048);
+  static Color get dimGreen => const Color(0xffE0FFDE);
+  static Color get bookingCardContainerColor => Color(0xffF9F9F9);
+  static Color get awaitingTextColor => Color(0xff058BFF);
+  static Color get awaitingContainerColor => Color(0xffD9E3FF);
+  static Color get unsuccessfulTextColor => Color(0xffF44336);
+  static Color get unsuccessfulContainerColor => Color(0xffFFDEDE);
+  static Color get selectPaymentTextColor => Color(0xff0C1320);
+  static Color get paymentFeeColor => Color(0xff777B8B);
+  static Color get navBarTextColor => Color(0xffD0D0D0);
   //
   static Color get primary => const Color(0xFFFF0F7B);
   static Color get secondary => const Color(0xFFF89B29);

@@ -9,10 +9,12 @@ import 'package:beatask_flutter/features/customer/presentation/pages/background_
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_details_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_otp.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/search_screen.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/serach_results_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/booking_payment_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/search_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/serach_results_screen.dart';
 import 'package:beatask_flutter/features/onboarding/presentation/pages/onboarding/onboarding_screen.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home_screen_customer.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
@@ -42,6 +44,8 @@ abstract class Routes {
   static const HOMESCREENCUSTOMER = 'homeScreenCustomer';
   static const SEARCHSCREEN = 'searchScreen';
   static const SEARCHRESULTSSCREEN = 'searchResultsScreen';
+  static const BOOKINGPAYMENTSCREEN = 'bookingPaymentScreen';
+  static const CUSTOMERNAVBAR = 'customerNavBar';
 }
 
 abstract class RouteServices {
@@ -71,6 +75,8 @@ abstract class RouteServices {
     Routes.FORGOTPASSWORD: (context) => ForgotPassword(),
     Routes.HOMESCREENCUSTOMER: (context) => HomeScreenCustomer(),
     Routes.SEARCHSCREEN: (context) => SearchScreen(),
+    Routes.CUSTOMERNAVBAR: (context) => CustomerNavbar(),
+    Routes.BOOKINGPAYMENTSCREEN: (context) => BookingPaymentScreen(),
     //Routes.SEARCHRESULTSSCREEN: (context) => SerachResultsScreen(),
   };
 

@@ -4,9 +4,11 @@ import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
 import 'package:beatask_flutter/core/common/theme/theme.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/booking_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
 import 'package:beatask_flutter/features/initial/inital_page.dart';
 import 'package:beatask_flutter/features/initial/providers.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home_screen_customer.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,7 +37,9 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home: SplashScreen(),
+        home:
+            //BookingScreen(),
+            SplashScreen(),
 
         // const
         //const CompanyHomeScreen(),

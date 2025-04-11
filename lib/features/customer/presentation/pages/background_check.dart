@@ -32,7 +32,7 @@ class BackgroundCheck extends StatelessWidget {
           haederText: "Background Check",
           text: "Your account is now fully active.",
           onTap: () {
-              navigationService.to(name: Routes.HOMESCREENCUSTOMER);
+            navigationService.to(name: Routes.CUSTOMERNAVBAR);
           },
           buttonText: "Go to Home Page"),
     );

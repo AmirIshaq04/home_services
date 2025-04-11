@@ -118,15 +118,30 @@ class $AssetsImagesProfessionalGen {
 class $AssetsImagesUserProfileGen {
   const $AssetsImagesUserProfileGen();
 
+  /// File path: assets/images/user_profile/Money Hand.svg
+  String get moneyHand => 'assets/images/user_profile/Money Hand.svg';
+
+  /// File path: assets/images/user_profile/Payment.svg
+  String get payment => 'assets/images/user_profile/Payment.svg';
+
   /// File path: assets/images/user_profile/add_picture_image.svg
   String get addPictureImage =>
       'assets/images/user_profile/add_picture_image.svg';
+
+  /// File path: assets/images/user_profile/booking_icon.svg
+  String get bookingIcon => 'assets/images/user_profile/booking_icon.svg';
+
+  /// File path: assets/images/user_profile/briefcase.svg
+  String get briefcase => 'assets/images/user_profile/briefcase.svg';
 
   /// File path: assets/images/user_profile/customer_bag.svg
   String get customerBag => 'assets/images/user_profile/customer_bag.svg';
 
   /// File path: assets/images/user_profile/fillter.svg
   String get fillter => 'assets/images/user_profile/fillter.svg';
+
+  /// File path: assets/images/user_profile/home.svg
+  String get home => 'assets/images/user_profile/home.svg';
 
   /// File path: assets/images/user_profile/login_header.png
   AssetGenImage get loginHeader =>
@@ -135,6 +150,13 @@ class $AssetsImagesUserProfileGen {
   /// File path: assets/images/user_profile/login_header_image.svg
   String get loginHeaderImage =>
       'assets/images/user_profile/login_header_image.svg';
+
+  /// File path: assets/images/user_profile/message.svg
+  String get message => 'assets/images/user_profile/message.svg';
+
+  /// File path: assets/images/user_profile/message_nav_icon.svg
+  String get messageNavIcon =>
+      'assets/images/user_profile/message_nav_icon.svg';
 
   /// File path: assets/images/user_profile/otp_success.svg
   String get otpSuccess => 'assets/images/user_profile/otp_success.svg';
@@ -147,19 +169,31 @@ class $AssetsImagesUserProfileGen {
   String get professionalHand =>
       'assets/images/user_profile/professional_hand.svg';
 
+  /// File path: assets/images/user_profile/profile_nav_icon.svg
+  String get profileNavIcon =>
+      'assets/images/user_profile/profile_nav_icon.svg';
+
   /// File path: assets/images/user_profile/sort.svg
   String get sort => 'assets/images/user_profile/sort.svg';
 
   /// List of all assets
   List<dynamic> get values => [
+    moneyHand,
+    payment,
     addPictureImage,
+    bookingIcon,
+    briefcase,
     customerBag,
     fillter,
+    home,
     loginHeader,
     loginHeaderImage,
+    message,
+    messageNavIcon,
     otpSuccess,
     otpSuccessP,
     professionalHand,
+    profileNavIcon,
     sort,
   ];
 }
