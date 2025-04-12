@@ -27,12 +27,18 @@ class $AssetsImagesGen {
 class $AssetsImagesMainGen {
   const $AssetsImagesMainGen();
 
+  /// File path: assets/images/main/apple.svg
+  String get apple => 'assets/images/main/apple.svg';
+
   /// File path: assets/images/main/beat_logo.svg
   String get beatLogo => 'assets/images/main/beat_logo.svg';
 
   /// File path: assets/images/main/forgot_password_header.png
   AssetGenImage get forgotPasswordHeader =>
       const AssetGenImage('assets/images/main/forgot_password_header.png');
+
+  /// File path: assets/images/main/google.svg
+  String get google => 'assets/images/main/google.svg';
 
   /// File path: assets/images/main/logo_sign_up.png
   AssetGenImage get logoSignUp =>
@@ -55,8 +61,10 @@ class $AssetsImagesMainGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    apple,
     beatLogo,
     forgotPasswordHeader,
+    google,
     logoSignUp,
     onboardingone,
     onboardingtwo,

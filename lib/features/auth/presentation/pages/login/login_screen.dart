@@ -3,6 +3,7 @@ import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/widgets/social_signin_widget.dart';
 import 'package:beatask_flutter/features/widgets/button.dart';
 import 'package:beatask_flutter/features/widgets/textfield_widget.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
@@ -188,7 +189,25 @@ class LoginScreen extends StatelessWidget {
           borderRadius: 31,
           onTap: () {},
         ),
-        const Gap(15),
+        const Gap(20),
+        Row(
+          children: [
+            Expanded(
+              child: SocialSigninWidget(
+                text: "Google",
+                image: Assets.images.main.google,
+              ),
+            ),
+            const Gap(10),
+            Expanded(
+              child: SocialSigninWidget(
+                text: "Apple",
+                image: Assets.images.main.apple,
+              ),
+            ),
+          ],
+        ),
+        const Gap(30),
         RichText(
           text: TextSpan(
             children: [
@@ -212,6 +231,7 @@ class LoginScreen extends StatelessWidget {
             ],
           ),
         ),
+        const Gap(10),
       ],
     ).padding(
       EdgeInsets.symmetric(horizontal: 20, vertical: 0),

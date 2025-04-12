@@ -17,6 +17,7 @@ import 'package:beatask_flutter/features/onboarding/presentation/pages/onboardin
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_otp_verification.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/upload_documents.dart';
 import 'package:flutter/material.dart';
@@ -46,6 +47,7 @@ abstract class Routes {
   static const SEARCHRESULTSSCREEN = 'searchResultsScreen';
   static const BOOKINGPAYMENTSCREEN = 'bookingPaymentScreen';
   static const CUSTOMERNAVBAR = 'customerNavBar';
+  static const PROFESSIOANLOTPVERIFICATION = 'professionalOtpVerification';
 }
 
 abstract class RouteServices {
@@ -77,6 +79,7 @@ abstract class RouteServices {
     Routes.SEARCHSCREEN: (context) => SearchScreen(),
     Routes.CUSTOMERNAVBAR: (context) => CustomerNavbar(),
     Routes.BOOKINGPAYMENTSCREEN: (context) => BookingPaymentScreen(),
+    Routes.PROFESSIOANLOTPVERIFICATION:(context)=> ProfessionalOtpVerification(),
     //Routes.SEARCHRESULTSSCREEN: (context) => SerachResultsScreen(),
   };
 

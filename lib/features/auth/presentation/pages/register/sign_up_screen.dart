@@ -1,5 +1,6 @@
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/widgets/social_signin_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:beatask_flutter/core/utils/extensions.dart';
@@ -147,7 +148,7 @@ class SignUpScreen extends StatelessWidget {
             ],
           ),
         ),
-        const Gap(50),
+        const Gap(35),
         Column(
           children: [
             ButtonWidget(
@@ -157,11 +158,50 @@ class SignUpScreen extends StatelessWidget {
                     fontSize: 15,
                   ),
               onTap: () {
-                navigationService.to(name: Routes.OTPVERIFICATION);
+                navigationService.to(name: Routes.ACCOUNTTYPE);
               },
               borderRadius: 31,
             ),
+            const Gap(15),
+            Row(
+              children: [
+                Expanded(
+                  child: Divider(
+                    color: Color(0xffB8B8B8),
+                    thickness: 1,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Text("Or Continue with",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontSize: 14,
+                            color: Color(0xffB8B8B8),
+                          )),
+                ),
+                Expanded(
+                  child: Divider(
+                    color: Color(0xffB8B8B8),
+                    thickness: 1,
+                  ),
+                ),
+              ],
+            ),
             const Gap(20),
+            Row(
+              children: [
+                Expanded(
+                  child: SocialSigninWidget(
+                      text: "Google", image: Assets.images.main.google),
+                ),
+                const Gap(10),
+                Expanded(
+                  child: SocialSigninWidget(
+                      text: "Apple", image: Assets.images.main.apple),
+                ),
+              ],
+            ),
+            const Gap(25),
             RichText(
               text: TextSpan(
                 children: [
@@ -184,6 +224,7 @@ class SignUpScreen extends StatelessWidget {
             ),
           ],
         ),
+        const Gap(10),
       ],
     ).padding(
       EdgeInsets.symmetric(horizontal: 20, vertical: 0),

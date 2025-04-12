@@ -33,7 +33,7 @@ class ProfessionalRegisterationSuccess extends StatelessWidget {
         buttonText: "Next",
         text: "Registeration Successful",
         onTap: () {
-          navigationService.to(name: Routes.PROFESSIONALBACKGROUNDCHECK);
+          navigationService.to(name: Routes.PROFESSIOANLOTPVERIFICATION);
         },
       ),
     );

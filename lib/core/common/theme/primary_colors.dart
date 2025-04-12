@@ -25,6 +25,7 @@ class PrimaryColors {
   static Color get selectPaymentTextColor => Color(0xff0C1320);
   static Color get paymentFeeColor => Color(0xff777B8B);
   static Color get navBarTextColor => Color(0xffD0D0D0);
+  static Color get gray700 => Color(0xff344054);
   //
   static Color get primary => const Color(0xFFFF0F7B);
   static Color get secondary => const Color(0xFFF89B29);
