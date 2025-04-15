@@ -38,8 +38,9 @@ class InitialMaterialApp extends StatelessWidget {
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
         home:
+        //HomeScreenCustomer(),
             //BookingScreen(),
-            SplashScreen(),
+           SplashScreen(),
 
         // const
         //const CompanyHomeScreen(),

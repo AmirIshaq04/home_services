@@ -11,8 +11,10 @@ import 'package:beatask_flutter/features/customer/presentation/pages/customer_re
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/booking_payment_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/provider_info.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/search_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/serach_results_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/services_details_screen.dart';
 import 'package:beatask_flutter/features/onboarding/presentation/pages/onboarding/onboarding_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
@@ -48,6 +50,8 @@ abstract class Routes {
   static const BOOKINGPAYMENTSCREEN = 'bookingPaymentScreen';
   static const CUSTOMERNAVBAR = 'customerNavBar';
   static const PROFESSIOANLOTPVERIFICATION = 'professionalOtpVerification';
+  static const SERVICEDETAILSSCREEN = 'serviceDetailsScreen';
+  static const PROVIDERINFO = 'providerInfo';
 }
 
 abstract class RouteServices {
@@ -79,7 +83,10 @@ abstract class RouteServices {
     Routes.SEARCHSCREEN: (context) => SearchScreen(),
     Routes.CUSTOMERNAVBAR: (context) => CustomerNavbar(),
     Routes.BOOKINGPAYMENTSCREEN: (context) => BookingPaymentScreen(),
-    Routes.PROFESSIOANLOTPVERIFICATION:(context)=> ProfessionalOtpVerification(),
+    Routes.PROVIDERINFO: (context) => ProviderInfo(),
+    Routes.PROFESSIOANLOTPVERIFICATION: (context) =>
+        ProfessionalOtpVerification(),
+    Routes.SERVICEDETAILSSCREEN: (context) => ServicesDetailsScreen(),
     //Routes.SEARCHRESULTSSCREEN: (context) => SerachResultsScreen(),
   };
 

@@ -15,10 +15,10 @@ class SignUpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        body: SingleChildScrollView(
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SingleChildScrollView(
+        child: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -97,7 +97,7 @@ class SignUpScreen extends StatelessWidget {
         const Gap(10),
         Text(
           "Atleast 8 Characters with combination Special Characters.",
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: Color(0xffB8B8B8),
                 fontSize: 10,
               ),

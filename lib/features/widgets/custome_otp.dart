@@ -78,7 +78,7 @@ class CustomeOtp extends StatelessWidget {
               ).center()
             ],
           ).padding(
-            EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+            EdgeInsets.symmetric(horizontal: 20, vertical: 5),
           ),
         ],
       ),

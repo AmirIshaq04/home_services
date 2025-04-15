@@ -1,4 +1,3 @@
-import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
@@ -16,17 +15,17 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        body: SingleChildScrollView(
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SingleChildScrollView(
+        child: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _header(context),
               const Gap(30),
               _body(context),
-              const Gap(10),
+              const Gap(15),
               _footer(context),
             ],
           ),
@@ -104,11 +103,14 @@ class LoginScreen extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   scale: 0.8,
                   child: Checkbox(
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    visualDensity: VisualDensity(horizontal: -4, vertical: 0),
                     activeColor: Color(0xff0ff12CCB7),
                     value: true,
                     onChanged: (value) {},
                   ),
                 ),
+                const Gap(5),
                 Text(
                   "Remember Me",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -136,7 +138,7 @@ class LoginScreen extends StatelessWidget {
             ),
           ],
         ),
-        const Gap(10),
+        const Gap(15),
         ButtonWidget(
           label: "Next",
           color: Color(0xff12CCB7),
@@ -179,7 +181,7 @@ class LoginScreen extends StatelessWidget {
             ),
           ],
         ),
-        const Gap(10),
+        const Gap(15),
         ButtonWidget(
           label: "Continue as a Guest",
           color: Color(0xff053138),

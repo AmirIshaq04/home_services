@@ -26,6 +26,12 @@ class PrimaryColors {
   static Color get paymentFeeColor => Color(0xff777B8B);
   static Color get navBarTextColor => Color(0xffD0D0D0);
   static Color get gray700 => Color(0xff344054);
+  static Color get fullBlack => Color(0xff000000);
+  static Color get descriptionDivider => Color(0xffF2F4F7);
+  static Color get descriptionTextColor => Color(0xff475467);
+  static Color get rattingColor => Color(0xff232323);
+  static Color get ratingBarColor => Color(0xffD9D9D9);
+  static Color get reviewsJobTitle => Color(0xffA6A6A6);
   //
   static Color get primary => const Color(0xFFFF0F7B);
   static Color get secondary => const Color(0xFFF89B29);

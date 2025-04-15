@@ -11,7 +11,7 @@ class ServiceGategoriesModel {
         text: "Home Improvement"),
     ServiceGategoriesModel(
         image: Assets.images.professional.image2.path,
-        text: "Cleaning Service"),
+        text: "Cleaning Services"),
     ServiceGategoriesModel(
         image: Assets.images.professional.image3.path,
         text: "IT & Graphic Design"),
@@ -19,8 +19,9 @@ class ServiceGategoriesModel {
         image: Assets.images.professional.image4.path, text: "Wellness"),
     ServiceGategoriesModel(
         image: Assets.images.professional.image5.path,
-        text: "Pet Care Service"),
+        text: "Pet Care Services"),
     ServiceGategoriesModel(
-        image: Assets.images.professional.image6.path, text: "Pluming Service"),
+        image: Assets.images.professional.image6.path,
+        text: "Plumbing Services"),
   ];
 }

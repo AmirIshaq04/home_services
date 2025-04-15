@@ -10,10 +10,18 @@ class CustomerRegisterationOtp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: CustomeOtp(
-        onTap: () {
-          navigationService.to(name: Routes.BACKGROUNDCHECK);
-        },
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              CustomeOtp(
+                onTap: () {
+                  navigationService.to(name: Routes.BACKGROUNDCHECK);
+                },
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

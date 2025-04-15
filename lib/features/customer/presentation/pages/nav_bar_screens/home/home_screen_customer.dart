@@ -184,7 +184,7 @@ class HomeScreenCustomer extends StatelessWidget {
                             child: Container(
                               color: PrimaryColors.whiteColor,
                               child: Column(
-                                mainAxisSize: MainAxisSize.min, // Add this line
+                                mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
@@ -253,16 +253,24 @@ class HomeScreenCustomer extends StatelessWidget {
                                             bottom: 2,
                                             top: 2,
                                           ),
-                                          child: Text(
-                                            "View",
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium
-                                                ?.copyWith(
-                                                  fontSize: 10,
-                                                  color:
-                                                      PrimaryColors.darkPurple,
-                                                ),
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              navigationService.to(
+                                                name:
+                                                    Routes.SERVICEDETAILSSCREEN,
+                                              );
+                                            },
+                                            child: Text(
+                                              "View",
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleMedium
+                                                  ?.copyWith(
+                                                    fontSize: 10,
+                                                    color: PrimaryColors
+                                                        .darkPurple,
+                                                  ),
+                                            ),
                                           ),
                                         ),
                                       )
@@ -396,32 +404,39 @@ class HomeScreenCustomer extends StatelessWidget {
                                           ),
                                         ],
                                       ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          color: Color.fromARGB(
-                                              255, 230, 236, 237),
-                                          borderRadius:
-                                              AppBorderRadius.BORDER_RADIUS_4,
-                                          border: Border.all(
-                                              color: PrimaryColors.darkPurple),
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 4,
-                                            right: 4,
-                                            bottom: 2,
-                                            top: 2,
+                                      GestureDetector(
+                                        onTap: () {
+                                          navigationService.to(
+                                              name: Routes.PROVIDERINFO);
+                                        },
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            color: Color.fromARGB(
+                                                255, 230, 236, 237),
+                                            borderRadius:
+                                                AppBorderRadius.BORDER_RADIUS_4,
+                                            border: Border.all(
+                                                color:
+                                                    PrimaryColors.darkPurple),
                                           ),
-                                          child: Text(
-                                            "View",
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium
-                                                ?.copyWith(
-                                                  fontSize: 10,
-                                                  color:
-                                                      PrimaryColors.darkPurple,
-                                                ),
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                              left: 4,
+                                              right: 4,
+                                              bottom: 2,
+                                              top: 2,
+                                            ),
+                                            child: Text(
+                                              "View",
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleMedium
+                                                  ?.copyWith(
+                                                    fontSize: 10,
+                                                    color: PrimaryColors
+                                                        .darkPurple,
+                                                  ),
+                                            ),
                                           ),
                                         ),
                                       )

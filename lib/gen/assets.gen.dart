@@ -53,6 +53,10 @@ class $AssetsImagesMainGen {
   /// File path: assets/images/main/one.png
   AssetGenImage get one => const AssetGenImage('assets/images/main/one.png');
 
+  /// File path: assets/images/main/reviews_image.png
+  AssetGenImage get reviewsImage =>
+      const AssetGenImage('assets/images/main/reviews_image.png');
+
   /// File path: assets/images/main/splash_text.svg
   String get splashText => 'assets/images/main/splash_text.svg';
 
@@ -69,6 +73,7 @@ class $AssetsImagesMainGen {
     onboardingone,
     onboardingtwo,
     one,
+    reviewsImage,
     splashText,
     two,
   ];
@@ -129,12 +134,19 @@ class $AssetsImagesUserProfileGen {
   /// File path: assets/images/user_profile/Money Hand.svg
   String get moneyHand => 'assets/images/user_profile/Money Hand.svg';
 
+  /// File path: assets/images/user_profile/Open.svg
+  String get open => 'assets/images/user_profile/Open.svg';
+
   /// File path: assets/images/user_profile/Payment.svg
   String get payment => 'assets/images/user_profile/Payment.svg';
 
   /// File path: assets/images/user_profile/add_picture_image.svg
   String get addPictureImage =>
       'assets/images/user_profile/add_picture_image.svg';
+
+  /// File path: assets/images/user_profile/andy_osmena.png
+  AssetGenImage get andyOsmena =>
+      const AssetGenImage('assets/images/user_profile/andy_osmena.png');
 
   /// File path: assets/images/user_profile/booking_icon.svg
   String get bookingIcon => 'assets/images/user_profile/booking_icon.svg';
@@ -181,14 +193,25 @@ class $AssetsImagesUserProfileGen {
   String get profileNavIcon =>
       'assets/images/user_profile/profile_nav_icon.svg';
 
+  /// File path: assets/images/user_profile/richard.png
+  AssetGenImage get richard =>
+      const AssetGenImage('assets/images/user_profile/richard.png');
+
+  /// File path: assets/images/user_profile/services_details_image.png
+  AssetGenImage get servicesDetailsImage => const AssetGenImage(
+    'assets/images/user_profile/services_details_image.png',
+  );
+
   /// File path: assets/images/user_profile/sort.svg
   String get sort => 'assets/images/user_profile/sort.svg';
 
   /// List of all assets
   List<dynamic> get values => [
     moneyHand,
+    open,
     payment,
     addPictureImage,
+    andyOsmena,
     bookingIcon,
     briefcase,
     customerBag,
@@ -202,6 +225,8 @@ class $AssetsImagesUserProfileGen {
     otpSuccessP,
     professionalHand,
     profileNavIcon,
+    richard,
+    servicesDetailsImage,
     sort,
   ];
 }

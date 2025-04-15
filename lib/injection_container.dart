@@ -2,6 +2,7 @@ import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/upload_documents/upload_documents_cubit.dart';
 import 'package:get_it/get_it.dart';
@@ -47,6 +48,7 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => AccountTypeCubit());
   sl.registerFactory(() => UploadDocumentsCubit());
   sl.registerFactory(() => OrderStatusCubit());
+   sl.registerFactory(() => HomeCubit());
   // sl.registerFactory(() => BorderRadiusCubit());
   // sl.registerFactory(() => InboxCubit());
   // sl.registerFactory(() => ProfileCubit());

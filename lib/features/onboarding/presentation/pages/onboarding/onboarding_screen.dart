@@ -1,3 +1,4 @@
+import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
@@ -20,22 +21,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int currentIndex = 0;
 
   void onNextPage() {
-    if (currentIndex ==0) {
+    if (currentIndex == 0) {
       _pageController.nextPage(
           duration: const Duration(milliseconds: 300),
           curve: Curves.bounceInOut);
-    } else if(currentIndex==1) {
+    } else if (currentIndex == 1) {
       navigationService.replaceAll(name: Routes.LOGINSCREEN);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-     return SafeArea(
-      child: PopScope(
-        canPop: false,
-        child: Scaffold(
-          body: LayoutBuilder(
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: PrimaryColors.whiteColor,
+        body: SafeArea(
+          child: LayoutBuilder(
             builder: (context, constraints) {
               return Stack(
                 children: [
@@ -53,11 +55,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           onPressed: onNextPage,
                         ),
                         backgroundImage: Assets.images.main.one.path,
-                        text: "Book Trusted Professional for Home Services",
+                        text: "Book Trusted Professionals for Home Services",
                       ),
                       CustomeOnboardPage(
                         button: CustomOnboardButton(
-                          currentIndex: 1, 
+                          currentIndex: 1,
                           totalPages: 2,
                           onPressed: onNextPage,
                         ),
@@ -66,11 +68,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                     ],
                   ),
-                  
                   Positioned(
                     left: 0,
                     right: 0,
-                    bottom: constraints.maxHeight * 0.32, 
+                    bottom: constraints.maxHeight * 0.32,
                     child: Center(
                       child: SmoothPageIndicator(
                         controller: _pageController,
@@ -100,64 +101,5 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       ),
     );
-    // return SafeArea(
-    //   child: PopScope(
-    //     canPop: false,
-    //     child: Scaffold(
-    //       body: Stack(
-    //         children: [
-    //           PageView(
-    //             controller: _pageController,
-    //             onPageChanged: (index) {
-    //               currentIndex = index;
-    //               setState(() {});
-    //             },
-    //             children: [
-    //               CustomeOnboardPage(
-    //                   button: CustomOnboardButton(
-    //                     currentIndex: 0,
-    //                     totalPages: 2,
-    //                     onPressed: onNextPage,
-    //                   ),
-    //                   backgroundImage: Assets.images.main.one.path,
-    //                   text: "Book Trusted Professional for Home Services"),
-    //               CustomeOnboardPage(
-    //                   button:
-    //                       CustomOnboardButton(currentIndex: 1, totalPages: 2),
-    //                   backgroundImage: Assets.images.main.two.path,
-    //                   text: "Booking Made Easy in Three Steps"),
-    //             ],
-    //           ),
-    //           Positioned(
-    //             left: 0,
-    //             right: 0,
-    //             bottom: MediaQuery.of(context).size.height * 0.32,
-    //             child: Center(
-    //               child: SmoothPageIndicator(
-    //                 controller: _pageController,
-    //                 count: 2,
-    //                 effect: ExpandingDotsEffect(
-    //                   dotHeight: 7,
-    //                   dotWidth: 10,
-    //                   activeDotColor: Color(0xff12CCB7),
-    //                   dotColor: Color(0xffD9D9D9),
-    //                   expansionFactor: 2.5,
-    //                   spacing: 6,
-    //                 ),
-    //                 onDotClicked: (index) {
-    //                   _pageController.animateToPage(
-    //                     index,
-    //                     duration: Duration(milliseconds: 300),
-    //                     curve: Curves.easeInOut,
-    //                   );
-    //                 },
-    //               ),
-    //             ),
-    //           ),
-    //         ],
-    //       ),
-    //     ),
-    //   ),
-    // );
   }
 }
