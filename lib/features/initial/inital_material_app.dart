@@ -6,6 +6,9 @@ import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/booking_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/calendar_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/customer_profile.dart';
 import 'package:beatask_flutter/features/initial/inital_page.dart';
 import 'package:beatask_flutter/features/initial/providers.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
@@ -37,13 +40,12 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home:
+        home: 
         //HomeScreenCustomer(),
-            //BookingScreen(),
+        // CustomerProfile(),
+        //SendRequestScreen(),
+        //CalendarScreen(),
            SplashScreen(),
-
-        // const
-        //const CompanyHomeScreen(),
         //const InitialPage(),
         builder: (context, widget) {
           //  print('user at start${_storage.read(StorageKeys.user)}');

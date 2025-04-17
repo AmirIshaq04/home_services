@@ -11,10 +11,18 @@ import 'package:beatask_flutter/features/customer/presentation/pages/customer_re
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/booking_payment_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/calendar_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/provider_info.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/search_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/serach_results_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/services_details_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/app_settings.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/deactivate_account.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/help_support.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/laguages_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/privacy_policy_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/profile_setup.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/saved_providers.dart';
 import 'package:beatask_flutter/features/onboarding/presentation/pages/onboarding/onboarding_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
@@ -23,6 +31,8 @@ import 'package:beatask_flutter/features/professional/presentation/pages/profess
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/upload_documents.dart';
 import 'package:flutter/material.dart';
+
+import '../../features/customer/presentation/pages/nav_bar_screens/home/reviews_screen.dart';
 
 abstract class Routes {
   ///--> define your routes here!
@@ -36,22 +46,31 @@ abstract class Routes {
   static const ACCOUNTTYPE = '/accountType';
   static const CUSTOMERDETAILSSCREEN = '/customerDetailsScreen';
   static const CUSTOMERREGISTERATIONSUCCESS = '/customerRegisterationSuccess';
-  static const CUSTOMERREGISTERATIONOTP = 'customerRegisterationOtp';
-  static const BACKGROUNDCHECK = 'backgrounCheck';
-  static const PROFESSIONALDETAILSSCREEN = 'professionalProfileRegisteration';
-  static const UPLOADDOCUMENTS = 'uploadDocuments';
+  static const CUSTOMERREGISTERATIONOTP = '/customerRegisterationOtp';
+  static const BACKGROUNDCHECK = '/backgrounCheck';
+  static const PROFESSIONALDETAILSSCREEN = '/professionalProfileRegisteration';
+  static const UPLOADDOCUMENTS = '/uploadDocuments';
   static const PROFESSIONALREGISTERATIONSUCCESS =
-      'professionalRegisterationSuccess';
-  static const PROFESSIONALBACKGROUNDCHECK = 'professionalBackgroundCheck';
-  static const FORGOTPASSWORD = 'forgotPassword';
-  static const HOMESCREENCUSTOMER = 'homeScreenCustomer';
-  static const SEARCHSCREEN = 'searchScreen';
-  static const SEARCHRESULTSSCREEN = 'searchResultsScreen';
-  static const BOOKINGPAYMENTSCREEN = 'bookingPaymentScreen';
-  static const CUSTOMERNAVBAR = 'customerNavBar';
-  static const PROFESSIOANLOTPVERIFICATION = 'professionalOtpVerification';
-  static const SERVICEDETAILSSCREEN = 'serviceDetailsScreen';
-  static const PROVIDERINFO = 'providerInfo';
+      '/professionalRegisterationSuccess';
+  static const PROFESSIONALBACKGROUNDCHECK = '/professionalBackgroundCheck';
+  static const FORGOTPASSWORD = '/forgotPassword';
+  static const HOMESCREENCUSTOMER = '/homeScreenCustomer';
+  static const SEARCHSCREEN = '/searchScreen';
+  static const SEARCHRESULTSSCREEN = '/searchResultsScreen';
+  static const BOOKINGPAYMENTSCREEN = '/bookingPaymentScreen';
+  static const CUSTOMERNAVBAR = '/customerNavBar';
+  static const PROFESSIOANLOTPVERIFICATION = '/professionalOtpVerification';
+  static const SERVICEDETAILSSCREEN = '/serviceDetailsScreen';
+  static const PROVIDERINFO = '/providerInfo';
+  static const PROFILESETUP = '/profileSetup';
+  static const APPSETTINGS = '/appSettings';
+  static const PRIVACYPOLICY = '/privacyPolicy';
+  static const HELPANDSUPPORT = 'helpAndSupport';
+  static const SAVEDPROVIDERS = 'savedProviders';
+  static const REVIEWSSCREEN = 'reviewsScreen';
+  static const LANGUAGESSCREEN = 'languagesScreen';
+  static const DEACTIVATEACCOUNT = 'deactivateAccount';
+  static const CALENDARSCREEN = 'calendarScreen';
 }
 
 abstract class RouteServices {
@@ -87,7 +106,15 @@ abstract class RouteServices {
     Routes.PROFESSIOANLOTPVERIFICATION: (context) =>
         ProfessionalOtpVerification(),
     Routes.SERVICEDETAILSSCREEN: (context) => ServicesDetailsScreen(),
-    //Routes.SEARCHRESULTSSCREEN: (context) => SerachResultsScreen(),
+    Routes.PROFILESETUP: (context) => ProfileSetup(),
+    Routes.APPSETTINGS: (context) => AppSettings(),
+    Routes.PRIVACYPOLICY: (context) => PrivacyPolicyScreen(),
+    Routes.HELPANDSUPPORT: (context) => HelpSupport(),
+    Routes.SAVEDPROVIDERS: (context) => SavedProviders(),
+    Routes.REVIEWSSCREEN: (context) => ReviewsScreen(),
+    Routes.LANGUAGESSCREEN: (context) => LaguagesScreen(),
+    Routes.DEACTIVATEACCOUNT: (context) => DeactivateAccount(),
+    Routes.CALENDARSCREEN: (context) => CalendarScreen(),
   };
 
   //  add routing animation here!!

@@ -131,6 +131,34 @@ class $AssetsImagesProfessionalGen {
 class $AssetsImagesUserProfileGen {
   const $AssetsImagesUserProfileGen();
 
+  /// File path: assets/images/user_profile/Alert.png
+  AssetGenImage get alert =>
+      const AssetGenImage('assets/images/user_profile/Alert.png');
+
+  /// File path: assets/images/user_profile/Arrow Reset.png
+  AssetGenImage get arrowReset =>
+      const AssetGenImage('assets/images/user_profile/Arrow Reset.png');
+
+  /// File path: assets/images/user_profile/Calendar.png
+  AssetGenImage get calendar =>
+      const AssetGenImage('assets/images/user_profile/Calendar.png');
+
+  /// File path: assets/images/user_profile/Delete_profile.png
+  AssetGenImage get deleteProfile =>
+      const AssetGenImage('assets/images/user_profile/Delete_profile.png');
+
+  /// File path: assets/images/user_profile/Eye.png
+  AssetGenImage get eye =>
+      const AssetGenImage('assets/images/user_profile/Eye.png');
+
+  /// File path: assets/images/user_profile/Eye_small.png
+  AssetGenImage get eyeSmall =>
+      const AssetGenImage('assets/images/user_profile/Eye_small.png');
+
+  /// File path: assets/images/user_profile/Flash.png
+  AssetGenImage get flash =>
+      const AssetGenImage('assets/images/user_profile/Flash.png');
+
   /// File path: assets/images/user_profile/Money Hand.svg
   String get moneyHand => 'assets/images/user_profile/Money Hand.svg';
 
@@ -140,6 +168,26 @@ class $AssetsImagesUserProfileGen {
   /// File path: assets/images/user_profile/Payment.svg
   String get payment => 'assets/images/user_profile/Payment.svg';
 
+  /// File path: assets/images/user_profile/Settings.png
+  AssetGenImage get settings =>
+      const AssetGenImage('assets/images/user_profile/Settings.png');
+
+  /// File path: assets/images/user_profile/Shape_heart.png
+  AssetGenImage get shapeHeart =>
+      const AssetGenImage('assets/images/user_profile/Shape_heart.png');
+
+  /// File path: assets/images/user_profile/Sign Out.png
+  AssetGenImage get signOut =>
+      const AssetGenImage('assets/images/user_profile/Sign Out.png');
+
+  /// File path: assets/images/user_profile/Star_profile.png
+  AssetGenImage get starProfile =>
+      const AssetGenImage('assets/images/user_profile/Star_profile.png');
+
+  /// File path: assets/images/user_profile/Warning.png
+  AssetGenImage get warning =>
+      const AssetGenImage('assets/images/user_profile/Warning.png');
+
   /// File path: assets/images/user_profile/add_picture_image.svg
   String get addPictureImage =>
       'assets/images/user_profile/add_picture_image.svg';
@@ -147,6 +195,10 @@ class $AssetsImagesUserProfileGen {
   /// File path: assets/images/user_profile/andy_osmena.png
   AssetGenImage get andyOsmena =>
       const AssetGenImage('assets/images/user_profile/andy_osmena.png');
+
+  /// File path: assets/images/user_profile/asking-question.png
+  AssetGenImage get askingQuestion =>
+      const AssetGenImage('assets/images/user_profile/asking-question.png');
 
   /// File path: assets/images/user_profile/booking_icon.svg
   String get bookingIcon => 'assets/images/user_profile/booking_icon.svg';
@@ -157,11 +209,31 @@ class $AssetsImagesUserProfileGen {
   /// File path: assets/images/user_profile/customer_bag.svg
   String get customerBag => 'assets/images/user_profile/customer_bag.svg';
 
+  /// File path: assets/images/user_profile/customer_profile.png
+  AssetGenImage get customerProfile =>
+      const AssetGenImage('assets/images/user_profile/customer_profile.png');
+
+  /// File path: assets/images/user_profile/deactivate.png
+  AssetGenImage get deactivate =>
+      const AssetGenImage('assets/images/user_profile/deactivate.png');
+
+  /// File path: assets/images/user_profile/facetime-meeting.png
+  AssetGenImage get facetimeMeeting =>
+      const AssetGenImage('assets/images/user_profile/facetime-meeting.png');
+
   /// File path: assets/images/user_profile/fillter.svg
   String get fillter => 'assets/images/user_profile/fillter.svg';
 
+  /// File path: assets/images/user_profile/help.png
+  AssetGenImage get help =>
+      const AssetGenImage('assets/images/user_profile/help.png');
+
   /// File path: assets/images/user_profile/home.svg
   String get home => 'assets/images/user_profile/home.svg';
+
+  /// File path: assets/images/user_profile/languages.png
+  AssetGenImage get languages =>
+      const AssetGenImage('assets/images/user_profile/languages.png');
 
   /// File path: assets/images/user_profile/login_header.png
   AssetGenImage get loginHeader =>
@@ -178,12 +250,20 @@ class $AssetsImagesUserProfileGen {
   String get messageNavIcon =>
       'assets/images/user_profile/message_nav_icon.svg';
 
+  /// File path: assets/images/user_profile/no_reviews.png
+  AssetGenImage get noReviews =>
+      const AssetGenImage('assets/images/user_profile/no_reviews.png');
+
   /// File path: assets/images/user_profile/otp_success.svg
   String get otpSuccess => 'assets/images/user_profile/otp_success.svg';
 
   /// File path: assets/images/user_profile/otp_success_p.png
   AssetGenImage get otpSuccessP =>
       const AssetGenImage('assets/images/user_profile/otp_success_p.png');
+
+  /// File path: assets/images/user_profile/pencil.png
+  AssetGenImage get pencil =>
+      const AssetGenImage('assets/images/user_profile/pencil.png');
 
   /// File path: assets/images/user_profile/professional_hand.svg
   String get professionalHand =>
@@ -192,6 +272,10 @@ class $AssetsImagesUserProfileGen {
   /// File path: assets/images/user_profile/profile_nav_icon.svg
   String get profileNavIcon =>
       'assets/images/user_profile/profile_nav_icon.svg';
+
+  /// File path: assets/images/user_profile/profile_setup.png
+  AssetGenImage get profileSetup =>
+      const AssetGenImage('assets/images/user_profile/profile_setup.png');
 
   /// File path: assets/images/user_profile/richard.png
   AssetGenImage get richard =>
@@ -202,31 +286,62 @@ class $AssetsImagesUserProfileGen {
     'assets/images/user_profile/services_details_image.png',
   );
 
+  /// File path: assets/images/user_profile/small_Person.png
+  AssetGenImage get smallPerson =>
+      const AssetGenImage('assets/images/user_profile/small_Person.png');
+
+  /// File path: assets/images/user_profile/small_heart.png
+  AssetGenImage get smallHeart =>
+      const AssetGenImage('assets/images/user_profile/small_heart.png');
+
   /// File path: assets/images/user_profile/sort.svg
   String get sort => 'assets/images/user_profile/sort.svg';
 
   /// List of all assets
   List<dynamic> get values => [
+    alert,
+    arrowReset,
+    calendar,
+    deleteProfile,
+    eye,
+    eyeSmall,
+    flash,
     moneyHand,
     open,
     payment,
+    settings,
+    shapeHeart,
+    signOut,
+    starProfile,
+    warning,
     addPictureImage,
     andyOsmena,
+    askingQuestion,
     bookingIcon,
     briefcase,
     customerBag,
+    customerProfile,
+    deactivate,
+    facetimeMeeting,
     fillter,
+    help,
     home,
+    languages,
     loginHeader,
     loginHeaderImage,
     message,
     messageNavIcon,
+    noReviews,
     otpSuccess,
     otpSuccessP,
+    pencil,
     professionalHand,
     profileNavIcon,
+    profileSetup,
     richard,
     servicesDetailsImage,
+    smallPerson,
+    smallHeart,
     sort,
   ];
 }

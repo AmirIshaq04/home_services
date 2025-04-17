@@ -1,10 +1,15 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
+import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit_state.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/calendar_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/service_details_widget.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
+import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -86,6 +91,7 @@ class ServicesDetailsScreen extends StatelessWidget {
                       context
                           .read<HomeCubit>()
                           .chooseOption(SelectOption.bookNow);
+                      showBookingSystemSheet(context);
                     },
                     borderColor: PrimaryColors.lightGray,
                     height: context.height * 0.06,
@@ -105,6 +111,91 @@ class ServicesDetailsScreen extends StatelessWidget {
             ),
           );
         }),
+      ),
+    );
+  }
+
+  void showBookingSystemSheet(BuildContext context) {
+    showModalBottomSheet(
+      backgroundColor: PrimaryColors.whiteColor,
+      context: context,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(16),
+        topRight: Radius.circular(16),
+      )),
+      isScrollControlled: true,
+      builder: (_) {
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  Text('Booking System',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontSize: 22,
+                            color: PrimaryColors.fullBlack,
+                          )),
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: Icon(
+                      Icons.close,
+                      color: PrimaryColors.fullBlack,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              const Divider(),
+              _bookingOption(
+                onTap: () {
+                  navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
+                },
+                context: context,
+                image: Assets.images.userProfile.flash.path,
+                text: 'Instant Booking',
+              ),
+              _bookingOption(
+                onTap: () {},
+                context: context,
+                image: Assets.images.userProfile.arrowReset.path,
+                text: 'Recurring Booking',
+              ),
+              _bookingOption(
+                onTap: () {
+                  navigationService.to(name: Routes.CALENDARSCREEN);
+                },
+                context: context,
+                image: Assets.images.userProfile.calendar.path,
+                text: 'Calendar Booking',
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _bookingOption(
+      {required BuildContext context,
+      required String text,
+      required VoidCallback onTap, 
+      required String image}) {
+    return ListTile(
+      onTap: onTap,
+      leading: ImageView(
+        image,
+        height: context.height * 0.03,
+      ),
+      title: Text(
+        text,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              fontSize: 20,
+              color: PrimaryColors.fullBlack,
+            ),
       ),
     );
   }

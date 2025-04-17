@@ -5,6 +5,8 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/booking_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/customer_profile.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/profile_setup.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,9 +20,7 @@ class CustomerNavbar extends StatelessWidget {
     Container(
       color: Colors.amber,
     ),
-    Container(
-      color: Colors.blue,
-    ),
+   CustomerProfile(),
   ];
 
   @override

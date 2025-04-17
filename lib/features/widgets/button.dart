@@ -7,12 +7,14 @@ class ButtonWidget extends StatelessWidget {
   final Function() onTap;
   TextStyle? style;
   final Color? color;
+  final double? height;
   double borderRadius;
   double? fontSize;
   ButtonWidget(
       {super.key,
       required this.label,
       required this.onTap,
+      this.height,
       this.fontSize,
       this.color,
       this.style,
@@ -26,7 +28,7 @@ class ButtonWidget extends StatelessWidget {
     );
     return Container(
       width: context.width,
-      height: 52,
+      height: height ?? 52,
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(borderRadius),

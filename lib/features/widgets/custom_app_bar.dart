@@ -10,11 +10,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? leadingText;
   final TextStyle? leadingTextStyle;
   final Function()? onTap;
+  final bool showUnderline;
 
   const CustomAppBar(
       {super.key,
       this.leadingIcon,
       this.text,
+      this.showUnderline = false,
       this.leadingIconColor,
       this.leadingText,
       this.leadingTextStyle,
@@ -24,6 +26,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      bottom: showUnderline
+          ? PreferredSize(
+              preferredSize: Size.fromHeight(1.0),
+              child: Container(
+                color: Colors.grey[300], // or any color
+                height: 1.0,
+              ),
+            )
+          : null,
       leadingWidth: 100,
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.white,

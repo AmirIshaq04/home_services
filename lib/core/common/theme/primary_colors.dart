@@ -32,6 +32,11 @@ class PrimaryColors {
   static Color get rattingColor => Color(0xff232323);
   static Color get ratingBarColor => Color(0xffD9D9D9);
   static Color get reviewsJobTitle => Color(0xffA6A6A6);
+  static Color get calendarDatesColor => Color(0xff494E50);
+  static Color get profileTileColor => Color(0xff1A1A1A);
+  static Color get deactivateColor => Color(0xffFB8A00);
+  static Color get privacyPolicyColor => Color(0xff3E3E3E);
+  static Color get deactivateAccountColor => Color(0xff414141);
   //
   static Color get primary => const Color(0xFFFF0F7B);
   static Color get secondary => const Color(0xFFF89B29);
