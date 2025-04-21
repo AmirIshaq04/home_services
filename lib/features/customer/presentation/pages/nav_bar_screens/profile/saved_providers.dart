@@ -15,6 +15,7 @@ class SavedProviders extends StatelessWidget {
     return Scaffold(
       backgroundColor: PrimaryColors.whiteColor,
       appBar: CustomAppBar(
+        showUnderline: true,
         leadingIcon: Icons.chevron_left,
         onTap: () {
           Navigator.pop(context);
@@ -33,6 +34,7 @@ class SavedProviders extends StatelessWidget {
       ),
       body: Column(
         children: [
+          Gap(10),
           Container(
             height: context.height * 0.15,
             decoration: BoxDecoration(

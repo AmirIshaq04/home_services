@@ -1,5 +1,7 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
@@ -47,6 +49,9 @@ class SendRequestScreen extends StatelessWidget {
         child: BottomAppBar(
           color: PrimaryColors.whiteColor,
           child: OrderStatusButton(
+            onTap: () {
+              navigationService.to(name: Routes.SENDREQUESTSUCCESS);
+            },
             height: context.height * 0.040,
             outerPadding: EdgeInsets.zero,
             buttonColor: PrimaryColors.darkGreenColor,

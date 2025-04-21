@@ -16,6 +16,7 @@ class DeactivateAccount extends StatelessWidget {
     return Scaffold(
       backgroundColor: PrimaryColors.whiteColor,
       appBar: CustomAppBar(
+        showUnderline: true,
         leadingIcon: Icons.chevron_left,
         onTap: () {
           Navigator.pop(context);
@@ -40,7 +41,7 @@ class DeactivateAccount extends StatelessWidget {
               Assets.images.userProfile.askingQuestion.path,
               height: context.height * 0.3,
             ).center(),
-            const Gap(20),
+            const Gap(30),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -51,7 +52,7 @@ class DeactivateAccount extends StatelessWidget {
                         color: PrimaryColors.deactivateAccountColor,
                       ),
                 ),
-                const Gap(20),
+                const Gap(15),
                 Text(
                   "You will no longer be able to login to your account. Your account will be deactivated.",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -60,15 +61,15 @@ class DeactivateAccount extends StatelessWidget {
                         color: PrimaryColors.deactivateAccountColor,
                       ),
                 ),
-                const Gap(40),
+                const Gap(50),
                 Text(
                   "Enter Password to Deactivate",
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontSize: 20,
+                        fontSize: 18,
                         color: PrimaryColors.deactivateAccountColor,
                       ),
                 ),
-                const Gap(10),
+                const Gap(15),
                 ProfileSetupTextfield(
                   suffixIcon: Icon(
                     Icons.visibility,

@@ -182,9 +182,10 @@ class ServicesDetailsScreen extends StatelessWidget {
   Widget _bookingOption(
       {required BuildContext context,
       required String text,
-      required VoidCallback onTap, 
+      required VoidCallback onTap,
       required String image}) {
     return ListTile(
+      contentPadding: EdgeInsets.zero,
       onTap: onTap,
       leading: ImageView(
         image,

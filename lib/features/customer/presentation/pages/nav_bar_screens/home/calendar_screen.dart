@@ -1,5 +1,7 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit_state.dart';
@@ -66,7 +68,9 @@ class CalendarScreen extends StatelessWidget {
                   serviceFee: "\$2",
                   bookingFee: "\$200",
                   totalFee: "\$202",
-                  onSendRequest: () {}),
+                  onSendRequest: () {
+                    navigationService.to(name: Routes.SENDREQUESTSCREEN);
+                  }),
             )
           ],
         ),
@@ -272,6 +276,7 @@ class CalendarScreen extends StatelessWidget {
             borderRadius: AppBorderRadius.BORDER_RADIUS_8,
           ),
           child: TextField(
+            style: TextStyle(color: PrimaryColors.darkBlack),
             cursorColor: PrimaryColors.paymentFeeColor,
             cursorHeight: 18,
             maxLines: 3,

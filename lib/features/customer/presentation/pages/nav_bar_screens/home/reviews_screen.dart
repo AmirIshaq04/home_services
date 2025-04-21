@@ -13,6 +13,7 @@ class ReviewsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
+        showUnderline: true,
         leadingIcon: Icons.chevron_left,
         onTap: () {
           Navigator.pop(context);

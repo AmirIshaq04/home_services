@@ -88,6 +88,8 @@ flutter:
      - assets/images/main/
      - assets/images/user_profile/
      - assets/images/professional/
+     - assets/images/quote_customer/
+     - assets/images/messages/
     
 
   # An image asset can refer to one or more resolution-specific "variants", see

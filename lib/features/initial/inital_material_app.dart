@@ -8,10 +8,11 @@ import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_scr
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/calendar_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_screen.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/customer_profile.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/chat_lists_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/widgets/chat_list.dart';
 import 'package:beatask_flutter/features/initial/inital_page.dart';
+
 import 'package:beatask_flutter/features/initial/providers.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,15 +41,8 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home: 
-        //HomeScreenCustomer(),
-        // CustomerProfile(),
-        //SendRequestScreen(),
-        //CalendarScreen(),
-           SplashScreen(),
-        //const InitialPage(),
+        home: SplashScreen(),
         builder: (context, widget) {
-          //  print('user at start${_storage.read(StorageKeys.user)}');
           final mediaQuery = MediaQuery.of(context);
           const maxTextScaleFactor = 0.98;
           final constrainedTextScaleFactor =

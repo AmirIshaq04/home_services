@@ -37,6 +37,8 @@ class PrimaryColors {
   static Color get deactivateColor => Color(0xffFB8A00);
   static Color get privacyPolicyColor => Color(0xff3E3E3E);
   static Color get deactivateAccountColor => Color(0xff414141);
+  static Color get grayScaffoldColor => Color(0xffF8F8F8);
+  static Color get quoteReceivedExpandedCardColor => Color(0xffF3F3F3);
   //
   static Color get primary => const Color(0xFFFF0F7B);
   static Color get secondary => const Color(0xFFF89B29);

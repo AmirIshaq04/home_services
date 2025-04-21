@@ -14,8 +14,11 @@ import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_scr
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/calendar_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/provider_info.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/search_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_success.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/serach_results_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/services_details_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/message_scree.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/app_settings.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/deactivate_account.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/help_support.dart';
@@ -65,12 +68,15 @@ abstract class Routes {
   static const PROFILESETUP = '/profileSetup';
   static const APPSETTINGS = '/appSettings';
   static const PRIVACYPOLICY = '/privacyPolicy';
-  static const HELPANDSUPPORT = 'helpAndSupport';
-  static const SAVEDPROVIDERS = 'savedProviders';
-  static const REVIEWSSCREEN = 'reviewsScreen';
-  static const LANGUAGESSCREEN = 'languagesScreen';
-  static const DEACTIVATEACCOUNT = 'deactivateAccount';
-  static const CALENDARSCREEN = 'calendarScreen';
+  static const HELPANDSUPPORT = '/helpAndSupport';
+  static const SAVEDPROVIDERS = '/savedProviders';
+  static const REVIEWSSCREEN = '/reviewsScreen';
+  static const LANGUAGESSCREEN = '/languagesScreen';
+  static const DEACTIVATEACCOUNT = '/deactivateAccount';
+  static const CALENDARSCREEN = '/calendarScreen';
+  static const MESSAGE = '/message';
+  static const SENDREQUESTSCREEN = '/sendRequestScreen';
+  static const SENDREQUESTSUCCESS = '/sedRequestSuccess';
 }
 
 abstract class RouteServices {
@@ -115,6 +121,9 @@ abstract class RouteServices {
     Routes.LANGUAGESSCREEN: (context) => LaguagesScreen(),
     Routes.DEACTIVATEACCOUNT: (context) => DeactivateAccount(),
     Routes.CALENDARSCREEN: (context) => CalendarScreen(),
+    Routes.MESSAGE: (context) => MessageScreen(),
+    Routes.SENDREQUESTSCREEN: (context) => SendRequestScreen(),
+    Routes.SENDREQUESTSUCCESS: (context) => SendRequestSuccess(),
   };
 
   //  add routing animation here!!

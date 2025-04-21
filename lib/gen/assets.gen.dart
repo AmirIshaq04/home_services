@@ -15,9 +15,16 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/main
   $AssetsImagesMainGen get main => const $AssetsImagesMainGen();
 
+  /// Directory path: assets/images/messages
+  $AssetsImagesMessagesGen get messages => const $AssetsImagesMessagesGen();
+
   /// Directory path: assets/images/professional
   $AssetsImagesProfessionalGen get professional =>
       const $AssetsImagesProfessionalGen();
+
+  /// Directory path: assets/images/quote_customer
+  $AssetsImagesQuoteCustomerGen get quoteCustomer =>
+      const $AssetsImagesQuoteCustomerGen();
 
   /// Directory path: assets/images/user_profile
   $AssetsImagesUserProfileGen get userProfile =>
@@ -79,6 +86,25 @@ class $AssetsImagesMainGen {
   ];
 }
 
+class $AssetsImagesMessagesGen {
+  const $AssetsImagesMessagesGen();
+
+  /// File path: assets/images/messages/attachment.png
+  AssetGenImage get attachment =>
+      const AssetGenImage('assets/images/messages/attachment.png');
+
+  /// File path: assets/images/messages/messager_profile.png
+  AssetGenImage get messagerProfile =>
+      const AssetGenImage('assets/images/messages/messager_profile.png');
+
+  /// File path: assets/images/messages/mice.png
+  AssetGenImage get mice =>
+      const AssetGenImage('assets/images/messages/mice.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [attachment, messagerProfile, mice];
+}
+
 class $AssetsImagesProfessionalGen {
   const $AssetsImagesProfessionalGen();
 
@@ -126,6 +152,21 @@ class $AssetsImagesProfessionalGen {
     professionalProfileP,
     providersImage,
   ];
+}
+
+class $AssetsImagesQuoteCustomerGen {
+  const $AssetsImagesQuoteCustomerGen();
+
+  /// File path: assets/images/quote_customer/Vector.png
+  AssetGenImage get vector =>
+      const AssetGenImage('assets/images/quote_customer/Vector.png');
+
+  /// File path: assets/images/quote_customer/completed.png
+  AssetGenImage get completed =>
+      const AssetGenImage('assets/images/quote_customer/completed.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [vector, completed];
 }
 
 class $AssetsImagesUserProfileGen {

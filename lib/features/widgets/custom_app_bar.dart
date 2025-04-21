@@ -1,3 +1,4 @@
+import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:flutter/material.dart';
 
@@ -30,7 +31,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           ? PreferredSize(
               preferredSize: Size.fromHeight(1.0),
               child: Container(
-                color: Colors.grey[300], // or any color
+                color: PrimaryColors.lightGray,
                 height: 1.0,
               ),
             )

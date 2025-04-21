@@ -12,6 +12,7 @@ class LaguagesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
+        showUnderline: true,
         leadingIcon: Icons.chevron_left,
         onTap: () {
           Navigator.pop(context);
@@ -22,7 +23,7 @@ class LaguagesScreen extends StatelessWidget {
               fontSize: 16,
               color: Color(0xffB8B8B8),
             ),
-        text: "Documents",
+        text: "Change Language",
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
               fontSize: 18,
               color: Color(0xff181818),

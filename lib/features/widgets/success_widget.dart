@@ -9,14 +9,14 @@ import 'package:gap/gap.dart';
 class SuccessWidget extends StatelessWidget {
   final String text;
   final String haederText;
-  final String buttonText;
-  final Function() onTap;
+  final String? buttonText;
+  final VoidCallback? onTap;
   const SuccessWidget(
       {super.key,
       required this.text,
       required this.haederText,
-      required this.onTap,
-      required this.buttonText});
+      this.onTap,
+      this.buttonText});
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +38,12 @@ class SuccessWidget extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontSize: 36, color: PrimaryColors.darkGreenColor),
                 ),
+                const Gap(10),
                 Text(
+                  textAlign: TextAlign.center,
                   text,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 18,
+                        fontSize: 15,
                         color: PrimaryColors.lightBlack,
                       ),
                 ),
@@ -49,12 +51,13 @@ class SuccessWidget extends StatelessWidget {
             ),
           ),
         ),
-        ButtonWidget(
-          borderRadius: 31,
-          color: Color(0xff12CCB7),
-          label: buttonText,
-          onTap: onTap,
-        ),
+        if (buttonText != null && onTap != null)
+          ButtonWidget(
+            borderRadius: 31,
+            color: Color(0xff12CCB7),
+            label: buttonText ?? "",
+            onTap: onTap!,
+          ),
       ],
     ).padding(
       EdgeInsets.only(left: 20.0, right: 20.0, bottom: 20.0),

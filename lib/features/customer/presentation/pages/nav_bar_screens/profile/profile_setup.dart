@@ -7,7 +7,6 @@ import 'package:beatask_flutter/features/customer/presentation/widgets/order_sta
 import 'package:beatask_flutter/features/customer/presentation/widgets/profile_setup_textfield.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -20,6 +19,7 @@ class ProfileSetup extends StatelessWidget {
     return Scaffold(
       backgroundColor: PrimaryColors.whiteColor,
       appBar: CustomAppBar(
+        showUnderline: true,
         leadingIcon: Icons.chevron_left,
         onTap: () {
           Navigator.pop(context);
@@ -136,7 +136,7 @@ class ProfileSetup extends StatelessWidget {
               "Profile Information",
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: PrimaryColors.selectPaymentTextColor,
-                    fontSize: 20,
+                    fontSize: 19,
                   ),
             ),
             const Gap(30),
@@ -144,7 +144,7 @@ class ProfileSetup extends StatelessWidget {
               "Legal First Name",
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: PrimaryColors.selectPaymentTextColor,
-                    fontSize: 16,
+                    fontSize: 15,
                   ),
             ),
             const Gap(10),
@@ -154,7 +154,7 @@ class ProfileSetup extends StatelessWidget {
               "Legal Last Name",
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: PrimaryColors.selectPaymentTextColor,
-                    fontSize: 16,
+                    fontSize: 15,
                   ),
             ),
             const Gap(10),
@@ -164,7 +164,7 @@ class ProfileSetup extends StatelessWidget {
               "Email",
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: PrimaryColors.selectPaymentTextColor,
-                    fontSize: 16,
+                    fontSize: 15,
                   ),
             ),
             const Gap(10),
@@ -174,7 +174,7 @@ class ProfileSetup extends StatelessWidget {
               "Phone Number",
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: PrimaryColors.selectPaymentTextColor,
-                    fontSize: 16,
+                    fontSize: 15,
                   ),
             ),
             const Gap(10),
@@ -184,7 +184,7 @@ class ProfileSetup extends StatelessWidget {
               "Home Address",
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: PrimaryColors.selectPaymentTextColor,
-                    fontSize: 16,
+                    fontSize: 15,
                   ),
             ),
             const Gap(10),

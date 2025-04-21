@@ -4,6 +4,7 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/booking/orde
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/upload_documents/upload_documents_cubit.dart';
 import 'package:beatask_flutter/injection_container.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,5 +18,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<OrderStatusCubit>(create: (_) => sl()),
     BlocProvider<HomeCubit>(create: (_) => sl()),
     BlocProvider<CalendarCubit>(create: (_) => sl()),
+    BlocProvider<QuoteNavbarCubit>(create: (_) => sl()),
   ];
 }

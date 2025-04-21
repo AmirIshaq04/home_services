@@ -35,7 +35,7 @@ class CustomerProfile extends StatelessWidget {
               text: "Profile Setup",
               image: Assets.images.userProfile.smallPerson.path,
             ),
-            const Gap(20),
+            const Gap(25),
             TileWidget(
               onTap: () {
                 navigationService.to(name: Routes.APPSETTINGS);
@@ -43,7 +43,7 @@ class CustomerProfile extends StatelessWidget {
               text: "App Setting",
               image: Assets.images.userProfile.settings.path,
             ),
-            const Gap(30),
+            const Gap(25),
             TileWidget(
               onTap: () {
                 navigationService.to(name: Routes.SAVEDPROVIDERS);
@@ -51,7 +51,7 @@ class CustomerProfile extends StatelessWidget {
               text: "Saved",
               image: Assets.images.userProfile.smallHeart.path,
             ),
-            const Gap(30),
+            const Gap(25),
             TileWidget(
               onTap: () {
                 navigationService.to(name: Routes.REVIEWSSCREEN);
@@ -59,7 +59,7 @@ class CustomerProfile extends StatelessWidget {
               text: "Review & Ratings",
               image: Assets.images.userProfile.starProfile.path,
             ),
-            const Gap(30),
+            const Gap(25),
             TileWidget(
               onTap: () {
                 navigationService.to(name: Routes.LANGUAGESSCREEN);
@@ -67,7 +67,7 @@ class CustomerProfile extends StatelessWidget {
               text: "Language",
               image: Assets.images.userProfile.languages.path,
             ),
-            const Gap(30),
+            const Gap(25),
             TileWidget(
               onTap: () {
                 navigationService.to(name: Routes.DEACTIVATEACCOUNT);
@@ -78,7 +78,7 @@ class CustomerProfile extends StatelessWidget {
               imageColor: PrimaryColors.deactivateColor,
               chevronColor: PrimaryColors.deactivateColor,
             ),
-            const Gap(30),
+            const Gap(25),
             TileWidget(
               onTap: () {},
               text: "Delete Account",
@@ -87,7 +87,7 @@ class CustomerProfile extends StatelessWidget {
               imageColor: PrimaryColors.unsuccessfulTextColor,
               chevronColor: PrimaryColors.unsuccessfulTextColor,
             ),
-            const Gap(30),
+            const Gap(25),
             TileWidget(
               onTap: () {},
               text: "Logout",
