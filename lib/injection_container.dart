@@ -6,6 +6,8 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
+import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/subscription_cubit.dart';
+import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/upload_documents/upload_documents_cubit.dart';
 import 'package:get_it/get_it.dart';
 
@@ -53,6 +55,8 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => HomeCubit());
   sl.registerFactory(() => CalendarCubit());
   sl.registerFactory(() => QuoteNavbarCubit());
+  sl.registerFactory(() => ProfessionalNavbarCubit());
+   sl.registerFactory(() => SubscriptionCubit());
   // sl.registerFactory(() => BorderRadiusCubit());
   // sl.registerFactory(() => InboxCubit());
   // sl.registerFactory(() => ProfileCubit());

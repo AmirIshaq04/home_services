@@ -30,6 +30,8 @@ import 'package:beatask_flutter/features/onboarding/presentation/pages/onboardin
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/send_quote_bid.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/subscription_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_otp_verification.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/upload_documents.dart';
@@ -77,6 +79,8 @@ abstract class Routes {
   static const MESSAGE = '/message';
   static const SENDREQUESTSCREEN = '/sendRequestScreen';
   static const SENDREQUESTSUCCESS = '/sedRequestSuccess';
+  static const SUBSCRIPTIONSCREEN = '/subscriptionScreen';
+  static const SENDQOUTEBID = '/sendQuoteBid';
 }
 
 abstract class RouteServices {
@@ -124,6 +128,8 @@ abstract class RouteServices {
     Routes.MESSAGE: (context) => MessageScreen(),
     Routes.SENDREQUESTSCREEN: (context) => SendRequestScreen(),
     Routes.SENDREQUESTSUCCESS: (context) => SendRequestSuccess(),
+    Routes.SUBSCRIPTIONSCREEN: (context) => SubscriptionScreen(),
+      Routes.SENDQOUTEBID: (context) => SendQuoteBid(),
   };
 
   //  add routing animation here!!

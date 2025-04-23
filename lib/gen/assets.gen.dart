@@ -108,6 +108,10 @@ class $AssetsImagesMessagesGen {
 class $AssetsImagesProfessionalGen {
   const $AssetsImagesProfessionalGen();
 
+  /// Directory path: assets/images/professional/home
+  $AssetsImagesProfessionalHomeGen get home =>
+      const $AssetsImagesProfessionalHomeGen();
+
   /// File path: assets/images/professional/image_1.png
   AssetGenImage get image1 =>
       const AssetGenImage('assets/images/professional/image_1.png');
@@ -385,6 +389,21 @@ class $AssetsImagesUserProfileGen {
     smallHeart,
     sort,
   ];
+}
+
+class $AssetsImagesProfessionalHomeGen {
+  const $AssetsImagesProfessionalHomeGen();
+
+  /// File path: assets/images/professional/home/done.png
+  AssetGenImage get done =>
+      const AssetGenImage('assets/images/professional/home/done.png');
+
+  /// File path: assets/images/professional/home/subs.png
+  AssetGenImage get subs =>
+      const AssetGenImage('assets/images/professional/home/subs.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [done, subs];
 }
 
 class Assets {

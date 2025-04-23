@@ -7,6 +7,7 @@ import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/professional/data/models/home/service_gategories_model.dart';
 import 'package:beatask_flutter/features/professional/presentation/widgets/search_widget.dart';
 import 'package:beatask_flutter/features/professional/presentation/widgets/services_widget.dart';
+import 'package:beatask_flutter/features/widgets/home_profile_header.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -40,64 +41,8 @@ class HomeScreenCustomer extends StatelessWidget {
         ServiceGategoriesModel.serviceList;
     return Column(
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Container(
-              padding: EdgeInsets.only(
-                  right: 15.0, left: 5.0, bottom: 5.0, top: 5.0),
-              decoration: BoxDecoration(
-                borderRadius: AppBorderRadius.BORDER_RADIUS_26,
-                color: Color(0xffFFFFFF),
-                border: Border.all(
-                  color: PrimaryColors.lightGray,
-                ),
-              ),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 17,
-                    child: ImageView(
-                        Assets.images.professional.professionalProfileP.path),
-                  ),
-                  const Gap(5),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Good Afternoon",
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              fontSize: 11,
-                              color: PrimaryColors.lightBlack,
-                            ),
-                      ),
-                      Text(
-                        "John Doe",
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: PrimaryColors.darkBlack,
-                            ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              padding: EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                color: PrimaryColors.whiteColor,
-                shape: BoxShape.circle,
-                border: Border.all(color: PrimaryColors.lightGray),
-              ),
-              child: Icon(
-                size: 20,
-                Icons.notifications_outlined,
-                color: PrimaryColors.darkBlack,
-              ),
-            ),
-          ],
+        HomeProfileHeader(
+          icon: Icons.notifications_outlined,
         ),
         const Gap(25),
         SearchWidget(

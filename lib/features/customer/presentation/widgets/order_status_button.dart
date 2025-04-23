@@ -13,7 +13,7 @@ class OrderStatusButton extends StatelessWidget {
   final Color? textColor;
   final EdgeInsets? padding;
   final EdgeInsets? outerPadding;
-  final BorderRadiusGeometry? borderRadius; // 👈 Add this
+  final BorderRadiusGeometry? borderRadius;
   final double? height;
   const OrderStatusButton({
     super.key,
