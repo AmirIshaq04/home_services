@@ -5,6 +5,7 @@ import 'package:beatask_flutter/features/professional/presentation/bloc/professi
 import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_state.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/bid_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/home/professional_home_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/professional_profile.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,9 +22,7 @@ class ProfessionalNavbar extends StatelessWidget {
       color: Colors.blue,
     ),
     BidScreen(),
-    Container(
-      color: Colors.amber,
-    ),
+   ProfessionalProfile(),
   ];
 
   @override

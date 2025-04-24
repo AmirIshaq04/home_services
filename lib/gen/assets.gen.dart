@@ -145,6 +145,10 @@ class $AssetsImagesProfessionalGen {
   AssetGenImage get providersImage =>
       const AssetGenImage('assets/images/professional/providers_image.png');
 
+  /// File path: assets/images/professional/upload.png
+  AssetGenImage get upload =>
+      const AssetGenImage('assets/images/professional/upload.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     image1,
@@ -155,6 +159,7 @@ class $AssetsImagesProfessionalGen {
     image6,
     professionalProfileP,
     providersImage,
+    upload,
   ];
 }
 
