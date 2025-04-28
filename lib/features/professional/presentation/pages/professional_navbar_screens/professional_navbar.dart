@@ -1,6 +1,10 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/chat_lists_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/message_scree.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/widgets/chat_list.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/widgets/message_list.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_state.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/bid_screen.dart';
@@ -18,11 +22,9 @@ class ProfessionalNavbar extends StatelessWidget {
     Container(
       color: Colors.red,
     ),
-    Container(
-      color: Colors.blue,
-    ),
+    ChatListsScreen(),
     BidScreen(),
-   ProfessionalProfile(),
+    ProfessionalProfile(),
   ];
 
   @override

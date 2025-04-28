@@ -108,6 +108,26 @@ class $AssetsImagesMessagesGen {
 class $AssetsImagesProfessionalGen {
   const $AssetsImagesProfessionalGen();
 
+  /// File path: assets/images/professional/arrow-down-right.png
+  AssetGenImage get arrowDownRight =>
+      const AssetGenImage('assets/images/professional/arrow-down-right.png');
+
+  /// File path: assets/images/professional/becoming-rich.png
+  AssetGenImage get becomingRich =>
+      const AssetGenImage('assets/images/professional/becoming-rich.png');
+
+  /// File path: assets/images/professional/cardless-withdrawal.png
+  AssetGenImage get cardlessWithdrawal =>
+      const AssetGenImage('assets/images/professional/cardless-withdrawal.png');
+
+  /// File path: assets/images/professional/city.png
+  AssetGenImage get city =>
+      const AssetGenImage('assets/images/professional/city.png');
+
+  /// File path: assets/images/professional/down_tr.png
+  AssetGenImage get downTr =>
+      const AssetGenImage('assets/images/professional/down_tr.png');
+
   /// Directory path: assets/images/professional/home
   $AssetsImagesProfessionalHomeGen get home =>
       const $AssetsImagesProfessionalHomeGen();
@@ -145,12 +165,25 @@ class $AssetsImagesProfessionalGen {
   AssetGenImage get providersImage =>
       const AssetGenImage('assets/images/professional/providers_image.png');
 
+  /// File path: assets/images/professional/stripe.png
+  AssetGenImage get stripe =>
+      const AssetGenImage('assets/images/professional/stripe.png');
+
+  /// File path: assets/images/professional/up_tr.png
+  AssetGenImage get upTr =>
+      const AssetGenImage('assets/images/professional/up_tr.png');
+
   /// File path: assets/images/professional/upload.png
   AssetGenImage get upload =>
       const AssetGenImage('assets/images/professional/upload.png');
 
   /// List of all assets
   List<AssetGenImage> get values => [
+    arrowDownRight,
+    becomingRich,
+    cardlessWithdrawal,
+    city,
+    downTr,
     image1,
     image2,
     image3,
@@ -159,6 +192,8 @@ class $AssetsImagesProfessionalGen {
     image6,
     professionalProfileP,
     providersImage,
+    stripe,
+    upTr,
     upload,
   ];
 }

@@ -54,7 +54,7 @@ class ProfessionalProfile extends StatelessWidget {
             const Gap(25),
             TileWidget(
               onTap: () {
-
+                navigationService.to(name: Routes.PAYMENTMANAGEMENT);
               },
               text: "Payment Management",
               image: Assets.images.userProfile.starProfile.path,

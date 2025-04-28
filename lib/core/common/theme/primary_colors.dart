@@ -43,6 +43,9 @@ class PrimaryColors {
   static Color get lightGreenColor => Color(0xffE7FAF8);
   static Color get blurGreenColor => Color(0x12CCB71A);
   static Color get introductoryText => Color(0xffB8B8B8);
+  static Color get paymentWalletTodayEarning => Color(0xffFAFAFA);
+  static Color get disconnect => Color(0xff030303);
+
   //
   static Color get primary => const Color(0xFFFF0F7B);
   static Color get secondary => const Color(0xFFF89B29);

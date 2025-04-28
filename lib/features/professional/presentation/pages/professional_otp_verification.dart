@@ -12,7 +12,7 @@ class ProfessionalOtpVerification extends StatelessWidget {
       backgroundColor: Colors.white,
       body: CustomeOtp(
         onTap: () {
-          navigationService.to(name: Routes.BACKGROUNDCHECK);
+          navigationService.to(name: Routes.PROFESSIONALBACKGROUNDCHECK);
         },
       ),
     );

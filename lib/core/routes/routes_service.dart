@@ -32,11 +32,15 @@ import 'package:beatask_flutter/features/professional/presentation/pages/profess
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/send_quote_bid.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/subscription_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/accounts.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/add_accounts.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/deactivate_professional.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/new_service.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/payment_management.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/professional_reviews.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/profile_information.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/service_listing.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/widhdraw_payment.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_otp_verification.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/upload_documents.dart';
@@ -90,7 +94,11 @@ abstract class Routes {
   static const SERVICELISTING = '/serviceListing';
   static const NEWSERVICE = '/newService';
   static const PROFESSIONALREVIEWS = '/professionalReviews';
-   static const DEACTIVATEPROFESSIONAL = '/deactivateProfessional';
+  static const DEACTIVATEPROFESSIONAL = '/deactivateProfessional';
+  static const PAYMENTMANAGEMENT = '/paymentManagement';
+  static const ADDACCOUNTS = '/addAccounts';
+   static const ACCOUNTS = '/accounts';
+   static const WIDHDRAWPAYMENTS = '/widhdrawPayment';
 }
 
 abstract class RouteServices {
@@ -144,7 +152,11 @@ abstract class RouteServices {
     Routes.SERVICELISTING: (context) => ServiceListing(),
     Routes.NEWSERVICE: (context) => NewService(),
     Routes.PROFESSIONALREVIEWS: (context) => ProfessionalReviews(),
-      Routes.DEACTIVATEPROFESSIONAL: (context) => DeactivateProfessional(),
+    Routes.DEACTIVATEPROFESSIONAL: (context) => DeactivateProfessional(),
+    Routes.PAYMENTMANAGEMENT: (context) => PaymentManagement(),
+    Routes.ADDACCOUNTS: (context) => AddAccounts(),
+    Routes.ACCOUNTS: (context) => Accounts(),
+    Routes.WIDHDRAWPAYMENTS: (context) => WidhdrawPayment(),
   };
 
   //  add routing animation here!!
