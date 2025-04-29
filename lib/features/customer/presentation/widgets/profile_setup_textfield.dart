@@ -8,10 +8,14 @@ class ProfileSetupTextfield extends StatelessWidget {
   final Widget? suffixIcon;
   final Color? backgroundColor;
   final String? hintText;
+  bool? readOnly;
+  final Function()? onTap;
   final TextStyle? hintStyle;
-  const ProfileSetupTextfield(
+  ProfileSetupTextfield(
       {super.key,
+      this.readOnly = false,
       this.suffixIcon,
+      this.onTap,
       this.hintText,
       this.hintStyle,
       this.backgroundColor});
@@ -22,9 +26,13 @@ class ProfileSetupTextfield extends StatelessWidget {
       color: backgroundColor ?? Colors.transparent,
       height: context.height * 0.065,
       child: TextField(
+        onTap: onTap,
+        readOnly: readOnly ?? false,
+        style: TextStyle(color: PrimaryColors.darkBlack),
         cursorHeight: 18,
         cursorColor: PrimaryColors.lightGray,
         decoration: InputDecoration(
+          contentPadding: EdgeInsets.only(bottom: 10.0, left: 10.0),
           hintText: hintText,
           hintStyle: hintStyle,
           suffixIcon: suffixIcon,

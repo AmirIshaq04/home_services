@@ -7,9 +7,10 @@ class ProfessionalProfileEditCubit extends Cubit<ProfessionalProfileEditState> {
   ProfessionalProfileEditCubit()
       : super(
           ProfessionalProfileEditState(
-              profileSetupOptions: null),
+            profileSetupOptions: null,
+            editingDocuments: null,
+          ),
         );
- 
 
   void clearProfileSetupOption() {
     emit(state.copyWith(profileSetupOptions: null));
@@ -17,5 +18,13 @@ class ProfessionalProfileEditCubit extends Cubit<ProfessionalProfileEditState> {
 
   void profileSetupOption(ProfileInformationEdit option) {
     emit(state.copyWith(profileSetupOptions: option));
+  }
+
+  void clearDocumentsUploadingSetupOption() {
+    emit(state.copyWith(editingDocuments: null));
+  }
+
+  void editDocuments(EditingDocuments option) {
+    emit(state.copyWith(editingDocuments: option));
   }
 }

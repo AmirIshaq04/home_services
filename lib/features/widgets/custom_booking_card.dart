@@ -67,11 +67,10 @@ class CustomBookingCard extends StatelessWidget {
                     const Gap(3),
                     Text(
                       "Pets",
-                      style:
-                          Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontSize: 14,
-                                color: PrimaryColors.selectPaymentTextColor,
-                              ),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontSize: 14,
+                            color: PrimaryColors.selectPaymentTextColor,
+                          ),
                     ),
                   ],
                 ),
@@ -91,11 +90,10 @@ class CustomBookingCard extends StatelessWidget {
                     const Gap(3),
                     Text(
                       "Pet Care",
-                      style:
-                          Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontSize: 14,
-                                color: PrimaryColors.selectPaymentTextColor,
-                              ),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontSize: 14,
+                            color: PrimaryColors.selectPaymentTextColor,
+                          ),
                     ),
                   ],
                 ),
@@ -125,11 +123,10 @@ class CustomBookingCard extends StatelessWidget {
                     const Gap(3),
                     Text(
                       "\$200",
-                      style:
-                          Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontSize: 14,
-                                color: PrimaryColors.selectPaymentTextColor,
-                              ),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontSize: 14,
+                            color: PrimaryColors.selectPaymentTextColor,
+                          ),
                     ),
                   ],
                 ),
@@ -149,11 +146,10 @@ class CustomBookingCard extends StatelessWidget {
                     const Gap(3),
                     Text(
                       "Paid",
-                      style:
-                          Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontSize: 14,
-                                color: PrimaryColors.selectPaymentTextColor,
-                              ),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontSize: 14,
+                            color: PrimaryColors.selectPaymentTextColor,
+                          ),
                     ),
                   ],
                 ),
