@@ -1,3 +1,3 @@
 abstract class ApiKeys {
-  static String get login => "/auth/login";
+  static String get register => "/auth/signup";
 }

@@ -4,7 +4,7 @@ import 'package:beatask_flutter/core/env/types/staging.env.dart';
 import 'enums.dart';
 
 abstract class Constants {
-  static const appName = "EMP Radar";
+  static const appName = "BEAT ASK";
   static const employeeRef = "employee";
   static const forgotPasswordRef = "forgot password";
 

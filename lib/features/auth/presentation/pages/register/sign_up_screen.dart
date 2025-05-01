@@ -1,5 +1,7 @@
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit_state.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/widgets/social_signin_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -8,11 +10,13 @@ import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/widgets/button.dart';
 import 'package:beatask_flutter/features/widgets/textfield_widget.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 class SignUpScreen extends StatelessWidget {
-  const SignUpScreen({super.key});
-
+  SignUpScreen({super.key});
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,6 +71,7 @@ class SignUpScreen extends StatelessWidget {
             SizedBox(width: 8),
             Expanded(
               child: TextFieldWidget(
+                controller: emailController,
                 keyboardType: TextInputType.emailAddress,
                 hint: "Email Address",
               ),
@@ -84,6 +89,7 @@ class SignUpScreen extends StatelessWidget {
             SizedBox(width: 8),
             Expanded(
               child: TextFieldWidget(
+                controller: passwordController,
                 keyboardType: TextInputType.text,
                 postfixIcon: Icon(
                   Icons.visibility,
@@ -151,17 +157,25 @@ class SignUpScreen extends StatelessWidget {
         const Gap(35),
         Column(
           children: [
-            ButtonWidget(
-              label: "Signup",
-              color: Color(0xff12CCB7),
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontSize: 15,
-                  ),
-              onTap: () {
-                navigationService.to(name: Routes.ACCOUNTTYPE);
-              },
-              borderRadius: 31,
-            ),
+            BlocBuilder<AuthCubit, AuthCubitState>(builder: (context, state) {
+              return ButtonWidget(
+                label: "Signup",
+                color: Color(0xff12CCB7),
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontSize: 15,
+                    ),
+                onTap: () {
+                  
+                  final email = emailController.text.trim();
+                  final password = passwordController.text.trim();
+                   print("[DEBUG] Email: '$email', Password: '$password'");
+                  context
+                      .read<AuthCubit>()
+                      .register(email: email, password: password);
+                },
+                borderRadius: 31,
+              );
+            }),
             const Gap(15),
             Row(
               children: [

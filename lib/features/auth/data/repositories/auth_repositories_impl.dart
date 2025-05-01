@@ -1,0 +1,29 @@
+import 'package:beatask_flutter/core/error/exception.dart';
+import 'package:beatask_flutter/core/error/failure.dart';
+import 'package:beatask_flutter/core/models/response_model.dart';
+import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
+import 'package:beatask_flutter/features/auth/domain/repositories/auth_repository.dart';
+import 'package:dartz/dartz.dart';
+
+class AuthRepositoriesImpl extends AuthRepository {
+  final AuthDatasource _authDatasource;
+  AuthRepositoriesImpl(this._authDatasource);
+
+  @override
+  Future<Either<ResponseModel, Failure>> register(
+      ResgisterRequestModel model) async {
+    try {
+      final responce = await _authDatasource.signUp(model);
+      return left(responce);
+    } on ServerException {
+      return right(
+        const ServerFailure("Server Failure"),
+      );
+    } catch (e) {
+      return right(
+        const ServerFailure("Server Failure"),
+      );
+    }
+  }
+}

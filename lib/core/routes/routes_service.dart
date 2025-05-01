@@ -110,7 +110,7 @@ abstract class RouteServices {
     // Routes.INITIAL: (context) => const InitialPage(),
     Routes.ONBOARDING: (context) => const OnboardingScreen(),
     Routes.LOGINSCREEN: (context) => const LoginScreen(),
-    Routes.REGISTER: (context) => const SignUpScreen(),
+    Routes.REGISTER: (context) =>  SignUpScreen(),
     Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
     Routes.ACCOUNTTYPE: (context) => const AccountType(),
