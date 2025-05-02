@@ -2,6 +2,9 @@ import 'package:beatask_flutter/core/utils/initializer.dart';
 import 'package:beatask_flutter/core/utils/language.dart';
 import 'package:beatask_flutter/features/initial/inital_material_app.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:app_links/app_links.dart';
+
 ///Goto [InitialPage] to setup starting pages of your applications.
 ///
 /// Goto [InitMaterialApp] to setup Material App of your application.
