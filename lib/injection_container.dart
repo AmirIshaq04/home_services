@@ -2,6 +2,7 @@ import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
 import 'package:beatask_flutter/features/auth/data/repositories/auth_repositories_impl.dart';
 import 'package:beatask_flutter/features/auth/domain/repositories/auth_repository.dart';
+import 'package:beatask_flutter/features/auth/domain/usecase/google_signin_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/register_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
@@ -30,14 +31,17 @@ Future<void> initializeDependencies() async {
   //     () => CompanyFeedDatasource(sl()));
 
   // //repositories
- sl.registerLazySingleton<AuthRepository>(() => AuthRepositoriesImpl(sl()));
+  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoriesImpl(sl()));
   // sl.registerLazySingleton<CandidateSettingRepository>(
   //     () => CandidateSettingRepositoriesImpl(sl()));
   // sl.registerLazySingleton<CompanyFeedRepository>(
   //     () => CompanyFeedRepositoriesImpl(sl()));
 
   //use case
-  sl.registerLazySingleton(() => RegisterUsecase(sl(),));
+  sl.registerLazySingleton(() => RegisterUsecase(
+        sl(),
+      ));
+  sl.registerLazySingleton(() => GoogleSignInUsecase(sl())); 
   // sl.registerLazySingleton(() => CompanyRegisterUsecase(sl()));
   // sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
   // sl.registerLazySingleton(() => LoginUsecase(sl()));
@@ -53,7 +57,7 @@ Future<void> initializeDependencies() async {
 
   // //bloc
   sl.registerFactory(() => NavBarCubit());
-  sl.registerFactory(() => AuthCubit(sl()));
+  sl.registerFactory(() => AuthCubit(sl(), sl()));
   sl.registerFactory(() => AccountTypeCubit());
   sl.registerFactory(() => UploadDocumentsCubit());
   sl.registerFactory(() => OrderStatusCubit());

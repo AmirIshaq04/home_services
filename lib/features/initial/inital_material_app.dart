@@ -1,3 +1,4 @@
+import 'package:app_links/app_links.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:beatask_flutter/core/common/constants/constans.dart';
 import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
@@ -22,11 +23,13 @@ import 'package:get_storage/get_storage.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
 class InitialMaterialApp extends StatelessWidget {
-  InitialMaterialApp({super.key});
+  final AppLinks appLinks;
+  InitialMaterialApp({super.key, required this.appLinks});
   final GetStorage _storage = GetStorage();
 
   @override
   Widget build(BuildContext context) {
+    _setupDeepLinkListener(context);
     return MultiBlocProvider(
       providers: getAllProviders(),
       child: MaterialApp(
@@ -42,8 +45,7 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home: 
-        SplashScreen(),
+        home: SplashScreen(),
         builder: (context, widget) {
           final mediaQuery = MediaQuery.of(context);
           const maxTextScaleFactor = 0.98;
@@ -81,4 +83,36 @@ class InitialMaterialApp extends StatelessWidget {
       ),
     );
   }
+
+  void _setupDeepLinkListener(BuildContext context) {
+    appLinks.uriLinkStream.listen((uri) async {
+      debugPrint('Deep link received: $uri');
+
+      if (uri.queryParameters['token'] != null) {
+        await _storage.write(StorageKeys.token, uri.queryParameters['token']);
+
+        // Ensure you close the web auth session
+        if (Navigator.canPop(context)) {
+          Navigator.pop(context);
+        }
+
+        navigationService.to(
+          name: Routes.ACCOUNTTYPE,
+          arguments: {'token': uri.queryParameters['token']},
+        );
+      }
+    });
+  }
+  // void _setupDeepLinkListener() {
+  //   appLinks.uriLinkStream.listen((uri) {
+  //     debugPrint('Deep link received: $uri');
+  //     if (uri.queryParameters['token'] != null) {
+  //       _storage.write(StorageKeys.token, uri.queryParameters['token']);
+  //       navigationService.to(
+  //         name: Routes.ACCOUNTTYPE,
+  //         arguments: {'token': uri.queryParameters['token']},
+  //       );
+  //     }
+  //   });
+  // }
 }

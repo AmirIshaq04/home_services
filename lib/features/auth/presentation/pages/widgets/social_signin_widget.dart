@@ -9,33 +9,37 @@ import 'package:gap/gap.dart';
 class SocialSigninWidget extends StatelessWidget {
   final String text;
   final String image;
-  const SocialSigninWidget(
-      {super.key, required this.text, required this.image});
+  final  Function() onTap;
+const   SocialSigninWidget(
+      {super.key, required this.text, required this.image, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        decoration: BoxDecoration(
-          color: PrimaryColors.whiteColor,
-          border: Border.all(color: PrimaryColors.lightGray),
-          borderRadius: AppBorderRadius.BORDER_RADIUS_22,
-        ),
-        child: Center(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ImageView(image),
-              const Gap(10),
-              Text(
-                text,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: PrimaryColors.gray700,
-                    ),
-              ),
-            ],
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+          decoration: BoxDecoration(
+            color: PrimaryColors.whiteColor,
+            border: Border.all(color: PrimaryColors.lightGray),
+            borderRadius: AppBorderRadius.BORDER_RADIUS_22,
           ),
-        ).padding(EdgeInsets.symmetric(horizontal: 0, vertical: 10.0)));
+          child: Center(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ImageView(image),
+                const Gap(10),
+                Text(
+                  text,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                        color: PrimaryColors.gray700,
+                      ),
+                ),
+              ],
+            ),
+          ).padding(EdgeInsets.symmetric(horizontal: 0, vertical: 10.0))),
+    );
   }
 }

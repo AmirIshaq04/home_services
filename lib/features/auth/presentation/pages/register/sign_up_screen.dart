@@ -165,10 +165,9 @@ class SignUpScreen extends StatelessWidget {
                       fontSize: 15,
                     ),
                 onTap: () {
-                  
                   final email = emailController.text.trim();
                   final password = passwordController.text.trim();
-                   print("[DEBUG] Email: '$email', Password: '$password'");
+                  print("[DEBUG] Email: '$email', Password: '$password'");
                   context
                       .read<AuthCubit>()
                       .register(email: email, password: password);
@@ -206,12 +205,18 @@ class SignUpScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: SocialSigninWidget(
-                      text: "Google", image: Assets.images.main.google),
+                      onTap: () {
+                        context.read<AuthCubit>().googleSignIn();
+                      },
+                      text: "Google",
+                      image: Assets.images.main.google),
                 ),
                 const Gap(10),
                 Expanded(
                   child: SocialSigninWidget(
-                      text: "Apple", image: Assets.images.main.apple),
+                      onTap: () {},
+                      text: "Apple",
+                      image: Assets.images.main.apple),
                 ),
               ],
             ),

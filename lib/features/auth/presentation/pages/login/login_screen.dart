@@ -196,6 +196,7 @@ class LoginScreen extends StatelessWidget {
           children: [
             Expanded(
               child: SocialSigninWidget(
+                onTap: (){},
                 text: "Google",
                 image: Assets.images.main.google,
               ),
@@ -203,6 +204,7 @@ class LoginScreen extends StatelessWidget {
             const Gap(10),
             Expanded(
               child: SocialSigninWidget(
+                   onTap: (){},
                 text: "Apple",
                 image: Assets.images.main.apple,
               ),
