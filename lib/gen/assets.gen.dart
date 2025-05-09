@@ -60,6 +60,10 @@ class $AssetsImagesMainGen {
   /// File path: assets/images/main/one.png
   AssetGenImage get one => const AssetGenImage('assets/images/main/one.png');
 
+  /// File path: assets/images/main/one_onboard.png
+  AssetGenImage get oneOnboard =>
+      const AssetGenImage('assets/images/main/one_onboard.png');
+
   /// File path: assets/images/main/reviews_image.png
   AssetGenImage get reviewsImage =>
       const AssetGenImage('assets/images/main/reviews_image.png');
@@ -67,8 +71,19 @@ class $AssetsImagesMainGen {
   /// File path: assets/images/main/splash_text.svg
   String get splashText => 'assets/images/main/splash_text.svg';
 
+  /// File path: assets/images/main/sv_onboard1.svg
+  String get svOnboard1 => 'assets/images/main/sv_onboard1.svg';
+
   /// File path: assets/images/main/two.png
   AssetGenImage get two => const AssetGenImage('assets/images/main/two.png');
+
+  /// File path: assets/images/main/two_onb.png
+  AssetGenImage get twoOnb =>
+      const AssetGenImage('assets/images/main/two_onb.png');
+
+  /// File path: assets/images/main/white_briefcase.png
+  AssetGenImage get whiteBriefcase =>
+      const AssetGenImage('assets/images/main/white_briefcase.png');
 
   /// List of all assets
   List<dynamic> get values => [
@@ -80,9 +95,13 @@ class $AssetsImagesMainGen {
     onboardingone,
     onboardingtwo,
     one,
+    oneOnboard,
     reviewsImage,
     splashText,
+    svOnboard1,
     two,
+    twoOnb,
+    whiteBriefcase,
   ];
 }
 

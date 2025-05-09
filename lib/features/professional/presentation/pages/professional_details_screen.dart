@@ -24,7 +24,7 @@ class ProfessionalDetailsScreen extends StatelessWidget {
       appBar: CustomAppBar(
         leadingIcon: Icons.chevron_left,
         onTap: () {
-          navigationService.to(name: Routes.ACCOUNTTYPE);
+           navigationService.to(name: Routes.ONBOARDING);
         },
         leadingIconColor: Color(0xffB8B8B8),
         leadingText: "Back",

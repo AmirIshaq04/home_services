@@ -196,7 +196,7 @@ class LoginScreen extends StatelessWidget {
           children: [
             Expanded(
               child: SocialSigninWidget(
-                onTap: (){},
+                onTap: () {},
                 text: "Google",
                 image: Assets.images.main.google,
               ),
@@ -204,7 +204,7 @@ class LoginScreen extends StatelessWidget {
             const Gap(10),
             Expanded(
               child: SocialSigninWidget(
-                   onTap: (){},
+                onTap: () {},
                 text: "Apple",
                 image: Assets.images.main.apple,
               ),
@@ -223,15 +223,16 @@ class LoginScreen extends StatelessWidget {
                     ),
               ),
               TextSpan(
-                  text: "Sign Up",
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 14,
-                        color: Color(0xff12CCB7),
-                      ),
-                  recognizer: TapGestureRecognizer()
-                    ..onTap = () {
-                      navigationService.to(name: Routes.REGISTER);
-                    }),
+                text: "Sign Up",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: Color(0xff12CCB7),
+                    ),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () {
+                    navigationService.to(name: Routes.ONBOARDING);
+                  },
+              ),
             ],
           ),
         ),

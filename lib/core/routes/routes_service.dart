@@ -108,12 +108,12 @@ abstract class RouteServices {
   ///--> Add your application routes here!
   static Map<String, Widget Function(BuildContext context)> routes = {
     // Routes.INITIAL: (context) => const InitialPage(),
-    Routes.ONBOARDING: (context) => const OnboardingScreen(),
+    Routes.ONBOARDING: (context) => OnboardingScreen(),
     Routes.LOGINSCREEN: (context) => const LoginScreen(),
     Routes.REGISTER: (context) =>  SignUpScreen(),
     Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
-    Routes.ACCOUNTTYPE: (context) => const AccountType(),
+   // Routes.ACCOUNTTYPE: (context) => const AccountType(),
     Routes.CUSTOMERDETAILSSCREEN: (context) => CustomerDetailsScreen(),
     Routes.CUSTOMERREGISTERATIONSUCCESS: (context) =>
         CustomerRegisterationSuccess(),
