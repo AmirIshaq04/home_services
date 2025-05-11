@@ -2,9 +2,10 @@ import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/acc
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AccountTypeCubit extends Cubit<AccountTypeState> {
-  AccountTypeCubit() : super(AccountTypeState());
+  AccountTypeCubit()
+      : super(AccountTypeState(selected: SelectedAccountType.customer));
 
-  void selectedType(SelectedAccountType? type) {
+  void selectedType(SelectedAccountType type) {
     emit(
       state.copyWith(selected: type),
     );

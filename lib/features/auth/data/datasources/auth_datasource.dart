@@ -42,25 +42,50 @@ class AuthDatasource {
 
   Future<ResponseModel> signUp(ResgisterRequestModel model) async {
     try {
-      var response = await _baseHttp.post(
-        endPointURL: ApiKeys.register,
+      final formData = await model.toFormData();
+
+      kLog(
+          "Sending fields: ${formData.fields.map((e) => '${e.key}: ${e.value}')}");
+      if (formData.files.isNotEmpty) {
+        kLog("Sending file: ${formData.files.first.value.filename}");
+      }
+
+      var response = await _baseHttp.post<Map<String, dynamic>>(
+        endPointURL: ApiKeys.customerRegister,
         addToCache: false,
-        data: model.toJson(),
+        data: formData,
       );
-      kLog("Response: $response");
-      return ResponseModel.fromJson(response);
+
+      if (response == null) {
+        throw ServerException("Empty response from server");
+      }
+      final dioResponse = _baseHttp.lastResponse;
+
+      // return ResponseModel.fromJson(response);
+      return ResponseModel(
+        message: response["message"]
+                ?.toString()
+                .replaceAll("[", "")
+                .replaceAll("]", "") ??
+            'No message',
+        error: response["error"],
+        statusCode: dioResponse?.statusCode,
+        data: response["data"],
+      );
     } on DioException catch (e) {
-      kLog(
-        e.message.toString(),
-      );
-      throw ServerException(
-        e.toString(),
-      );
-    } catch (e) {
-      kLog(
-        e.toString(),
-      );
-      rethrow;
+      String errorMessage = 'Registration failed';
+
+      if (e.response?.data != null) {
+        if (e.response!.data is Map) {
+          errorMessage = e.response!.data['message'] ??
+              e.response!.data['error'] ??
+              'Server error ${e.response!.statusCode}';
+        } else {
+          errorMessage = e.response!.data.toString();
+        }
+      }
+
+      throw ServerException(errorMessage);
     }
   }
 }

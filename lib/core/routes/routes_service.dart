@@ -97,8 +97,8 @@ abstract class Routes {
   static const DEACTIVATEPROFESSIONAL = '/deactivateProfessional';
   static const PAYMENTMANAGEMENT = '/paymentManagement';
   static const ADDACCOUNTS = '/addAccounts';
-   static const ACCOUNTS = '/accounts';
-   static const WIDHDRAWPAYMENTS = '/widhdrawPayment';
+  static const ACCOUNTS = '/accounts';
+  static const WIDHDRAWPAYMENTS = '/widhdrawPayment';
 }
 
 abstract class RouteServices {
@@ -110,10 +110,10 @@ abstract class RouteServices {
     // Routes.INITIAL: (context) => const InitialPage(),
     Routes.ONBOARDING: (context) => OnboardingScreen(),
     Routes.LOGINSCREEN: (context) => const LoginScreen(),
-    Routes.REGISTER: (context) =>  SignUpScreen(),
+    // Routes.REGISTER: (context) =>  SignUpScreen(),
     Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
-   // Routes.ACCOUNTTYPE: (context) => const AccountType(),
+    // Routes.ACCOUNTTYPE: (context) => const AccountType(),
     Routes.CUSTOMERDETAILSSCREEN: (context) => CustomerDetailsScreen(),
     Routes.CUSTOMERREGISTERATIONSUCCESS: (context) =>
         CustomerRegisterationSuccess(),

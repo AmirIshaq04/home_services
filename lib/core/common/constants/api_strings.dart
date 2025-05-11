@@ -1,4 +1,4 @@
 abstract class ApiKeys {
-  static String get register => "/auth/signup";
+  static String get customerRegister => "/user/createUserProfile";
   static String get googleLogin => "/auth/google";
 }

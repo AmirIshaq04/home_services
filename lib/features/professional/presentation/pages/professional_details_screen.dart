@@ -24,7 +24,7 @@ class ProfessionalDetailsScreen extends StatelessWidget {
       appBar: CustomAppBar(
         leadingIcon: Icons.chevron_left,
         onTap: () {
-           navigationService.to(name: Routes.ONBOARDING);
+          navigationService.to(name: Routes.ONBOARDING);
         },
         leadingIconColor: Color(0xffB8B8B8),
         leadingText: "Back",
@@ -44,6 +44,10 @@ class ProfessionalDetailsScreen extends StatelessWidget {
             _profileHeader(context),
             const Gap(60),
             ProfileDetailsWidget(
+              termsOnChanged: (value) {},
+              termsvalue: false,
+              twoFactorOnChanged: (value) {},
+              twoFactorvalue: false,
               firstNameController: firsNameController,
               secondNameController: secondNameController,
               emailController: emailAddressController,

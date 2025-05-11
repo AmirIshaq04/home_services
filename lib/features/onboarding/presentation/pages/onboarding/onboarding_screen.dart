@@ -134,19 +134,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 onSelected: () {
                   navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
                 },
-                imageColor: state.selected == SelectedAccountType.custommer
+                imageColor: state.selected == SelectedAccountType.customer
                     ? PrimaryColors.whiteColor
                     : PrimaryColors.darkGreenColor,
-                selected: state.selected == SelectedAccountType.custommer,
-                type: SelectedAccountType.custommer,
+                selected: state.selected == SelectedAccountType.customer,
+                type: SelectedAccountType.customer,
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: state.selected == SelectedAccountType.custommer
+                    color: state.selected == SelectedAccountType.customer
                         ? Colors.transparent
                         : PrimaryColors.lightGray,
                   ),
                   borderRadius: AppBorderRadius.BORDER_RADIUS_26,
-                  color: state.selected == SelectedAccountType.custommer
+                  color: state.selected == SelectedAccountType.customer
                       ? PrimaryColors.darkGreenColor
                       : PrimaryColors.whiteColor,
                 ),

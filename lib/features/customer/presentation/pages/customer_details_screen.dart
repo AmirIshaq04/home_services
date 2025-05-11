@@ -1,10 +1,14 @@
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit_state.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/features/widgets/profile_details_widget.dart';
 import 'package:beatask_flutter/features/widgets/profile_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 class CustomerDetailsScreen extends StatelessWidget {
@@ -42,19 +46,50 @@ class CustomerDetailsScreen extends StatelessWidget {
           children: [
             _profileHeader(context),
             const Gap(60),
-            ProfileDetailsWidget(
-              firstNameController: firsNameController,
-              secondNameController: secondNameController,
-              emailController: emailAddressController,
-              phoneController: phoneController,
-              passwordController: passwordController,
-              addressController: homeAddressController,
-              descriptionController: descriptionController,
-              descriptionText: "Home Address",
-              onTap: () {
-                navigationService.to(name: Routes.CUSTOMERREGISTERATIONSUCCESS);
-              },
-            )
+            BlocBuilder<AuthCubit, AuthCubitState>(builder: (context, state) {
+              return ProfileDetailsWidget(
+                firstNameController: firsNameController,
+                secondNameController: secondNameController,
+                emailController: emailAddressController,
+                phoneController: phoneController,
+                passwordController: passwordController,
+                addressController: homeAddressController,
+                descriptionController: descriptionController,
+                descriptionText: "Home Address",
+                twoFactorvalue: state.twoFactorAuth,
+                twoFactorOnChanged: (value) {
+                  context.read<AuthCubit>().onTwoFactorAuth(value ?? false);
+                },
+                termsvalue: state.agreedToTerms,
+                termsOnChanged: (value) {
+                  context.read<AuthCubit>().onAgreedToTerms(value ?? false);
+                },
+                onTap: () {
+                  final accountType =
+                      context.read<AccountTypeCubit>().state.selected;
+                 // final accountType = "customer";
+
+                  final email = emailAddressController.text.trim();
+                  final firstName = firsNameController.text.trim();
+                  final secondName = secondNameController.text.trim();
+                  final phone = phoneController.text.trim();
+                  final password = passwordController.text.trim();
+                  final homeAddress = homeAddressController.text.trim();
+                  final description = descriptionController.text.trim();
+                  final profileImage = state.profilePicture;
+                  context.read<AuthCubit>().register(
+                      email: email,
+                      password: password,
+                      firstName: firstName,
+                      lastName: secondName,
+                      phone: phone,
+                      description: description,
+                      profileImage: profileImage,
+                      accountType: accountType,
+                      homeAddress: homeAddress);
+                },
+              );
+            })
           ],
         ).padding(
           EdgeInsets.symmetric(horizontal: 17, vertical: 0),
@@ -67,7 +102,13 @@ class CustomerDetailsScreen extends StatelessWidget {
     return Column(
       children: [
         const Gap(15),
-        ProfileWidget().center(),
+        BlocBuilder<AuthCubit, AuthCubitState>(builder: (context, state) {
+          return GestureDetector(
+              onTap: () {
+                context.read<AuthCubit>().pickProfile();
+              },
+              child: ProfileWidget().center());
+        }),
         const Gap(
           10,
         ),

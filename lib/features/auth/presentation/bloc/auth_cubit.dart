@@ -4,10 +4,13 @@ import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/google_signin_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/register_usecase.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_state.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AuthCubit extends Cubit<AuthCubitState> {
   final RegisterUsecase _registerUsecase;
@@ -18,116 +21,107 @@ class AuthCubit extends Cubit<AuthCubitState> {
           AuthCubitState(),
         );
 
-        
-        Future<void> googleSignIn() async {
-  emit(state.copyWith(status: AuthStatus.loading));
+  onAgreedToTerms(bool value) {
+    emit(state.copyWith(agreedToTerms: value));
+  }
 
-  final result = await _googleSignInUsecase.call();
+  onTwoFactorAuth(bool value) {
+    emit(state.copyWith(twoFactorAuth: value));
+  }
 
-  result.fold(
-    (redirectUrl) async {
-      try {
-        debugPrint("Starting authentication with URL: $redirectUrl");
-        
-        final authResult = await FlutterWebAuth2.authenticate(
-          url: redirectUrl,
-          callbackUrlScheme: 'beatask', // Changed to match manifest
-         // preferEphemeral: true,
-        );
+  //
+  final ImagePicker imagePicker = ImagePicker();
+  Future<void> pickProfile() async {
+    final XFile? selectedImage =
+        await imagePicker.pickImage(source: ImageSource.gallery);
+    emit(state.copyWith(profilePicture: selectedImage));
+  }
 
-        debugPrint("Auth result: $authResult");
-        final uri = Uri.parse(authResult);
-        final token = uri.queryParameters['token'];
-        
-        if (token != null) {
-          navigationService.to(name: Routes.HOME);
-        } else {
+  Future<void> googleSignIn() async {
+    emit(state.copyWith(status: AuthStatus.loading));
+
+    final result = await _googleSignInUsecase.call();
+    result.fold(
+      (redirectUrl) async {
+        try {
+          debugPrint("Starting authentication with URL: $redirectUrl");
+
+          final authResult = await FlutterWebAuth2.authenticate(
+            url: redirectUrl,
+            callbackUrlScheme: 'beatask',
+            // preferEphemeral: true,
+          );
+
+          debugPrint("Auth result: $authResult");
+          final uri = Uri.parse(authResult);
+          final token = uri.queryParameters['token'];
+
+          if (token != null) {
+            navigationService.to(name: Routes.HOME);
+          } else {
+            emit(state.copyWith(
+              status: AuthStatus.failure,
+              errorMessage: 'Authentication succeeded but no token received',
+            ));
+          }
+        } catch (e) {
           emit(state.copyWith(
             status: AuthStatus.failure,
-            errorMessage: 'Authentication succeeded but no token received',
+            errorMessage: 'Google sign-in failed: ${e.toString()}',
           ));
         }
-      } catch (e) {
+      },
+      (failure) {
         emit(state.copyWith(
           status: AuthStatus.failure,
-          errorMessage: 'Google sign-in failed: ${e.toString()}',
+          errorMessage: failure.message,
         ));
-      }
-    },
-    (failure) {
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: failure.message,
-      ));
-    },
-  );
-}
-  // Future<void> googleSignIn() async {
-  //   emit(state.copyWith(status: AuthStatus.loading));
+      },
+    );
+  }
 
-  //   final result = await _googleSignInUsecase.call();
-
-  //   result.fold(
-  //     (redirectUrl) async {
-  //       try {
-  //         print("Redirect URL: $redirectUrl");
-
-  //         final authResult = await FlutterWebAuth2.authenticate(
-  //           url: redirectUrl,
-  //           callbackUrlScheme: 'com.example.beatask',
-  //         );
-  //           print("Full deep link: $authResult"); // Debug the entire URL
-  //         print("Raw deep link result: $authResult"); // Debug 4
-  //         final uri = Uri.parse(authResult);
-  //         print("Parsed URI: $uri"); // Debug 5
-  //         print("Token from URI: ${uri.queryParameters['token']}"); // Debug 6
-  //         final token = uri.queryParameters['token']; // Extract token
-  //         // if (uri.queryParameters.containsKey('token')) {
-  //         //   navigationService.to(name: Routes.HOME);
-  //         // }
-  //         if (token != null) {
-  //           // Save token and navigate
-  //           navigationService.to(name: Routes.HOME);
-  //         } else {
-  //           print("Token not found");
-  //         }
-  //       } catch (e) {
-  //         print("Token not found in catch");
-  //         emit(state.copyWith(
-  //           status: AuthStatus.failure,
-  //           errorMessage: 'Google sign-in failed',
-  //         ));
-  //       }
-  //     },
-  //     (failure) {
-  //       emit(state.copyWith(
-  //         status: AuthStatus.failure,
-  //         errorMessage: failure.message,
-  //       ));
-  //     },
-  //   );
-  // }
   Future<void> register({
     required String email,
     required String password,
+    required String firstName,
+    required String lastName,
+    required String phone,
+    required String description,
+    required XFile? profileImage,
+    required SelectedAccountType accountType,
+    required String homeAddress,
   }) async {
-    emit(state.copyWith(status: AuthStatus.loading));
+    final progress = ProgressHUD.of(navigationService.context);
+    // emit(state.copyWith(status: AuthStatus.loading));
 
     try {
-      final model = ResgisterRequestModel(email: email, password: password);
+      final model = ResgisterRequestModel(
+          email: email,
+          password: password,
+          accountType: accountType,
+          agreedToTerms: state.agreedToTerms,
+          description: description,
+          firstName: firstName,
+          lastName: lastName,
+          homeAddress: homeAddress,
+          phone: phone,
+          profileImage: profileImage,
+          twoFactorAuth: state.twoFactorAuth);
       FocusManager.instance.primaryFocus?.unfocus();
-
+      progress?.show();
       final result = await _registerUsecase.call(model);
 
       result.fold(
         (response) {
-          emit(state.copyWith(status: AuthStatus.success));
+          // emit(state.copyWith(status: AuthStatus.success));
+          progress?.dismiss();
           toast(response.message);
-          if (response.statusCode == null) {
-            navigationService.to(name: Routes.ACCOUNTTYPE);
+          if (response.statusCode.toString() == '201') {
+            navigationService.to(name: Routes.OTPVERIFICATION);
           }
         },
         (error) {
+          progress?.dismiss();
           emit(state.copyWith(
             status: AuthStatus.failure,
             errorMessage: error.message,
@@ -136,11 +130,11 @@ class AuthCubit extends Cubit<AuthCubitState> {
         },
       );
     } catch (e) {
+      progress?.dismiss();
       emit(state.copyWith(
         status: AuthStatus.failure,
         errorMessage: 'Unexpected error occurred',
       ));
     }
   }
-
 }

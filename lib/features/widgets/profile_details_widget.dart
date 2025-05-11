@@ -15,9 +15,17 @@ class ProfileDetailsWidget extends StatelessWidget {
   final TextEditingController addressController;
   final TextEditingController descriptionController;
   final String descriptionText;
+  final bool termsvalue;
+  final bool twoFactorvalue;
+  final ValueChanged<bool?> termsOnChanged;
+  final ValueChanged<bool?> twoFactorOnChanged;
   const ProfileDetailsWidget(
       {super.key,
       required this.onTap,
+      required this.termsOnChanged,
+      required this.termsvalue,
+      required this.twoFactorOnChanged,
+      required this.twoFactorvalue,
       required this.descriptionText,
       required this.firstNameController,
       required this.secondNameController,
@@ -157,10 +165,9 @@ class ProfileDetailsWidget extends StatelessWidget {
               alignment: Alignment.centerLeft,
               scale: 0.8,
               child: Checkbox(
-                activeColor: PrimaryColors.darkGreenColor,
-                value: true,
-                onChanged: (value) {},
-              ),
+                  activeColor: PrimaryColors.darkGreenColor,
+                  value: termsvalue,
+                  onChanged: termsOnChanged),
             ),
             Expanded(
               child: RichText(
@@ -193,10 +200,9 @@ class ProfileDetailsWidget extends StatelessWidget {
               alignment: Alignment.centerLeft,
               scale: 0.8,
               child: Checkbox(
-                activeColor: PrimaryColors.darkGreenColor,
-                value: true,
-                onChanged: (value) {},
-              ),
+                  activeColor: PrimaryColors.darkGreenColor,
+                  value: twoFactorvalue,
+                  onChanged: twoFactorOnChanged),
             ),
             Expanded(
               child: RichText(
