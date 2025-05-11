@@ -15,6 +15,7 @@ import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_p
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/subscription_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/upload_documents/upload_documents_cubit.dart';
+import 'package:beatask_flutter/features/widgets/password_textfield.dart';
 import 'package:get_it/get_it.dart';
 
 final sl = GetIt.instance;
@@ -41,7 +42,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => RegisterUsecase(
         sl(),
       ));
-  sl.registerLazySingleton(() => GoogleSignInUsecase(sl())); 
+  sl.registerLazySingleton(() => GoogleSignInUsecase(sl()));
   // sl.registerLazySingleton(() => CompanyRegisterUsecase(sl()));
   // sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
   // sl.registerLazySingleton(() => LoginUsecase(sl()));
@@ -68,6 +69,9 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => SubscriptionCubit());
   sl.registerFactory(
     () => ProfessionalProfileEditCubit(),
+  );
+  sl.registerFactory(
+    () => PasswordVisibilityCubit(),
   );
   // sl.registerFactory(() => BorderRadiusCubit());
   // sl.registerFactory(() => InboxCubit());

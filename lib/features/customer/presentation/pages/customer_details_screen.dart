@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
@@ -12,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 class CustomerDetailsScreen extends StatelessWidget {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   CustomerDetailsScreen({super.key});
   final TextEditingController firsNameController = TextEditingController();
   final TextEditingController secondNameController = TextEditingController();
@@ -48,6 +52,7 @@ class CustomerDetailsScreen extends StatelessWidget {
             const Gap(60),
             BlocBuilder<AuthCubit, AuthCubitState>(builder: (context, state) {
               return ProfileDetailsWidget(
+                formKey: _formKey,
                 firstNameController: firsNameController,
                 secondNameController: secondNameController,
                 emailController: emailAddressController,
@@ -65,28 +70,56 @@ class CustomerDetailsScreen extends StatelessWidget {
                   context.read<AuthCubit>().onAgreedToTerms(value ?? false);
                 },
                 onTap: () {
-                  final accountType =
-                      context.read<AccountTypeCubit>().state.selected;
-                 // final accountType = "customer";
+                  final profile =
+                      context.read<AuthCubit>().state.profilePicture;
+                  if (profile == null) {
+                    context.read<AuthCubit>().toggleImageError(true);
+                    return;
+                  } else {
+                    context.read<AuthCubit>().toggleImageError(false);
+                  }
+                  if (_formKey.currentState?.validate() ?? false) {
+                    if (!state.agreedToTerms) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                            content:
+                                Text('Please accept terms and conditions')),
+                      );
+                      return;
+                    }
 
-                  final email = emailAddressController.text.trim();
-                  final firstName = firsNameController.text.trim();
-                  final secondName = secondNameController.text.trim();
-                  final phone = phoneController.text.trim();
-                  final password = passwordController.text.trim();
-                  final homeAddress = homeAddressController.text.trim();
-                  final description = descriptionController.text.trim();
-                  final profileImage = state.profilePicture;
-                  context.read<AuthCubit>().register(
-                      email: email,
-                      password: password,
-                      firstName: firstName,
-                      lastName: secondName,
-                      phone: phone,
-                      description: description,
-                      profileImage: profileImage,
-                      accountType: accountType,
-                      homeAddress: homeAddress);
+                    if (!state.twoFactorAuth) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                            content: Text(
+                                'Please enable two-factor authentication')),
+                      );
+                      return;
+                    }
+                    final accountType =
+                        context.read<AccountTypeCubit>().state.selected;
+
+                    final email = emailAddressController.text.trim();
+                    final firstName = firsNameController.text.trim();
+                    final secondName = secondNameController.text.trim();
+                    final phone = phoneController.text.trim();
+                    final password = passwordController.text.trim();
+                    final homeAddress = homeAddressController.text.trim();
+                    final description = descriptionController.text.trim();
+                    final profileImage = state.profilePicture;
+
+                    context.read<AuthCubit>().register(
+                          email: email,
+                          password: password,
+                          firstName: firstName,
+                          lastName: secondName,
+                          phone: phone,
+                          description: description,
+                          profileImage: profileImage,
+                          accountType: accountType,
+                          homeAddress: homeAddress,
+                        );
+                  }
                 },
               );
             })
@@ -99,27 +132,44 @@ class CustomerDetailsScreen extends StatelessWidget {
   }
 
   Widget _profileHeader(BuildContext context) {
-    return Column(
-      children: [
-        const Gap(15),
-        BlocBuilder<AuthCubit, AuthCubitState>(builder: (context, state) {
-          return GestureDetector(
+    return BlocBuilder<AuthCubit, AuthCubitState>(
+      builder: (context, state) {
+        return Column(
+          children: [
+            const Gap(15),
+            GestureDetector(
               onTap: () {
                 context.read<AuthCubit>().pickProfile();
               },
-              child: ProfileWidget().center());
-        }),
-        const Gap(
-          10,
-        ),
-        Text(
-          "Add a profile picture",
-          style: Theme.of(context)
-              .textTheme
-              .bodySmall
-              ?.copyWith(fontSize: 18, color: Color(0xff2A2A2A)),
-        ),
-      ],
+              child: state.profilePicture != null
+                  ? CircleAvatar(
+                      radius: 50,
+                      backgroundColor: const Color(0xffEDEDED),
+                      backgroundImage:
+                          FileImage(File(state.profilePicture!.path)),
+                    )
+                  : ProfileWidget().center(),
+            ),
+            const Gap(10),
+            Text(
+              "Add a profile picture",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(fontSize: 18, color: Color(0xff2A2A2A)),
+            ),
+            if (state.showImageError)
+              Padding(
+                padding: EdgeInsets.only(top: 6),
+                child: Text("Profile picture is required.",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: 12,
+                          color: PrimaryColors.unsuccessfulTextColor,
+                        )),
+              ),
+          ],
+        );
+      },
     );
   }
 }

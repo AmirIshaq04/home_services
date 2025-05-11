@@ -34,7 +34,12 @@ class AuthCubit extends Cubit<AuthCubitState> {
   Future<void> pickProfile() async {
     final XFile? selectedImage =
         await imagePicker.pickImage(source: ImageSource.gallery);
-    emit(state.copyWith(profilePicture: selectedImage));
+    emit(state.copyWith(profilePicture: selectedImage, showImageError: false));
+  }
+
+  void toggleImageError(bool isError) {
+    debugPrint('Setting showImageError to $isError');
+    emit(state.copyWith(showImageError: isError));
   }
 
   Future<void> googleSignIn() async {

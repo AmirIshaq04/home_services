@@ -5,6 +5,7 @@ enum AuthStatus { initial, loading, success, failure }
 
 class AuthCubitState extends Equatable {
   final AuthStatus status;
+  final bool showImageError;
   final String? errorMessage;
   final String? authToken;
   final bool agreedToTerms;
@@ -13,6 +14,7 @@ class AuthCubitState extends Equatable {
   const AuthCubitState({
     this.status = AuthStatus.initial,
     this.errorMessage,
+    this.showImageError = false,
     this.agreedToTerms = false,
     this.twoFactorAuth = false,
     this.authToken,
@@ -24,6 +26,7 @@ class AuthCubitState extends Equatable {
     XFile? profilePicture,
     bool? agreedToTerms,
     bool? twoFactorAuth,
+    bool? showImageError,
     String? errorMessage,
     String? authToken,
   }) {
@@ -31,6 +34,7 @@ class AuthCubitState extends Equatable {
       status: status ?? this.status,
       agreedToTerms: agreedToTerms ?? this.agreedToTerms,
       twoFactorAuth: twoFactorAuth ?? this.twoFactorAuth,
+      showImageError: showImageError ?? this.showImageError,
       profilePicture: profilePicture ?? this.profilePicture,
       errorMessage: errorMessage ?? this.errorMessage,
       authToken: authToken ?? this.authToken,
@@ -44,6 +48,7 @@ class AuthCubitState extends Equatable {
         authToken,
         profilePicture,
         agreedToTerms,
-        twoFactorAuth
+        twoFactorAuth,
+        showImageError,
       ];
 }

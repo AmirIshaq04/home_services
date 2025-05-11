@@ -12,10 +12,14 @@ class TextFieldWidget extends StatelessWidget {
   final bool enabled;
   final EdgeInsetsGeometry? contentPadding;
   final TextEditingController? controller;
+  final String? Function(String?)? validator;
+  final AutovalidateMode? autovalidateMode;
   const TextFieldWidget({
     super.key,
     required this.hint,
     this.icon,
+    this.validator,
+    this.autovalidateMode,
     this.keyboardType,
     this.contentPadding,
     this.enabled = true,
@@ -27,7 +31,9 @@ class TextFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
+      validator: validator,
+      autovalidateMode: autovalidateMode,
       cursorHeight: 18,
       cursorColor: Colors.black54,
       keyboardType: keyboardType,

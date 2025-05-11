@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class ProfessionalDetailsScreen extends StatelessWidget {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   ProfessionalDetailsScreen({super.key});
   final TextEditingController firsNameController = TextEditingController();
   final TextEditingController secondNameController = TextEditingController();
@@ -44,6 +45,7 @@ class ProfessionalDetailsScreen extends StatelessWidget {
             _profileHeader(context),
             const Gap(60),
             ProfileDetailsWidget(
+              formKey: _formKey,
               termsOnChanged: (value) {},
               termsvalue: false,
               twoFactorOnChanged: (value) {},
