@@ -1,6 +1,9 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.dart';
 import 'package:beatask_flutter/features/widgets/button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,8 +11,8 @@ import 'package:gap/gap.dart';
 import 'package:pinput/pinput.dart';
 
 class OtpForm extends StatelessWidget {
-  // final bool isCompany;
-  //final String email;
+  final bool isProfessional;
+  final String email;
   String otp = "";
   final defaultPinTheme = PinTheme(
     width: 100,
@@ -25,12 +28,7 @@ class OtpForm extends StatelessWidget {
       borderRadius: AppBorderRadius.BORDER_RADIUS_9,
     ),
   );
-  OtpForm({
-    super.key,
-    //required this.isCompany,
-
-    //required this.email
-  });
+  OtpForm({super.key, required this.isProfessional, required this.email});
 
   @override
   Widget build(BuildContext context) {
@@ -41,26 +39,41 @@ class OtpForm extends StatelessWidget {
           length: 6,
           onCompleted: (val) => otp = val,
         ),
-        const Gap(33),
-
-        const Gap(46),
         ButtonWidget(
+          borderRadius: 31,
+          color: Color(0xff12CCB7),
           label: "Verify",
-          onTap: () {},
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                fontSize: 18,
+              ),
+          onTap: () {
+            context.read<OtpCubit>().verifyOTP(
+                email: email, otp: otp, isProfessional: isProfessional);
+          },
         ),
-        // OutlineButtonWidget(
-        //   label: Strings.confirmOtp,
-        //   width: MediaQuery.of(context).size.width,
-        //   trailing: null,
-        //   onTap: () {
-        //     context
-        //         .read<OtpVerifyEmailCubit>()
-        //         .verifyOTP(email: email, otp: otp);
-        //     // context
-        //     //     .read<OtpCubit>()
-        //     //     .verifyOTP(isCompany: isCompany, email: email, otp: otp);
-        //   },
-        // ),
+          const Gap(
+                20,
+              ),
+              RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: "Resend Code ",
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontSize: 14,
+                            color: Color(0xff1E1E1E),
+                          ),
+                    ),
+                    TextSpan(
+                      text: "0:30",
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontSize: 14,
+                            color: Color(0xff12CCB7),
+                          ),
+                    ),
+                  ],
+                ),
+              ).center()
       ],
     );
   }

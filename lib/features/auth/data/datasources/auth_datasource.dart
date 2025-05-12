@@ -6,6 +6,7 @@ import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
 import 'package:dio/dio.dart';
 
@@ -86,6 +87,32 @@ class AuthDatasource {
       }
 
       throw ServerException(errorMessage);
+    }
+  }
+
+  //otp
+  Future<ResponseModel> verifyOtp(OtpRequestModel model) async {
+    try {
+      var response = await _baseHttp.post(
+        endPointURL: ApiKeys.verifyOtp,
+        addToCache: false,
+        header: {
+          "x-client-device": "mobile",
+          "x-client-ip": "mobile",
+        },
+        data: model.toJson(),
+      );
+
+      kLog("OTP Response Raw: $response");
+      return ResponseModel.fromJson(response);
+
+      // return ResponseModel.fromJson(response);
+    } on DioException catch (e) {
+      kLog(e.message.toString());
+      throw ServerException(e.toString());
+    } catch (e) {
+      kLog(e.toString());
+      rethrow;
     }
   }
 }

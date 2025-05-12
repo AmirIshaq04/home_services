@@ -43,7 +43,9 @@ class CustomeOtp extends StatelessWidget {
                     ),
               ),
               const Gap(20),
-              OtpForm(),
+              // OtpForm(
+
+              // ),
               ButtonWidget(
                 borderRadius: 31,
                 color: Color(0xff12CCB7),

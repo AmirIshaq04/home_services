@@ -1,5 +1,6 @@
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
@@ -28,5 +29,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<ProfessionalNavbarCubit>(create: (_) => sl()),
     BlocProvider<SubscriptionCubit>(create: (_) => sl()),
     BlocProvider<ProfessionalProfileEditCubit>(create: (_) => sl()),
+    BlocProvider<OtpCubit>(create: (_) => sl()),
   ];
 }

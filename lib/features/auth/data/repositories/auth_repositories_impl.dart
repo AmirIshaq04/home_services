@@ -3,6 +3,7 @@ import 'package:beatask_flutter/core/error/failure.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
 import 'package:beatask_flutter/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dartz/dartz.dart';
@@ -39,6 +40,18 @@ class AuthRepositoriesImpl extends AuthRepository {
       );
     }
   }
+   @override
+  Future<Either<ResponseModel, Failure>> verifyOtp(
+      OtpRequestModel model) async {
+    try {
+      final response = await _authDatasource.verifyOtp(model);
 
+      return left(response);
+    } on ServerException {
+      return right(const ServerFailure('[verifyOtp]: Server failure'));
+    } catch (e) {
+      return right(const ConnectionFailure('[verifyOtp]: Connection failure'));
+    }
+  }
 
 }

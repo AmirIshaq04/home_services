@@ -2,6 +2,7 @@ import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/google_signin_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/register_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_state.dart';
@@ -122,7 +123,10 @@ class AuthCubit extends Cubit<AuthCubitState> {
           progress?.dismiss();
           toast(response.message);
           if (response.statusCode.toString() == '201') {
-            navigationService.to(name: Routes.OTPVERIFICATION);
+            navigationService.to(name: Routes.OTPVERIFICATION, arguments: {
+              'user': User(name: firstName, email: email).toJson(),
+              'isProfessional': false,
+            });
           }
         },
         (error) {

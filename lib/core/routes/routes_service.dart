@@ -1,4 +1,5 @@
 import 'package:beatask_flutter/core/services/log/log.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/account_type/account_type.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/forgot_password.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/login/login_screen.dart';
@@ -111,7 +112,7 @@ abstract class RouteServices {
     Routes.ONBOARDING: (context) => OnboardingScreen(),
     Routes.LOGINSCREEN: (context) => const LoginScreen(),
     // Routes.REGISTER: (context) =>  SignUpScreen(),
-    Routes.OTPVERIFICATION: (context) => const OtpScreen(),
+    //Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
     // Routes.ACCOUNTTYPE: (context) => const AccountType(),
     Routes.CUSTOMERDETAILSSCREEN: (context) => CustomerDetailsScreen(),
@@ -167,56 +168,16 @@ abstract class RouteServices {
           final args = settings.arguments as Map<String, dynamic>;
           return SerachResultsScreen(selectedText: args["selectedText"]);
         }
-        // if (settings.name == Routes.SEARCHRESULTSSCREEN) {
-        //   //final selectedText = settings.arguments as String;
-        //   final arg = settings.arguments as Map<String, dynamic>;
-        //   return SerachResultsScreen(selectedText: arg["selectedText"]);
-        // }
-        // if (settings.name == Routes.OTP) {
-        //   if (settings.arguments != null) {
-        //     final arg = settings.arguments as Map<String, dynamic>;
-        //     kLog(arg.toString());
-        //     return OtpScreen(
-        //       user: User.fromJson(arg["user"]),
-        //       isCompany: arg["isCompany"],
-        //     );
-        //   }
-        // }
-        // if (settings.name == Routes.NEW_PASSWORD) {
-        //   if (settings.arguments != null) {
-        //     final arg = settings.arguments as Map<String, dynamic>;
-        //     return NewPasswordScreen(
-        //       token: arg["token"],
-        //     );
-        //   }
-        // }
-
-        // if (settings.name == Routes.FORGOT_PASSWORD_OTP) {
-        //   if (settings.arguments != null) {
-        //     final arg = settings.arguments as Map<String, dynamic>;
-        //     return ForgotPasswordOtpScreen(
-        //       user: User.fromJson(arg["user"]),
-        //     );
-        //   }
-        // }
-        // if (settings.name == Routes.CANDIDATE_SETTING_EMAIL_OTP) {
-        //   if (settings.arguments != null) {
-        //     final arg = settings.arguments as Map<String, dynamic>;
-        //     kLog(arg.toString());
-        //     return EmailOtpVerification(
-        //       email: arg['email'],
-        //     );
-        //   }
-        // }
-        // if (settings.name == Routes.LOGIN) {
-        //   if (settings.arguments != null) {
-        //     final arg = settings.arguments as Map<String, dynamic>;
-        //     return LoginScreen(
-        //       isCompany: arg["isCompany"],
-        //     );
-        //   }
-        //   return const LoginScreen();
-        // }
+        if (settings.name == Routes.OTPVERIFICATION) {
+          if (settings.arguments != null) {
+            final arg = settings.arguments as Map<String, dynamic>;
+            kLog(arg.toString());
+            return OtpScreen(
+              user: User.fromJson(arg["user"]),
+              isProfessional: arg["isProfessional"],
+            );
+          }
+        }
         return RouteServices.routes[settings.name] == null
             ? Container()
             : RouteServices.routes[settings.name]!(context);
