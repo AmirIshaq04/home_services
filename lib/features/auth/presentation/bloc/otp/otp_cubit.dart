@@ -11,44 +11,68 @@ import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 
 class OtpCubit extends Cubit<OtpCubitState> {
   final VerifyOtpUsecases _verifyOtpUsecases;
-  OtpCubit(this._verifyOtpUsecases) : super(OtpCubitState());
+  OtpCubit(this._verifyOtpUsecases) : super(const OtpCubitState());
 
-  // sendOTP(String email) async {
-  //   final progress = ProgressHUD.of(navigationService.context);
-  //   progress?.show();
-  //   final OtpRequestModel model = OtpRequestModel(email: email);
-  //   final result = await _verifyOtpUsecases.call(model);
-  // }
+  // Call this method when OTP input changes
+  void onOtpChanged(String otp) {
+    final isValid = otp.length == 6; // Assuming 6-digit OTP
+    emit(state.copyWith(isOtpValid: isValid));
+  }
 
   verifyOTP({
     required bool isProfessional,
     required String email,
     required String otp,
   }) async {
+    if (!state.isOtpValid) return; // Prevent submission if OTP is invalid
+
+    emit(state.copyWith(isLoading: true));
     final progress = ProgressHUD.of(navigationService.context);
     progress?.show();
-    final OtpRequestModel model = OtpRequestModel(email: email, otp: otp);
-    final result = await _verifyOtpUsecases.call(model);
-    result.fold((response) {
+
+    try {
+      final OtpRequestModel model = OtpRequestModel(email: email, otp: otp);
+      final result = await _verifyOtpUsecases.call(model);
+
+      result.fold(
+        (response) {
+          progress?.dismiss();
+          emit(state.copyWith(isLoading: false));
+          
+          if (response.statusCode == 200) {
+            toast("Otp has been verified");
+            if (response.data != null) {
+              StorageService.saveValue(StorageKeys.user, response.data);
+            }
+
+            Future.delayed(Duration.zero, () {
+              if (isProfessional) {
+                navigationService.replaceAll(name: Routes.UPLOADDOCUMENTS);
+              } else {
+                navigationService.replaceAll(name: Routes.CUSTOMERNAVBAR);
+              }
+            });
+          } else {
+            emit(state.copyWith(errorMessage: response.message));
+            toast(response.message ?? 'OTP verification failed');
+          }
+        },
+        (error) {
+          progress?.dismiss();
+          emit(state.copyWith(
+            isLoading: false,
+            errorMessage: error.message,
+          ));
+          toast(error.message);
+        },
+      );
+    } catch (e) {
       progress?.dismiss();
-      print("otp responce$response");
-      print("otp responce${response.data}");
-      if (response.statusCode.toString() == '201') {
-        print("Success! Navigating...");
-  print("Response Data: ${response.data}");
-  navigationService.replaceAll(name: Routes.CUSTOMERNAVBAR);
-        //StorageService.saveValue(StorageKeys.user, response.data);
-        // if (isProfessional) {
-        //   navigationService.replaceAll(name: Routes.UPLOADDOCUMENTS);
-        // } else {
-        //   navigationService.replaceAll(name: Routes.CUSTOMERNAVBAR);
-        // }
-      } else {
-        toast(response.message);
-      }
-    }, (error) {
-      progress?.dismiss();
-      toast(error.message);
-    });
+      emit(state.copyWith(
+        isLoading: false,
+        errorMessage: e.toString(),
+      ));
+      toast('An error occurred: ${e.toString()}');
+    }
   }
 }

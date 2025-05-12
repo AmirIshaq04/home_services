@@ -90,10 +90,9 @@ class AuthDatasource {
     }
   }
 
-  //otp
   Future<ResponseModel> verifyOtp(OtpRequestModel model) async {
     try {
-      var response = await _baseHttp.post(
+      final response = await _baseHttp.post<Map<String, dynamic>>(
         endPointURL: ApiKeys.verifyOtp,
         addToCache: false,
         header: {
@@ -104,15 +103,40 @@ class AuthDatasource {
       );
 
       kLog("OTP Response Raw: $response");
-      return ResponseModel.fromJson(response);
+      kLog("Last Response Status: ${_baseHttp.lastResponse?.statusCode}");
 
-      // return ResponseModel.fromJson(response);
+      if (response == null) {
+        throw ServerException("Empty response from server");
+      }
+
+      return ResponseModel(
+        message:
+            response["message"]?.toString() ?? 'OTP verification successful',
+        error: response["error"]?.toString(),
+        statusCode: _baseHttp.lastResponse?.statusCode,
+        data: response,
+      );
     } on DioException catch (e) {
-      kLog(e.message.toString());
-      throw ServerException(e.toString());
+      kLog("DioError: ${e.message}");
+      kLog("Response Data: ${e.response?.data}");
+      kLog("Status Code: ${e.response?.statusCode}");
+
+      return ResponseModel(
+        message: e.response?.data['message']?.toString() ??
+            e.message ??
+            'OTP verification failed',
+        error: e.response?.data['error']?.toString() ?? 'Unknown error',
+        statusCode: e.response?.statusCode,
+        data: e.response?.data,
+      );
     } catch (e) {
-      kLog(e.toString());
-      rethrow;
+      kLog("Unexpected error: $e");
+      return ResponseModel(
+        message: 'Unexpected error occurred',
+        error: e.toString(),
+        statusCode: 500,
+        data: null,
+      );
     }
   }
 }

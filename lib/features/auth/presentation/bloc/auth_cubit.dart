@@ -98,8 +98,6 @@ class AuthCubit extends Cubit<AuthCubitState> {
     required String homeAddress,
   }) async {
     final progress = ProgressHUD.of(navigationService.context);
-    // emit(state.copyWith(status: AuthStatus.loading));
-
     try {
       final model = ResgisterRequestModel(
           email: email,
@@ -119,10 +117,10 @@ class AuthCubit extends Cubit<AuthCubitState> {
 
       result.fold(
         (response) {
-          // emit(state.copyWith(status: AuthStatus.success));
           progress?.dismiss();
-          toast(response.message);
+
           if (response.statusCode.toString() == '201') {
+            toast(response.message.toString());
             navigationService.to(name: Routes.OTPVERIFICATION, arguments: {
               'user': User(name: firstName, email: email).toJson(),
               'isProfessional': false,

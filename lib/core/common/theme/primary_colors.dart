@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class PrimaryColors {
   static Color get darkGreenColor => Color(0xff12CCB7);
+  static Color get disableButtonColor => Color.fromARGB(255, 146, 241, 230);
   static Color get greyBlackColor => Color(0xff2A2A2A);
   static Color get lightBlack => Color(0xffB8B8B8);
   static Color get darkBlack => Color(0xff181818);
