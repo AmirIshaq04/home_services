@@ -45,6 +45,7 @@ class ProfessionalDetailsScreen extends StatelessWidget {
             _profileHeader(context),
             const Gap(60),
             ProfileDetailsWidget(
+              buttonColor: Colors.green,
               formKey: _formKey,
               termsOnChanged: (value) {},
               termsvalue: false,

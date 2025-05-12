@@ -18,12 +18,14 @@ class ProfileDetailsWidget extends StatelessWidget {
   final TextEditingController descriptionController;
   final String descriptionText;
   final bool termsvalue;
+  final Color buttonColor;
   final bool twoFactorvalue;
   final ValueChanged<bool?> termsOnChanged;
   final ValueChanged<bool?> twoFactorOnChanged;
   const ProfileDetailsWidget(
       {super.key,
       required this.onTap,
+      required this.buttonColor,
       required this.formKey,
       required this.termsOnChanged,
       required this.termsvalue,
@@ -96,7 +98,7 @@ class ProfileDetailsWidget extends StatelessWidget {
               SizedBox(width: 12),
               Expanded(
                 child: TextFieldWidget(
-                   autovalidateMode: AutovalidateMode.onUserInteraction,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) {
                     if (value == null || !value.contains("@")) {
                       return "Please Enter valid email address";
@@ -118,7 +120,7 @@ class ProfileDetailsWidget extends StatelessWidget {
               SizedBox(width: 12),
               Expanded(
                 child: TextFieldWidget(
-                   autovalidateMode: AutovalidateMode.onUserInteraction,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return "Please Enter a valid phone number";
@@ -143,7 +145,7 @@ class ProfileDetailsWidget extends StatelessWidget {
               SizedBox(width: 12),
               Expanded(
                   child: PasswordTextField(
-                     autovalidateMode: AutovalidateMode.onUserInteraction,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return "Password is required";
@@ -181,7 +183,7 @@ class ProfileDetailsWidget extends StatelessWidget {
               SizedBox(width: 12),
               Expanded(
                 child: TextFieldWidget(
-                   autovalidateMode: AutovalidateMode.onUserInteraction,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return "Please enter the home address";
@@ -203,7 +205,7 @@ class ProfileDetailsWidget extends StatelessWidget {
               SizedBox(width: 12),
               Expanded(
                 child: TextFieldWidget(
-                   autovalidateMode: AutovalidateMode.onUserInteraction,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return "Please enter the description";
@@ -310,7 +312,7 @@ class ProfileDetailsWidget extends StatelessWidget {
           const Gap(30),
           ButtonWidget(
             borderRadius: 31,
-            color: PrimaryColors.darkGreenColor,
+            color:buttonColor,
             label: "Next",
             onTap: onTap,
           ),

@@ -13,9 +13,8 @@ class OtpCubit extends Cubit<OtpCubitState> {
   final VerifyOtpUsecases _verifyOtpUsecases;
   OtpCubit(this._verifyOtpUsecases) : super(const OtpCubitState());
 
-  // Call this method when OTP input changes
   void onOtpChanged(String otp) {
-    final isValid = otp.length == 6; // Assuming 6-digit OTP
+    final isValid = otp.length == 6;
     emit(state.copyWith(isOtpValid: isValid));
   }
 
@@ -24,7 +23,7 @@ class OtpCubit extends Cubit<OtpCubitState> {
     required String email,
     required String otp,
   }) async {
-    if (!state.isOtpValid) return; // Prevent submission if OTP is invalid
+    if (!state.isOtpValid) return;
 
     emit(state.copyWith(isLoading: true));
     final progress = ProgressHUD.of(navigationService.context);
@@ -38,7 +37,7 @@ class OtpCubit extends Cubit<OtpCubitState> {
         (response) {
           progress?.dismiss();
           emit(state.copyWith(isLoading: false));
-          
+
           if (response.statusCode == 200) {
             toast("Otp has been verified");
             if (response.data != null) {
@@ -49,7 +48,7 @@ class OtpCubit extends Cubit<OtpCubitState> {
               if (isProfessional) {
                 navigationService.replaceAll(name: Routes.UPLOADDOCUMENTS);
               } else {
-                navigationService.replaceAll(name: Routes.CUSTOMERNAVBAR);
+                navigationService.replaceAll(name: Routes.BACKGROUNDCHECK);
               }
             });
           } else {

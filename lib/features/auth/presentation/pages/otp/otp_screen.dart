@@ -47,7 +47,7 @@ class OtpScreen extends StatelessWidget {
                     ?.copyWith(fontSize: 18, color: Color(0xff2A2A2A)),
               ),
               Text(
-                 user.email!,
+                user.email!,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontSize: 18,
                       color: Color(0xff12CCB7),
