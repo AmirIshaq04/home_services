@@ -110,7 +110,7 @@ abstract class RouteServices {
   static Map<String, Widget Function(BuildContext context)> routes = {
     // Routes.INITIAL: (context) => const InitialPage(),
     Routes.ONBOARDING: (context) => OnboardingScreen(),
-    Routes.LOGINSCREEN: (context) => const LoginScreen(),
+    Routes.LOGINSCREEN: (context) => LoginScreen(),
     // Routes.REGISTER: (context) =>  SignUpScreen(),
     //Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),

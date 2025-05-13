@@ -7,5 +7,9 @@ import 'package:dartz/dartz.dart';
 abstract class AuthRepository {
   Future<Either<ResponseModel, Failure>> register(ResgisterRequestModel model);
   Future<Either<String, Failure>> initiateGoogleSignIn();
- Future<Either<ResponseModel, Failure>> verifyOtp(OtpRequestModel model);
+  Future<Either<ResponseModel, Failure>> verifyOtp(OtpRequestModel model);
+  Future<Either<ResponseModel, Failure>> login(
+    String email,
+    String password,
+  );
 }

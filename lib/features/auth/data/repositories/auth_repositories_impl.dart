@@ -1,6 +1,7 @@
 import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/error/failure.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
+import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
@@ -12,7 +13,7 @@ class AuthRepositoriesImpl extends AuthRepository {
   final AuthDatasource _authDatasource;
   AuthRepositoriesImpl(this._authDatasource);
 
-    @override
+  @override
   Future<Either<String, Failure>> initiateGoogleSignIn() async {
     try {
       final redirectUrl = await _authDatasource.initiateGoogleSignIn();
@@ -40,7 +41,8 @@ class AuthRepositoriesImpl extends AuthRepository {
       );
     }
   }
-   @override
+
+  @override
   Future<Either<ResponseModel, Failure>> verifyOtp(
       OtpRequestModel model) async {
     try {
@@ -54,4 +56,22 @@ class AuthRepositoriesImpl extends AuthRepository {
     }
   }
 
+  @override
+  Future<Either<ResponseModel, Failure>> login(
+    String email,
+    String password,
+  ) async {
+    try {
+      final response = await _authDatasource.login(
+        email,
+        password,
+      );
+      kLog(response.toJson().toString());
+      return left(response);
+    } on ServerException {
+      return right(const ServerFailure('Server failure'));
+    } catch (e) {
+      return right(const ConnectionFailure('Connection failure'));
+    }
+  }
 }

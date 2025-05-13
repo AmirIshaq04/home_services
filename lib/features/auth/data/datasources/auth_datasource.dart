@@ -139,4 +139,36 @@ class AuthDatasource {
       );
     }
   }
+
+  Future<ResponseModel> login(String email, String password) async {
+    try {
+      var response = await _baseHttp.post(
+        endPointURL: ApiKeys.login,
+        addToCache: false,
+        header: {
+          "x-client-device": "mobile",
+          "x-client-ip": "mobile",
+        },
+        data: {
+          "email": email,
+          "password": password,
+        },
+      );
+
+      final dioResponse = _baseHttp.lastResponse;
+
+      return ResponseModel(
+        message: response["message"]?.toString() ?? 'Login successful',
+        error: response["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+        data: response["data"],
+      );
+    } on DioException catch (e) {
+      kLog(e.message.toString());
+      throw ServerException(e.toString());
+    } catch (e) {
+      kLog(e.toString());
+      rethrow;
+    }
+  }
 }

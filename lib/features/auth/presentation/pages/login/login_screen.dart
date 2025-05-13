@@ -1,18 +1,23 @@
+import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit_state.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/widgets/social_signin_widget.dart';
 import 'package:beatask_flutter/features/widgets/button.dart';
 import 'package:beatask_flutter/features/widgets/textfield_widget.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
-
+  LoginScreen({super.key});
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,112 +51,129 @@ class LoginScreen extends StatelessWidget {
   }
 
   Widget _body(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "Login",
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: Color(0xff181818),
-                fontSize: 30,
-              ),
-        ),
-        const Gap(10),
-        Row(
-          children: [
-            Icon(
-              Icons.email_outlined,
-              size: 20,
-              color: Color(0xff2A2A2A),
-            ),
-            SizedBox(width: 8),
-            Expanded(
-              child: TextFieldWidget(
-                keyboardType: TextInputType.emailAddress,
-                hint: "Email ID",
-              ),
-            ),
-          ],
-        ),
-        const Gap(20),
-        Row(
-          children: [
-            Icon(
-              Icons.lock_outline_rounded,
-              size: 20,
-              color: Color(0xff2A2A2A),
-            ),
-            SizedBox(width: 8),
-            Expanded(
-              child: TextFieldWidget(
-                keyboardType: TextInputType.text,
-                postfixIcon: Icon(
-                  Icons.visibility,
-                  color: Color(0xffB8B8B8),
+    return BlocBuilder<LoginCubit, LoginCubitState>(builder: (context, state) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Login",
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: Color(0xff181818),
+                  fontSize: 30,
                 ),
-                hint: "Password",
+          ),
+          const Gap(10),
+          Row(
+            children: [
+              Icon(
+                Icons.email_outlined,
+                size: 20,
+                color: Color(0xff2A2A2A),
               ),
-            ),
-          ],
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Transform.scale(
-                  alignment: Alignment.centerLeft,
-                  scale: 0.8,
-                  child: Checkbox(
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    visualDensity: VisualDensity(horizontal: -4, vertical: 0),
-                    activeColor: Color(0xff0ff12CCB7),
-                    value: true,
-                    onChanged: (value) {},
+              SizedBox(width: 8),
+              Expanded(
+                child: TextFieldWidget(
+                  controller: emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  hint: "Email ID",
+                ),
+              ),
+            ],
+          ),
+          const Gap(20),
+          Row(
+            children: [
+              Icon(
+                Icons.lock_outline_rounded,
+                size: 20,
+                color: Color(0xff2A2A2A),
+              ),
+              SizedBox(width: 8),
+              Expanded(
+                child: TextFieldWidget(
+                  controller: passwordController,
+                  keyboardType: TextInputType.text,
+                  postfixIcon: Icon(
+                    Icons.visibility,
+                    color: Color(0xffB8B8B8),
                   ),
+                  hint: "Password",
                 ),
-                const Gap(5),
-                Text(
-                  "Remember Me",
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Color(0xff2A2A2A),
-                        fontSize: 14,
+              ),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Transform.scale(
+                    alignment: Alignment.centerLeft,
+                    scale: 0.8,
+                    child: Checkbox(
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity:
+                          VisualDensity(horizontal: -4, vertical: -4),
+                      value: state.rememberMe,
+                      onChanged: (value) {
+                        context.read<LoginCubit>().onRemberMe(value ?? false);
+                      },
+                      activeColor: PrimaryColors.darkGreenColor,
+                      side: BorderSide(
+                        color: state.rememberMe
+                            ? Colors.transparent
+                            : PrimaryColors.lightGray,
+                        width: 1.5,
                       ),
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                InkWell(
-                  onTap: () {
-                    navigationService.to(name: Routes.FORGOTPASSWORD);
-                  },
-                  child: Text(
-                    "Forgot Password",
+                    ),
+                  ),
+                  const Gap(5),
+                  Text(
+                    "Remember Me",
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Color(0xff12CCB7),
+                          color: Color(0xff2A2A2A),
                           fontSize: 14,
                         ),
                   ),
-                ),
-              ],
-            ),
-          ],
-        ),
-        const Gap(15),
-        ButtonWidget(
-          label: "Next",
-          color: Color(0xff12CCB7),
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontSize: 15,
+                ],
               ),
-          onTap: () {},
-          borderRadius: 31,
-        ),
-      ],
-    ).padding(
-      EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-    );
+              Row(
+                children: [
+                  InkWell(
+                    onTap: () {
+                      navigationService.to(name: Routes.FORGOTPASSWORD);
+                    },
+                    child: Text(
+                      "Forgot Password",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Color(0xff12CCB7),
+                            fontSize: 14,
+                          ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const Gap(15),
+          ButtonWidget(
+            label: "Next",
+            color: Color(0xff12CCB7),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontSize: 15,
+                ),
+            onTap: () {
+              final email = emailController.text.trim();
+              final password = passwordController.text.trim();
+              context.read<LoginCubit>().login(email, password);
+            },
+            borderRadius: 31,
+          ),
+        ],
+      ).padding(
+        EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+      );
+    });
   }
 
   Widget _footer(BuildContext context) {
