@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class ButtonWidget extends StatelessWidget {
   final String label;
-  final Function() onTap;
+ final Function()? onTap;
   TextStyle? style;
   final Color? color;
   final double? height;
@@ -13,7 +13,7 @@ class ButtonWidget extends StatelessWidget {
   ButtonWidget(
       {super.key,
       required this.label,
-      required this.onTap,
+      this.onTap,
       this.height,
       this.fontSize,
       this.color,

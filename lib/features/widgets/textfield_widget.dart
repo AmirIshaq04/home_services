@@ -14,10 +14,12 @@ class TextFieldWidget extends StatelessWidget {
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final AutovalidateMode? autovalidateMode;
+  final ValueChanged<String>? onChanged;
   const TextFieldWidget({
     super.key,
     required this.hint,
     this.icon,
+    this.onChanged,
     this.validator,
     this.autovalidateMode,
     this.keyboardType,
@@ -45,6 +47,7 @@ class TextFieldWidget extends StatelessWidget {
           .bodySmall
           ?.copyWith(fontSize: 14.66, color: Color(0xff2A2A2A)),
       enabled: enabled,
+      onChanged: onChanged,
       decoration: InputDecoration(
         prefixIcon: icon == null
             ? null

@@ -55,6 +55,33 @@ extension AppThemeColors on ThemeData {
   }
 }
 
+// extension WidgetModifiers on Widget {
+//   Widget padding([EdgeInsetsGeometry value = const EdgeInsets.all(8)]) {
+//     return Padding(
+//       padding: value,
+//       child: this,
+//     );
+//   }
+
+//   Widget center() {
+//     return Center(child: this);
+//   }
+
+//   Widget onTap({
+//     required VoidCallback onTap,
+//     BorderRadius? borderRadius,
+//     Color rippleColor = Colors.transparent,
+//   }) {
+//     return InkWell(
+//       onTap: onTap,
+//       borderRadius: borderRadius,
+//       child: Material(
+//         color: rippleColor,
+//         borderRadius: borderRadius,
+//         child: this,
+//       ),
+//     );
+//   }
 extension WidgetModifiers on Widget {
   Widget padding([EdgeInsetsGeometry value = const EdgeInsets.all(8)]) {
     return Padding(
@@ -68,12 +95,12 @@ extension WidgetModifiers on Widget {
   }
 
   Widget onTap({
-    required VoidCallback onTap,
+    VoidCallback? onTap, // <-- made nullable
     BorderRadius? borderRadius,
     Color rippleColor = Colors.transparent,
   }) {
     return InkWell(
-      onTap: onTap,
+      onTap: onTap, // <-- will handle null safely
       borderRadius: borderRadius,
       child: Material(
         color: rippleColor,
@@ -93,6 +120,18 @@ extension WidgetModifiers on Widget {
     );
   }
 }
+
+
+  // Widget gradient({required List<Color> colors}) {
+  //   return ShaderMask(
+  //     shaderCallback: (bounds) => LinearGradient(
+  //       colors: colors,
+  //       tileMode: TileMode.mirror,
+  //     ).createShader(bounds),
+  //     child: this,
+  //   );
+  // }
+
 
 extension MediaQueryExtensions on BuildContext {
   double get width => MediaQuery.of(this).size.width;

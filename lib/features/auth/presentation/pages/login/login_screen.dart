@@ -72,10 +72,21 @@ class LoginScreen extends StatelessWidget {
               ),
               SizedBox(width: 8),
               Expanded(
+             
                 child: TextFieldWidget(
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) {
+                    if (value == null || !value.contains("@")) {
+                      return "Please Enter valid email address";
+                    }
+                    return null;
+                  },
                   controller: emailController,
                   keyboardType: TextInputType.emailAddress,
                   hint: "Email ID",
+                  onChanged: (value) {
+                    context.read<LoginCubit>().onEmailChanged(value);
+                  },
                 ),
               ),
             ],
@@ -90,7 +101,16 @@ class LoginScreen extends StatelessWidget {
               ),
               SizedBox(width: 8),
               Expanded(
-                child: TextFieldWidget(
+                child:
+             
+                    TextFieldWidget(
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Please Enter password";
+                    }
+                    return null;
+                  },
                   controller: passwordController,
                   keyboardType: TextInputType.text,
                   postfixIcon: Icon(
@@ -98,6 +118,9 @@ class LoginScreen extends StatelessWidget {
                     color: Color(0xffB8B8B8),
                   ),
                   hint: "Password",
+                  onChanged: (value) {
+                    context.read<LoginCubit>().onPasswordChanged(value);
+                  },
                 ),
               ),
             ],
@@ -158,17 +181,22 @@ class LoginScreen extends StatelessWidget {
           const Gap(15),
           ButtonWidget(
             label: "Next",
-            color: Color(0xff12CCB7),
+            color: state.isFormValid
+                ? PrimaryColors.darkGreenColor
+                : PrimaryColors.disableButtonColor,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   fontSize: 15,
                 ),
-            onTap: () {
-              final email = emailController.text.trim();
-              final password = passwordController.text.trim();
-              context.read<LoginCubit>().login(email, password);
-            },
+            onTap: state.isFormValid
+                ? () {
+                    final email = emailController.text.trim();
+                    final password = passwordController.text.trim();
+                    context.read<LoginCubit>().login(email, password);
+                  }
+                : null,
             borderRadius: 31,
           ),
+
         ],
       ).padding(
         EdgeInsets.symmetric(horizontal: 20, vertical: 0),
