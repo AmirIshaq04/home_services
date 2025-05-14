@@ -173,6 +173,7 @@
 import 'dart:io';
 
 import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
@@ -323,6 +324,8 @@ class AuthCubit extends Cubit<AuthCubitState> {
     required String homeAddress,
   }) async {
     final progress = ProgressHUD.of(navigationService.context);
+    debugPrint(
+        '[AUTH_CUBIT] Starting registration - accountType: $accountType');
     try {
       final model = ResgisterRequestModel(
           email: email,
@@ -336,25 +339,42 @@ class AuthCubit extends Cubit<AuthCubitState> {
           phone: phone,
           profileImage: profileImage,
           twoFactorAuth: state.twoFactorAuth);
+      debugPrint(
+          '[AUTH_CUBIT] Model created: ${await model.toFormData().then((fd) => fd.fields)}');
       FocusManager.instance.primaryFocus?.unfocus();
       progress?.show();
       final result = await _registerUsecase.call(model);
 
       result.fold(
         (response) {
+          debugPrint(
+              '[AUTH_CUBIT] Registration response: ${response.toString()}');
           progress?.dismiss();
 
           if (response.statusCode.toString() == '201') {
             toast(response.message.toString());
+
+            // navigationService.to(name: Routes.OTPVERIFICATION, arguments: {
+            //   'user': User(name: firstName, email: email).toJson(),
+            //   'isProfessional': accountType == SelectedAccountType.professional,
+            // });
             navigationService.to(name: Routes.OTPVERIFICATION, arguments: {
-              'user': User(name: firstName, email: email).toJson(),
-              'isProfessional': false,
+              'user': User(
+                name: firstName,
+                email: email,
+                accountType: accountType == SelectedAccountType.professional
+                    ? 'professional'
+                    : 'customer',
+              ).toJson(),
+              'isProfessional': accountType == SelectedAccountType.professional,
             });
+            print("Selected account type in cubit is: $accountType");
           } else {
             toast(response.message.toString());
           }
         },
         (error) {
+          debugPrint('[AUTH_CUBIT] Registration error: ${error.toString()}');
           progress?.dismiss();
           emit(state.copyWith(
             status: AuthStatus.failure,

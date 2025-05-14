@@ -16,6 +16,8 @@ class OtpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint('OTP Screen - isProfessional: $isProfessional');
+    debugPrint('OTP Screen - User: ${user.toJson()}');
     return Scaffold(
       backgroundColor: Colors.white,
       body: _body(context),

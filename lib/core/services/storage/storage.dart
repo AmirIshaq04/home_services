@@ -5,8 +5,11 @@ abstract class StorageService {
 
   static GetStorage get storage => _storage;
 
-  static Future<void> saveValue(String key, dynamic value) =>
-      _storage.writeIfNull(key, value);
+  // static Future<void> saveValue(String key, dynamic value) =>
+  //     _storage.writeIfNull(key, value);
+  static Future<void> saveValue(String key, dynamic value) async {
+    await _storage.write(key, value); // Changed from writeIfNull to write
+  }
 
   static Future<void> updateValue(String key, dynamic value) =>
       _storage.write(key, value);

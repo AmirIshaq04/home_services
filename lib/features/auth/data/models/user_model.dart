@@ -24,16 +24,21 @@ class UserModel {
 class User {
   String? name;
   String? email;
-  String? type;
+  String? accountType;
   String? loginAs;
   bool? is2FAEnabled;
 
-  User({this.name, this.email, this.type, this.loginAs, this.is2FAEnabled});
+  User(
+      {this.name,
+      this.email,
+      this.accountType,
+      this.loginAs,
+      this.is2FAEnabled});
 
   User.fromJson(Map<String, dynamic> json) {
     name = json['name'];
     email = json['email'];
-    type = json['type'];
+    accountType = json['accountType']?.toString(); // Ensure string conversion
     loginAs = json['loginAs'];
     is2FAEnabled = json['is2FAEnabled'];
   }
@@ -42,7 +47,7 @@ class User {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['name'] = name;
     data['email'] = email;
-    data['type'] = type;
+    data['accountType'] = accountType;
     data['loginAs'] = loginAs;
     data['is2FAEnabled'] = is2FAEnabled;
     return data;

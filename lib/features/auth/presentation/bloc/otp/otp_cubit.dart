@@ -6,6 +6,7 @@ import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/verify_otp_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit_state.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 
@@ -42,14 +43,14 @@ class OtpCubit extends Cubit<OtpCubitState> {
             toast("Otp has been verified");
             if (response.data != null) {
               StorageService.saveValue(StorageKeys.user, response.data);
+              debugPrint('Saved user data: ${response.data}');
             }
-
             Future.delayed(Duration.zero, () {
-              if (isProfessional) {
-                navigationService.replaceAll(name: Routes.UPLOADDOCUMENTS);
-              } else {
-                navigationService.replaceAll(name: Routes.BACKGROUNDCHECK);
-              }
+              print("in futur${response.data}");
+              _navigateAfterVerification(
+                isProfessional: isProfessional,
+                userData: response.data,
+              );
             });
           } else {
             emit(state.copyWith(errorMessage: response.message));
@@ -72,6 +73,28 @@ class OtpCubit extends Cubit<OtpCubitState> {
         errorMessage: e.toString(),
       ));
       toast('An error occurred: ${e.toString()}');
+    }
+  }
+
+  void _navigateAfterVerification({
+    required bool isProfessional,
+    dynamic userData,
+  }) {
+    debugPrint('Navigating with: isProfessional=$isProfessional');
+    debugPrint('User data: $userData');
+
+    final accountType = userData?['accountType'] ??
+        (isProfessional ? 'professional' : 'customer');
+    if (accountType == 'professional') {
+      navigationService.replaceAll(
+        name: Routes.UPLOADDOCUMENTS,
+        arguments: {'user': userData},
+      );
+    } else {
+      navigationService.replaceAll(
+        name: Routes.BACKGROUNDCHECK,
+        arguments: {'user': userData},
+      );
     }
   }
 }

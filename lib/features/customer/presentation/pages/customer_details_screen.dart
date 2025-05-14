@@ -390,6 +390,7 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
       }
 
       final accountType = context.read<AccountTypeCubit>().state.selected;
+      print("role is $accountType");
 
       authCubit.register(
         email: emailAddressController.text.trim(),

@@ -110,7 +110,7 @@ abstract class RouteServices {
   static Map<String, Widget Function(BuildContext context)> routes = {
     // Routes.INITIAL: (context) => const InitialPage(),
     Routes.ONBOARDING: (context) => OnboardingScreen(),
-    Routes.LOGINSCREEN: (context) => LoginScreen(),
+     Routes.LOGINSCREEN: (context) =>  LoginScreen(),
     // Routes.REGISTER: (context) =>  SignUpScreen(),
     //Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
@@ -169,12 +169,20 @@ abstract class RouteServices {
           return SerachResultsScreen(selectedText: args["selectedText"]);
         }
         if (settings.name == Routes.OTPVERIFICATION) {
-          if (settings.arguments != null) {
-            final arg = settings.arguments as Map<String, dynamic>;
-            kLog(arg.toString());
+          // if (settings.arguments != null) {
+          //   final arg = settings.arguments as Map<String, dynamic>;
+          //   kLog(arg.toString());
+          //   return OtpScreen(
+          //     user: User.fromJson(arg["user"]),
+          //     isProfessional: arg["isProfessional"],
+          //   );
+          // }
+          // In RouteServices.onGenerateRoute:
+          if (settings.name == Routes.OTPVERIFICATION) {
+            final args = settings.arguments as Map<String, dynamic>? ?? {};
             return OtpScreen(
-              user: User.fromJson(arg["user"]),
-              isProfessional: arg["isProfessional"],
+              user: User.fromJson(args["user"] ?? {}),
+              isProfessional: args["isProfessional"] ?? false,
             );
           }
         }

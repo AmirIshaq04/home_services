@@ -133,6 +133,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               AccountTypeWidget(
                 onSelected: () {
                   navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
+                   print("screen is going for customer");
                 },
                 imageColor: state.selected == SelectedAccountType.customer
                     ? PrimaryColors.whiteColor
@@ -156,7 +157,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const Gap(15),
               AccountTypeWidget(
                 onSelected: () {
-                  navigationService.to(name: Routes.PROFESSIONALDETAILSSCREEN);
+                  navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
+                  print("screen is going for professional");
                 },
                 imageColor: state.selected == SelectedAccountType.professional
                     ? PrimaryColors.whiteColor
