@@ -41,19 +41,19 @@ import 'package:beatask_flutter/features/initial/inital_material_app.dart';
 import 'package:flutter/material.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+ // WidgetsFlutterBinding.ensureInitialized();
   
   // Add this if you decide to use app_links package
-  final appLinks = AppLinks();
-  appLinks.uriLinkStream.listen((uri) {
-    debugPrint('App link received: $uri');
-    // Handle your token here
-  });
+  // final appLinks = AppLinks();
+  // appLinks.uriLinkStream.listen((uri) {
+  //   debugPrint('App link received: $uri');
+  //   // Handle your token here
+  // });
 
   Initializer().init(() {
     runApp(
       LanguageInitializer(
-        InitialMaterialApp(appLinks: appLinks),
+        InitialMaterialApp(),
       ),
     );
   });

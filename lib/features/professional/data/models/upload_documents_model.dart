@@ -1,13 +1,17 @@
-class DocumentField {
-  final String label;
-  final String key;
+// class DocumentField {
+//   final String label;
+//   final String key;
+//   final String apiField;
 
-  DocumentField(this.label, this.key);
-}
+//   DocumentField(this.label, this.key, this.apiField);
+// }
 
 class UploadDocumentsModel {
   final String title;
-  final List<DocumentField> fields;
+  final String apiField;
 
-  UploadDocumentsModel(this.title, this.fields);
+  UploadDocumentsModel(
+    this.title,
+    this.apiField,
+  );
 }

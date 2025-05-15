@@ -171,4 +171,23 @@ class AuthDatasource {
       rethrow;
     }
   }
+
+  Future<ResponseModel> uploadDocument(FormData formData) async {
+    try {
+      final response = await _baseHttp.post<Map<String, dynamic>>(
+        endPointURL: ApiKeys.uploadDocuments,
+        data: formData,
+      );
+
+      if (response == null) {
+        throw ServerException('Received null response from server');
+      }
+
+      return ResponseModel.fromJson(response);
+    } on DioException catch (e) {
+      throw ServerException(
+        e.response?.data['message']?.toString() ?? 'Document upload failed',
+      );
+    }
+  }
 }

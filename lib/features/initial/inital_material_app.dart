@@ -15,6 +15,7 @@ import 'package:beatask_flutter/features/initial/inital_page.dart';
 
 import 'package:beatask_flutter/features/initial/providers.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_navbar.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/upload_documents.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,13 +24,13 @@ import 'package:get_storage/get_storage.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
 class InitialMaterialApp extends StatelessWidget {
-  final AppLinks appLinks;
-  InitialMaterialApp({super.key, required this.appLinks});
+  // final AppLinks appLinks;
+  InitialMaterialApp({super.key,});
   final GetStorage _storage = GetStorage();
 
   @override
   Widget build(BuildContext context) {
-    _setupDeepLinkListener(context);
+    // _setupDeepLinkListener(context);
     return MultiBlocProvider(
       providers: getAllProviders(),
       child: MaterialApp(
@@ -45,7 +46,8 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home: SplashScreen(),
+        home: UploadDocuments(),
+        //SplashScreen(),
         builder: (context, widget) {
           final mediaQuery = MediaQuery.of(context);
           const maxTextScaleFactor = 0.98;
@@ -84,25 +86,25 @@ class InitialMaterialApp extends StatelessWidget {
     );
   }
 
-  void _setupDeepLinkListener(BuildContext context) {
-    appLinks.uriLinkStream.listen((uri) async {
-      debugPrint('Deep link received: $uri');
+  // void _setupDeepLinkListener(BuildContext context) {
+  //   appLinks.uriLinkStream.listen((uri) async {
+  //     debugPrint('Deep link received: $uri');
 
-      if (uri.queryParameters['token'] != null) {
-        await _storage.write(StorageKeys.token, uri.queryParameters['token']);
+  //     if (uri.queryParameters['token'] != null) {
+  //       await _storage.write(StorageKeys.token, uri.queryParameters['token']);
 
-        // Ensure you close the web auth session
-        if (Navigator.canPop(context)) {
-          Navigator.pop(context);
-        }
+  //       // Ensure you close the web auth session
+  //       if (Navigator.canPop(context)) {
+  //         Navigator.pop(context);
+  //       }
 
-        navigationService.to(
-          name: Routes.ACCOUNTTYPE,
-          arguments: {'token': uri.queryParameters['token']},
-        );
-      }
-    });
-  }
+  //       navigationService.to(
+  //         name: Routes.ACCOUNTTYPE,
+  //         arguments: {'token': uri.queryParameters['token']},
+  //       );
+  //     }
+  //   });
+  // }
   // void _setupDeepLinkListener() {
   //   appLinks.uriLinkStream.listen((uri) {
   //     debugPrint('Deep link received: $uri');

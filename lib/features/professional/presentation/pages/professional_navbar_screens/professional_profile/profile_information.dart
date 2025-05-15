@@ -2,6 +2,7 @@ import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/profile_setup_textfield.dart';
 import 'package:beatask_flutter/features/professional/data/models/upload_documents_model.dart';
@@ -19,25 +20,18 @@ class ProfileInformation extends StatelessWidget {
   ProfileInformation({super.key});
 
   final List<UploadDocumentsModel> documentTypes = [
-    UploadDocumentsModel("Govt. Issued ID", [
-      DocumentField("Full Name", "govtIdName"),
-    ]),
-    UploadDocumentsModel("Driving License", [
-      DocumentField("Full Name", "drivingLicenseName"),
-      DocumentField("License Number", "drivingLicenseNumber"),
-    ]),
-    UploadDocumentsModel("Passport", [
-      DocumentField("Full Name", "passportName"),
-      DocumentField("Passport Number", "passportNumber"),
-    ]),
-    UploadDocumentsModel("Birth Certificate", []),
-    UploadDocumentsModel("EIN Document", []),
-    UploadDocumentsModel(
-      "SSN Number",
-      [
-        DocumentField("SSN Number", "ssnNumber"),
-      ],
-    ),
+    // UploadDocumentsModel("Govt. Issued ID"),
+    // UploadDocumentsModel("Driving License"),
+    // UploadDocumentsModel("Passport"),
+    // UploadDocumentsModel("Birth Certificate"),
+    // UploadDocumentsModel("EIN Document"),
+    // UploadDocumentsModel("SSN Number"),
+    UploadDocumentsModel("Govt. Issued ID", "govtId"),
+    UploadDocumentsModel("Driving Licens", "drivingLicense"),
+    UploadDocumentsModel("Passport", "passport"),
+    UploadDocumentsModel("Birth Certificate", "birthCertificate"),
+    UploadDocumentsModel("EIN Document", "einDocument"),
+    UploadDocumentsModel("SSN Number", "ssnNumber"),
   ];
   @override
   Widget build(BuildContext context) {

@@ -5,11 +5,13 @@ import 'package:beatask_flutter/features/auth/domain/repositories/auth_repositor
 import 'package:beatask_flutter/features/auth/domain/usecase/google_signin_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/login_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/register_usecase.dart';
+import 'package:beatask_flutter/features/auth/domain/usecase/upload_documents_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/verify_otp_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
@@ -49,6 +51,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GoogleSignInUsecase(sl()));
   sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
   sl.registerLazySingleton(() => LoginUsecase(sl()));
+    sl.registerLazySingleton(() => UploadDocumentUsecase(sl()));
   // sl.registerLazySingleton(() => CompanyRegisterUsecase(sl()));
   // sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
   // sl.registerLazySingleton(() => LoginUsecase(sl()));
@@ -66,7 +69,7 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => NavBarCubit());
   sl.registerFactory(() => AuthCubit(sl(), sl()));
   sl.registerFactory(() => AccountTypeCubit());
-  sl.registerFactory(() => UploadDocumentsCubit());
+  sl.registerFactory(() => UploadDocumentsCubit(sl()));
   sl.registerFactory(() => OrderStatusCubit());
   sl.registerFactory(() => HomeCubit());
   sl.registerFactory(() => CalendarCubit());

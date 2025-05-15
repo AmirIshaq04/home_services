@@ -3,6 +3,7 @@ import 'package:beatask_flutter/core/error/failure.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/document_upload_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
@@ -72,6 +73,19 @@ class AuthRepositoriesImpl extends AuthRepository {
       return right(const ServerFailure('Server failure'));
     } catch (e) {
       return right(const ConnectionFailure('Connection failure'));
+    }
+  }
+
+  @override
+  Future<Either<ResponseModel, Failure>> uploadDocument(
+    DocumentUploadRequestModel request,
+  ) async {
+    try {
+      final formData = await request.toFormData();
+      final response = await _authDatasource.uploadDocument(formData);
+      return Left(response);
+    } on ServerException catch (e) {
+      return Right(ServerFailure(e.message));
     }
   }
 }
