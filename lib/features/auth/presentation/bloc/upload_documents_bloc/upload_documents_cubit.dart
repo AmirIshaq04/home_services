@@ -1,12 +1,13 @@
-
-
 import 'dart:io';
 
-import 'package:beatask_flutter/features/auth/data/models/request/document_upload_request_model.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/upload_documents_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_state.dart';
 import 'package:beatask_flutter/features/professional/data/models/upload_documents_model.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 
 class UploadDocumentsCubit extends Cubit<UploadDocumentsState> {
   final UploadDocumentUsecase _uploadUsecase;
@@ -21,38 +22,53 @@ class UploadDocumentsCubit extends Cubit<UploadDocumentsState> {
       expandedIndex: state.expandedIndex == index ? null : index,
     ));
   }
-   void storeSelectedFile({required UploadDocumentsModel documentType, required File file}) {
-  final updatedMap = Map<UploadDocumentsModel, File>.from(state.selectedFiles);
-  updatedMap[documentType] = file;
 
-  emit(state.copyWith(selectedFiles: updatedMap));
+  void storeSelectedFile(
+      {required UploadDocumentsModel documentType, required File file}) {
+    final updatedMap =
+        Map<UploadDocumentsModel, File>.from(state.selectedFiles);
+    updatedMap[documentType] = file;
+
+    emit(state.copyWith(selectedFiles: updatedMap));
+  }
+
+  Future<void> uploadAllDocuments() async {
+  if (state.selectedFiles.isEmpty) return;
+
+  final progress = ProgressHUD.of(navigationService.context);
+  progress?.show();
+  emit(state.copyWith(progress: 0.1));
+
+  final formDataMap = <String, dynamic>{};
+  for (var entry in state.selectedFiles.entries) {
+    final docType = entry.key.apiField;
+    final file = entry.value;
+
+    formDataMap[docType] = await MultipartFile.fromFile(
+      file.path,
+      filename: file.path.split('/').last,
+    );
+  }
+
+  final formData = FormData.fromMap(formDataMap);
+
+  final result = await _uploadUsecase.uploadMultipleDocuments(formData);
+
+  result.fold((response) {
+    toast(response.message.toString());
+   emit(state.copyWith(
+  progress: 1.0,
+  uploadedFiles: {
+    for (var entry in state.selectedFiles.entries)
+      entry.key.apiField: entry.value
+  },
+));
+  }, (err) {
+    toast(err.message);
+    emit(state.copyWith(progress: 1.0));
+  });
+
+  progress?.dismiss();
 }
-  // Future<void> uploadDocument({
-  //   required UploadDocumentsModel documentType,
-  //   required File file,
-  // }) async {
-  //   emit(state.copyWith(progress: 0.1)); // simulate progress (if needed)
 
-  //   final request = DocumentUploadRequestModel(
-  //     type: documentType,
-  //     file: file,
-  //   );
-
-  //   final result = await _uploadUsecase(request);
-
-  //   result.fold(
-  //     (success) {
-  //       final updatedFiles = Map<String, File>.from(state.uploadedFiles);
-  //       updatedFiles[documentType.apiField] = file;
-  //       emit(state.copyWith(
-  //         uploadedFiles: updatedFiles,
-  //         progress: 0.0,
-  //       ));
-  //     },
-  //     (failure) {
-  //       emit(state.copyWith(progress: 0.0)); // reset on failure
-  //       // Optionally show error via SnackBar or Toast
-  //     },
-  //   );
-  // }
 }

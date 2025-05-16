@@ -148,8 +148,14 @@ class BaseHttp {
     try {
       final headers = Map<String, dynamic>.from(header ?? {});
 
+      // if (data is FormData) {
+      //   headers['Content-Type'] = 'multipart/form-data';
+      // } else {
+      //   headers['Content-Type'] = 'application/json';
+      // }
       if (data is FormData) {
-        headers['Content-Type'] = 'multipart/form-data';
+        // REMOVE this line:
+        // headers['Content-Type'] = 'multipart/form-data';
       } else {
         headers['Content-Type'] = 'application/json';
       }

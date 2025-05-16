@@ -46,8 +46,8 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home: UploadDocuments(),
-        //SplashScreen(),
+        home:
+        SplashScreen(),
         builder: (context, widget) {
           final mediaQuery = MediaQuery.of(context);
           const maxTextScaleFactor = 0.98;

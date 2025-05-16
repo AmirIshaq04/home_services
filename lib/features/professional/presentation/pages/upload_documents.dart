@@ -1,10 +1,13 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/core/utils/utils.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
 import 'package:beatask_flutter/features/professional/data/models/upload_documents_model.dart';
 import 'package:beatask_flutter/features/professional/presentation/widgets/upload_documents_widget.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class UploadDocuments extends StatefulWidget {
   const UploadDocuments({super.key});
@@ -14,14 +17,7 @@ class UploadDocuments extends StatefulWidget {
 }
 
 class _UploadDocumentsState extends State<UploadDocuments> {
-  final List<UploadDocumentsModel> documentTypes = [
-    UploadDocumentsModel("Govt. Issued ID", "govtId"),
-    UploadDocumentsModel("Driving Licens", "drivingLicense"),
-    UploadDocumentsModel("Passport", "passport"),
-    UploadDocumentsModel("Birth Certificate", "birthCertificate"),
-    UploadDocumentsModel("EIN Document", "einDocument"),
-    UploadDocumentsModel("SSN Number", "ssnNumber"),
-  ];
+final List<UploadDocumentsModel> documentTypes = UploadDocumentsModel.all;
   @override
   void dispose() {
     super.dispose();
@@ -53,11 +49,31 @@ class _UploadDocumentsState extends State<UploadDocuments> {
           horizontal: 17,
         ),
         documentTypes: documentTypes,
-        onNextTap: () {
-         
-        },
+       onNextTap: () async {
+  final cubit = context.read<UploadDocumentsCubit>();
+  final selectedFiles = cubit.state.selectedFiles;
+
+  final requiredDocs = documentTypes.map((e) => e).toSet();
+  final uploadedDocs = selectedFiles.keys.toSet();
+
+  final isAllDocumentsUploaded = uploadedDocs.containsAll(requiredDocs);
+
+  if (!isAllDocumentsUploaded) {
+    toast("Please upload all required documents before proceeding.");
+    return;
+  }
+
+  await cubit.uploadAllDocuments();
+  final state = cubit.state;
+  final uploadCount = state.uploadedFiles.length;
+  final total = documentTypes.length;
+
+  if (uploadCount == total) {
+    navigationService.to(name: Routes.PROFESSIONALBACKGROUNDCHECK);
+  }
+},
       ),
-      // _body(),
+    
     );
   }
 }

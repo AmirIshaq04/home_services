@@ -9,11 +9,20 @@ import 'package:beatask_flutter/features/auth/data/models/request/otp_request_mo
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
 import 'package:beatask_flutter/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 
 class AuthRepositoriesImpl extends AuthRepository {
   final AuthDatasource _authDatasource;
   AuthRepositoriesImpl(this._authDatasource);
-
+  
+  @override
+Future<ResponseModel> uploadDocument(FormData formData) async {
+  try {
+    return await _authDatasource.uploadDocument(formData);
+  } on ServerException catch (e) {
+    rethrow; // Let the usecase handle this
+  }
+}
   @override
   Future<Either<String, Failure>> initiateGoogleSignIn() async {
     try {
@@ -76,16 +85,4 @@ class AuthRepositoriesImpl extends AuthRepository {
     }
   }
 
-  @override
-  Future<Either<ResponseModel, Failure>> uploadDocument(
-    DocumentUploadRequestModel request,
-  ) async {
-    try {
-      final formData = await request.toFormData();
-      final response = await _authDatasource.uploadDocument(formData);
-      return Left(response);
-    } on ServerException catch (e) {
-      return Right(ServerFailure(e.message));
-    }
-  }
 }

@@ -4,6 +4,7 @@ import 'package:beatask_flutter/features/auth/data/models/request/document_uploa
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 
 abstract class AuthRepository {
   Future<Either<ResponseModel, Failure>> register(ResgisterRequestModel model);
@@ -13,7 +14,5 @@ abstract class AuthRepository {
     String email,
     String password,
   );
-  Future<Either<ResponseModel, Failure>> uploadDocument(
-    DocumentUploadRequestModel request,
-  );
+  Future<ResponseModel> uploadDocument(FormData formData);
 }

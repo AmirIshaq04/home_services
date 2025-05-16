@@ -5,7 +5,6 @@ import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
-import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
 import 'package:dio/dio.dart';
@@ -20,26 +19,56 @@ class AuthDatasource {
         addToCache: false,
       );
 
-      // Parse the URL from JSON (if backend sends JSON)
+    
       final url = response['url']
-          as String; // Or just `response` if backend sends plain text
+          as String; 
       return url;
     } on DioException catch (e) {
       throw ServerException(e.toString());
     }
   }
-  //   Future<String> initiateGoogleSignIn() async {
-  //   try {
-  //     final response = await _baseHttp.get(
-  //       endPointURL: ApiKeys.googleLogin,
-  //       addToCache: false,
-  //     );
 
-  //     return response as String;
-  //   } on DioException catch (e) {
-  //     throw ServerException(e.toString());
-  //   }
-  // }
+//  Future<ResponseModel> uploadDocument(FormData formData) async {
+//     try {
+//       final response = await _baseHttp.post<Map<String, dynamic>>(
+//         endPointURL: ApiKeys.uploadDocuments,
+//         data: formData,
+//       );
+
+//       if (response == null) {
+//         throw ServerException('Received null response from server');
+//       }
+
+//       return ResponseModel.fromJson(response);
+//     } on DioException catch (e) {
+//       throw ServerException(
+//         e.response?.data['message']?.toString() ?? 'Document upload failed',
+//       );
+//     }
+//   }
+  Future<ResponseModel> uploadDocument(FormData formData) async {
+    try {
+      // 🔍 Debug print form fields and files before making the API call
+      formData.fields.forEach((e) => print('🟡 Field: ${e.key} => ${e.value}'));
+      formData.files
+          .forEach((e) => print('📦 File: ${e.key} => ${e.value.filename}'));
+
+      final response = await _baseHttp.post<Map<String, dynamic>>(
+        endPointURL: ApiKeys.uploadDocuments,
+        data: formData,
+      );
+
+      if (response == null) {
+        throw ServerException('Received null response from server');
+      }
+
+      return ResponseModel.fromJson(response);
+    } on DioException catch (e) {
+      throw ServerException(
+        e.response?.data['message']?.toString() ?? 'Document upload failed',
+      );
+    }
+  }
 
   Future<ResponseModel> signUp(ResgisterRequestModel model) async {
     try {
@@ -169,25 +198,6 @@ class AuthDatasource {
     } catch (e) {
       kLog(e.toString());
       rethrow;
-    }
-  }
-
-  Future<ResponseModel> uploadDocument(FormData formData) async {
-    try {
-      final response = await _baseHttp.post<Map<String, dynamic>>(
-        endPointURL: ApiKeys.uploadDocuments,
-        data: formData,
-      );
-
-      if (response == null) {
-        throw ServerException('Received null response from server');
-      }
-
-      return ResponseModel.fromJson(response);
-    } on DioException catch (e) {
-      throw ServerException(
-        e.response?.data['message']?.toString() ?? 'Document upload failed',
-      );
     }
   }
 }

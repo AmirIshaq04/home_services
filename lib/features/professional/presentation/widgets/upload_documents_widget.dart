@@ -40,7 +40,6 @@ class UploadDocumentsWidget extends StatelessWidget {
     if (result != null && result.files.isNotEmpty) {
       final file = File(result.files.single.path!);
 
-      // Just store locally, no API call here
       context.read<UploadDocumentsCubit>().storeSelectedFile(
             documentType: docType,
             file: file,
