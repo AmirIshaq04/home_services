@@ -191,10 +191,13 @@
 // }
 import 'dart:async';
 
+import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/core/services/storage/storage.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
@@ -210,8 +213,20 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     Timer(
       const Duration(seconds: 2),
-      () {
-        navigationService.to(name: Routes.ONBOARDING);
+      () async {
+        final userData = await StorageService.getValue(StorageKeys.user);
+        if (userData != null) {
+          final userModel =
+              UserModel.fromJson(Map<String, dynamic>.from(userData));
+          final accoutType = userModel.accountType;
+          if (accoutType == "customer") {
+            navigationService.to(name: Routes.CUSTOMERNAVBAR);
+          } else {
+            navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+          }
+        } else {
+            navigationService.to(name: Routes.ONBOARDING);
+        }
       },
     );
     super.initState();

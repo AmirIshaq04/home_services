@@ -41,11 +41,17 @@ class LoginCubit extends Cubit<LoginCubitState> {
           if (data != null && data is Map && data['user'] != null) {
             final userModel = UserModel(user: User.fromJson(data['user']));
 
-         
             StorageService.saveValue(StorageKeys.user, userModel.toJson());
 
             if (state.rememberMe) {
               StorageService.saveValue(StorageKeys.rememberMe, true);
+              StorageService.saveValue(StorageKeys.rememberedEmail, email);
+              StorageService.saveValue(
+                  StorageKeys.rememberedPassword, password);
+            } else {
+              StorageService.removeValue(StorageKeys.rememberMe);
+              StorageService.removeValue(StorageKeys.rememberedEmail);
+              StorageService.removeValue(StorageKeys.rememberedPassword);
             }
 
             final accountType = userModel.accountType;
@@ -65,4 +71,5 @@ class LoginCubit extends Cubit<LoginCubitState> {
       },
     );
   }
+  
 }

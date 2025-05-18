@@ -16,8 +16,11 @@ import 'package:gap/gap.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
+
   final TextEditingController emailController = TextEditingController();
+
   final TextEditingController passwordController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -72,7 +75,6 @@ class LoginScreen extends StatelessWidget {
               ),
               SizedBox(width: 8),
               Expanded(
-             
                 child: TextFieldWidget(
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) {
@@ -101,9 +103,7 @@ class LoginScreen extends StatelessWidget {
               ),
               SizedBox(width: 8),
               Expanded(
-                child:
-             
-                    TextFieldWidget(
+                child: TextFieldWidget(
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -125,6 +125,7 @@ class LoginScreen extends StatelessWidget {
               ),
             ],
           ),
+          Gap(10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -196,7 +197,6 @@ class LoginScreen extends StatelessWidget {
                 : null,
             borderRadius: 31,
           ),
-
         ],
       ).padding(
         EdgeInsets.symmetric(horizontal: 20, vertical: 0),

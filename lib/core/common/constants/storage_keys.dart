@@ -5,4 +5,6 @@ abstract class StorageKeys {
   static const String notificationValue = 'notification_value';
   static const String rememberMe = 'rememberMe';
   static const String token = 'token';
+  static const String rememberedEmail = 'email';
+  static const String rememberedPassword = 'password';
 }

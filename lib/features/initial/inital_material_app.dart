@@ -1,4 +1,3 @@
-import 'package:app_links/app_links.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:beatask_flutter/core/common/constants/constans.dart';
 import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
@@ -25,8 +24,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 
 class InitialMaterialApp extends StatelessWidget {
   // final AppLinks appLinks;
-  InitialMaterialApp({super.key,});
-  final GetStorage _storage = GetStorage();
+  const InitialMaterialApp({super.key,});
 
   @override
   Widget build(BuildContext context) {
