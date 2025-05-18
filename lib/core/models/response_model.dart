@@ -16,8 +16,8 @@ class ResponseModel {
       return ResponseModel(
         message: json["message"]?.toString(),
         error: json["error"]?.toString(),
-        statusCode: json["statusCode"] as int?,
-        data: json["data"] ?? json,
+        statusCode: json["statusCode"] ?? 200,
+        data: json["data"] ?? {'user': json['user']}, 
       );
     } catch (e) {
       return ResponseModel(

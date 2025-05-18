@@ -33,6 +33,7 @@ import 'package:beatask_flutter/features/professional/presentation/pages/profess
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/send_quote_bid.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/subscription_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_navbar.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/accounts.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/add_accounts.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/deactivate_professional.dart';
@@ -100,6 +101,7 @@ abstract class Routes {
   static const ADDACCOUNTS = '/addAccounts';
   static const ACCOUNTS = '/accounts';
   static const WIDHDRAWPAYMENTS = '/widhdrawPayment';
+  static const PROFESSIONALNAVBAR = '/professioanalNavbar';
 }
 
 abstract class RouteServices {
@@ -110,7 +112,7 @@ abstract class RouteServices {
   static Map<String, Widget Function(BuildContext context)> routes = {
     // Routes.INITIAL: (context) => const InitialPage(),
     Routes.ONBOARDING: (context) => OnboardingScreen(),
-     Routes.LOGINSCREEN: (context) =>  LoginScreen(),
+    Routes.LOGINSCREEN: (context) => LoginScreen(),
     // Routes.REGISTER: (context) =>  SignUpScreen(),
     //Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
@@ -158,6 +160,7 @@ abstract class RouteServices {
     Routes.ADDACCOUNTS: (context) => AddAccounts(),
     Routes.ACCOUNTS: (context) => Accounts(),
     Routes.WIDHDRAWPAYMENTS: (context) => WidhdrawPayment(),
+    Routes.PROFESSIONALNAVBAR: (context) => ProfessionalNavbar(),
   };
 
   //  add routing animation here!!

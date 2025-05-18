@@ -14,6 +14,25 @@ import 'package:dio/dio.dart';
 class AuthRepositoriesImpl extends AuthRepository {
   final AuthDatasource _authDatasource;
   AuthRepositoriesImpl(this._authDatasource);
+
+    @override
+  Future<Either<ResponseModel, Failure>> login(
+    String email,
+    String password,
+  ) async {
+    try {
+      final response = await _authDatasource.login(
+        email,
+        password,
+      );
+      kLog(response.toJson().toString());
+      return left(response);
+    } on ServerException {
+      return right(const ServerFailure('Server failure'));
+    } catch (e) {
+      return right(const ConnectionFailure('Connection failure'));
+    }
+  }
   
   @override
 Future<ResponseModel> uploadDocument(FormData formData) async {
@@ -66,23 +85,6 @@ Future<ResponseModel> uploadDocument(FormData formData) async {
     }
   }
 
-  @override
-  Future<Either<ResponseModel, Failure>> login(
-    String email,
-    String password,
-  ) async {
-    try {
-      final response = await _authDatasource.login(
-        email,
-        password,
-      );
-      kLog(response.toJson().toString());
-      return left(response);
-    } on ServerException {
-      return right(const ServerFailure('Server failure'));
-    } catch (e) {
-      return right(const ConnectionFailure('Connection failure'));
-    }
-  }
+
 
 }

@@ -12,6 +12,40 @@ import 'package:dio/dio.dart';
 class AuthDatasource {
   final BaseHttp _baseHttp;
   AuthDatasource(this._baseHttp);
+
+  Future<ResponseModel> login(String email, String password) async {
+    try {
+      var response = await _baseHttp.post(
+        endPointURL: ApiKeys.login,
+        addToCache: false,
+        header: {
+          "x-client-device": "mobile",
+          "x-client-ip": "mobile",
+        },
+        data: {
+          "email": email,
+          "password": password,
+        },
+      );
+
+      final dioResponse = _baseHttp.lastResponse;
+     // print("response in auth${{'user': response["user"]}}");
+      return ResponseModel(
+        message: response["message"]?.toString() ?? 'Login successful',
+        error: response["error"]?.toString(),
+        statusCode: dioResponse?.statusCode ?? 200,
+        data: {'user': response["user"]}, 
+      );
+      
+    } on DioException catch (e) {
+      kLog(e.message.toString());
+      throw ServerException(e.toString());
+    } catch (e) {
+      kLog(e.toString());
+      rethrow;
+    }
+  }
+
   Future<String> initiateGoogleSignIn() async {
     try {
       final response = await _baseHttp.get(
@@ -19,14 +53,13 @@ class AuthDatasource {
         addToCache: false,
       );
 
-    
-      final url = response['url']
-          as String; 
+      final url = response['url'] as String;
       return url;
     } on DioException catch (e) {
       throw ServerException(e.toString());
     }
   }
+
   Future<ResponseModel> uploadDocument(FormData formData) async {
     try {
       formData.fields.forEach((e) => print('🟡 Field: ${e.key} => ${e.value}'));
@@ -146,38 +179,6 @@ class AuthDatasource {
         statusCode: 500,
         data: null,
       );
-    }
-  }
-
-  Future<ResponseModel> login(String email, String password) async {
-    try {
-      var response = await _baseHttp.post(
-        endPointURL: ApiKeys.login,
-        addToCache: false,
-        header: {
-          "x-client-device": "mobile",
-          "x-client-ip": "mobile",
-        },
-        data: {
-          "email": email,
-          "password": password,
-        },
-      );
-
-      final dioResponse = _baseHttp.lastResponse;
-
-      return ResponseModel(
-        message: response["message"]?.toString() ?? 'Login successful',
-        error: response["error"]?.toString(),
-        statusCode: dioResponse?.statusCode,
-        data: response["data"],
-      );
-    } on DioException catch (e) {
-      kLog(e.message.toString());
-      throw ServerException(e.toString());
-    } catch (e) {
-      kLog(e.toString());
-      rethrow;
     }
   }
 }
