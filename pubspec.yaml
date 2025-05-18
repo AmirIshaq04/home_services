@@ -59,6 +59,7 @@ dependencies:
   flutter_web_auth_2: ^4.1.0
   image_picker: ^1.1.2
   file_picker: ^10.1.9
+  sign_in_with_apple: ^7.0.1
 
 dev_dependencies:
   flutter_test:
