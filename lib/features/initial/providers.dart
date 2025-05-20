@@ -1,5 +1,6 @@
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/forgot_password/forgot_password_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
@@ -33,5 +34,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<ProfessionalProfileEditCubit>(create: (_) => sl()),
     BlocProvider<OtpCubit>(create: (_) => sl()),
     BlocProvider<LoginCubit>(create: (_) => sl()),
+        BlocProvider<ForgotPasswordCubit>(create: (_) => sl()),
   ];
 }

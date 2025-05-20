@@ -5,4 +5,5 @@ abstract class ApiKeys {
   static String get login => "/auth/login";
   static String get uploadDocuments => "/document/upload";
   static String get appleLogin => "/auth/apple";
+  static String get forgotPassword => "/auth/forgot-password";
 }

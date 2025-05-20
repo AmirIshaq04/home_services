@@ -7,11 +7,39 @@ import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/laguages_screen.dart';
 import 'package:dio/dio.dart';
 
 class AuthDatasource {
   final BaseHttp _baseHttp;
   AuthDatasource(this._baseHttp);
+  Future<ResponseModel> forgotPassword(String email) async {
+    try {
+      var response = await _baseHttp.post(
+        endPointURL: ApiKeys.forgotPassword,
+        addToCache: false,
+        data: {
+          "email": email,
+        },
+      );
+
+      final dioResponse = _baseHttp.lastResponse;
+      kLog('Status Code: ${dioResponse?.statusCode}');
+      kLog('API Response: $response');
+      return ResponseModel(
+        message: response["message"]?.toString(),
+        error: response["error"]?.toString(),
+        statusCode: dioResponse?.statusCode ?? 200,
+        data: {},
+      );
+    } on DioException catch (e) {
+      kLog(e.message.toString());
+      throw ServerException(e.toString());
+    } catch (e) {
+      kLog(e.toString());
+      rethrow;
+    }
+  }
 
   Future<ResponseModel> login(String email, String password) async {
     try {
@@ -29,19 +57,17 @@ class AuthDatasource {
       );
 
       final dioResponse = _baseHttp.lastResponse;
-     // print("response in auth${{'user': response["user"]}}");
       return ResponseModel(
-        message: response["message"]?.toString() ?? 'Login successful',
+        message: response["message"]?.toString(),
         error: response["error"]?.toString(),
         statusCode: dioResponse?.statusCode ?? 200,
-        data: {'user': response["user"]}, 
+        data: {'user': response["user"]},
       );
-      
     } on DioException catch (e) {
-      kLog(e.message.toString());
+      kLog("DioException: ${e.message}");
       throw ServerException(e.toString());
     } catch (e) {
-      kLog(e.toString());
+      kLog("Exception: ${e.toString()}");
       rethrow;
     }
   }

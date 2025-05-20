@@ -4,6 +4,7 @@ import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/document_upload_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/forgot_password_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
@@ -15,7 +16,7 @@ class AuthRepositoriesImpl extends AuthRepository {
   final AuthDatasource _authDatasource;
   AuthRepositoriesImpl(this._authDatasource);
 
-    @override
+  @override
   Future<Either<ResponseModel, Failure>> login(
     String email,
     String password,
@@ -33,15 +34,32 @@ class AuthRepositoriesImpl extends AuthRepository {
       return right(const ConnectionFailure('Connection failure'));
     }
   }
-  
+
   @override
-Future<ResponseModel> uploadDocument(FormData formData) async {
-  try {
-    return await _authDatasource.uploadDocument(formData);
-  } on ServerException catch (e) {
-    rethrow; // Let the usecase handle this
+  Future<Either<ResponseModel, Failure>> forgotPassword(
+      ForgotPasswordRequestModel model) async {
+    try {
+      final response = await _authDatasource.forgotPassword(
+        model.email,
+      );
+      kLog(response.toJson().toString());
+      return left(response);
+    } on ServerException {
+      return right(const ServerFailure('Server failure'));
+    } catch (e) {
+      return right(const ConnectionFailure('Connection failure'));
+    }
   }
-}
+
+  @override
+  Future<ResponseModel> uploadDocument(FormData formData) async {
+    try {
+      return await _authDatasource.uploadDocument(formData);
+    } on ServerException catch (e) {
+      rethrow; // Let the usecase handle this
+    }
+  }
+
   @override
   Future<Either<String, Failure>> initiateGoogleSignIn() async {
     try {
@@ -84,7 +102,4 @@ Future<ResponseModel> uploadDocument(FormData formData) async {
       return right(const ConnectionFailure('[verifyOtp]: Connection failure'));
     }
   }
-
-
-
 }

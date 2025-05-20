@@ -1,14 +1,17 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/forgot_password/forgot_password_cubit.dart';
 import 'package:beatask_flutter/features/widgets/button.dart';
 import 'package:beatask_flutter/features/widgets/textfield_widget.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 class ForgotPassword extends StatelessWidget {
-  const ForgotPassword({super.key});
+  final TextEditingController emailController = TextEditingController();
+  ForgotPassword({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,12 @@ class ForgotPassword extends StatelessWidget {
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontSize: 15,
                   ),
-              onTap: () {},
+              onTap: () {
+                final email = emailController.text.trim();
+                context
+                    .read<ForgotPasswordCubit>()
+                    .sendPasswordLink(email: email);
+              },
               borderRadius: 31,
             ).padding(
               EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -88,6 +96,7 @@ class ForgotPassword extends StatelessWidget {
             SizedBox(width: 8),
             Expanded(
               child: TextFieldWidget(
+                controller: emailController,
                 keyboardType: TextInputType.emailAddress,
                 hint: "Email ID",
               ),
