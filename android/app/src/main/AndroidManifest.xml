@@ -6,7 +6,6 @@
     android:name="${applicationName}"
     android:icon="@mipmap/ic_launcher">
 
-    <!-- MainActivity -->
     <activity
       android:name=".MainActivity"
       android:exported="true"
@@ -16,41 +15,37 @@
       android:hardwareAccelerated="true"
       android:windowSoftInputMode="adjustResize">
 
+      <!-- Main launcher -->
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
-    </activity>
 
-    <!-- Dedicated Callback Activity -->
-    <activity
-      android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
-      android:exported="true"
-      android:launchMode="singleTask">
-      <intent-filter>
+      <!-- App Link for reset-password -->
+      <intent-filter android:autoVerify="true">
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <!-- Primary custom scheme -->
-        <data android:scheme="beatask" android:host="oauth" />
-        <!-- Fallback HTTPS for ngrok -->
-        <data android:scheme="https" 
-              android:host="5077-2407-d000-f-d531-e15b-313c-921c-db17.ngrok-free.app"
-              android:path="/auth/google/callback"/>
-        <data android:scheme="https"
-      android:host="5077-2407-d000-f-d531-e15b-313c-921c-db17.ngrok-free.app"
-      android:pathPrefix="/reset-password"/>
+
+        <data
+          android:scheme="https"
+          android:host="5077-2407-d000-f-d531-e15b-313c-921c-db17.ngrok-free.app"
+          android:pathPrefix="/reset-password" />
       </intent-filter>
+
     </activity>
 
+    <!-- Flutter theme settings -->
     <meta-data
       android:name="io.flutter.embedding.android.NormalTheme"
       android:resource="@style/NormalTheme" />
     <meta-data
       android:name="flutterEmbedding"
       android:value="2" />
+
   </application>
 
+  <!-- Allow sharing and Chrome custom tabs -->
   <queries>
     <intent>
       <action android:name="android.intent.action.PROCESS_TEXT" />
@@ -60,4 +55,5 @@
       <action android:name="android.support.customtabs.action.CustomTabsService" />
     </intent>
   </queries>
+
 </manifest>

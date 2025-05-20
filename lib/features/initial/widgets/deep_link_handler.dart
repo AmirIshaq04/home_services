@@ -24,44 +24,49 @@ class _DeepLinkHandlerState extends State<DeepLinkHandler> {
     super.initState();
     _appLinks = AppLinks();
 
-    // Handle app launched via a deep link
-    _handleInitialUri();
+  // Listen to incoming links (when app is in background or foreground)
+  _sub = _appLinks.uriLinkStream.listen((Uri uri) {
+    debugPrint('🔔 Stream received deep link URI: $uri');
+    _handleDeepLink(uri);
+  }, onError: (err) {
+    debugPrint('❌ Error in deep link stream: $err');
+  });
 
-    // Listen to incoming links while app is running
-    _sub = _appLinks.uriLinkStream.listen((Uri uri) {
-      _handleDeepLink(uri);
-    }, onError: (err) {
-      debugPrint('Error in deep link stream: $err');
-    });
-  }
-
-  Future<void> _handleInitialUri() async {
+  // Handle deep link when app is launched via link (cold start)
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    debugPrint('🔍 Checking initial deep link...');
     try {
-      final initialUri = await _appLinks.getInitialLink();
-      if (initialUri != null) {
-        debugPrint('🚀 Initial deep link received on app start: $initialUri');
-        _handleDeepLink(initialUri);
+      final uri = await _appLinks.getInitialLink();
+      debugPrint('🛬 initialUri: $uri');
+      if (uri != null) {
+        _handleDeepLink(uri);
       }
     } catch (e) {
-      debugPrint('Failed to get initial deep link: $e');
+      debugPrint('❌ Failed to get initial deep link: $e');
     }
+  });
   }
 
   void _handleDeepLink(Uri uri) async {
-    debugPrint('🔗 Received deep link URI: $uri');
+    debugPrint(
+        '🕵️‍♂️ [_handleDeepLink] called at ${DateTime.now()} with URI: $uri');
     debugPrint('🧩 Path segments: ${uri.pathSegments}');
+
     if (uri.pathSegments.length == 2 &&
         uri.pathSegments[0] == 'reset-password') {
       final token = uri.pathSegments[1];
+      debugPrint('✅ Extracted token: $token');
 
-      debugPrint('✅ Extracted token from deep link: $token');
       if (token.isNotEmpty) {
         await _storage.write(StorageKeys.token, token);
-        debugPrint('💾 Token saved to storage: $token');
-        navigationService.to(
-          name: Routes.RESETPASSWORDSCREEN,
-          arguments: {'token': token},
-        );
+        debugPrint('💾 Token saved: $token');
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          debugPrint('➡️ Navigating to ResetPasswordScreen with token');
+          navigationService.to(
+            name: Routes.RESETPASSWORDSCREEN,
+            arguments: {'token': token},
+          );
+        });
       }
     } else {
       debugPrint('⚠️ Deep link URI did not match expected format.');

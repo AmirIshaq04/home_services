@@ -38,22 +38,14 @@ import 'package:app_links/app_links.dart';
 import 'package:beatask_flutter/core/utils/initializer.dart';
 import 'package:beatask_flutter/core/utils/language.dart';
 import 'package:beatask_flutter/features/initial/inital_material_app.dart';
+import 'package:beatask_flutter/features/initial/widgets/deep_link_handler.dart';
 import 'package:flutter/material.dart';
 
 void main() async {
- // WidgetsFlutterBinding.ensureInitialized();
-  
-  // Add this if you decide to use app_links package
-  // final appLinks = AppLinks();
-  // appLinks.uriLinkStream.listen((uri) {
-  //   debugPrint('App link received: $uri');
-  //   // Handle your token here
-  // });
-
   Initializer().init(() {
     runApp(
       LanguageInitializer(
-        InitialMaterialApp(),
+        DeepLinkHandler(child: InitialMaterialApp()),
       ),
     );
   });
