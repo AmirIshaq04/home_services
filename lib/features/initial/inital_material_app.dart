@@ -13,6 +13,7 @@ import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_scr
 import 'package:beatask_flutter/features/initial/inital_page.dart';
 
 import 'package:beatask_flutter/features/initial/providers.dart';
+import 'package:beatask_flutter/features/initial/widgets/deep_link_handler.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_navbar.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/upload_documents.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -24,7 +25,9 @@ import 'package:responsive_framework/responsive_framework.dart';
 
 class InitialMaterialApp extends StatelessWidget {
   // final AppLinks appLinks;
-  const InitialMaterialApp({super.key,});
+  const InitialMaterialApp({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,8 +47,7 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home:
-        SplashScreen(),
+        home: DeepLinkHandler(child: SplashScreen()),
         builder: (context, widget) {
           final mediaQuery = MediaQuery.of(context);
           const maxTextScaleFactor = 0.98;

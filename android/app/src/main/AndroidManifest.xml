@@ -35,8 +35,11 @@
         <data android:scheme="beatask" android:host="oauth" />
         <!-- Fallback HTTPS for ngrok -->
         <data android:scheme="https" 
-              android:host="b936-110-93-207-214.ngrok-free.app"
+              android:host="5077-2407-d000-f-d531-e15b-313c-921c-db17.ngrok-free.app"
               android:path="/auth/google/callback"/>
+        <data android:scheme="https"
+      android:host="5077-2407-d000-f-d531-e15b-313c-921c-db17.ngrok-free.app"
+      android:pathPrefix="/reset-password"/>
       </intent-filter>
     </activity>
 

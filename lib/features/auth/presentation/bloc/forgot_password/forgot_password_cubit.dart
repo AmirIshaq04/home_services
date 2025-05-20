@@ -30,7 +30,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordCubitState> {
         } else {
           progress?.dismiss();
 
-          toast(response.error ?? "Something went wrong.");
+          toast(response.message ?? "Something went wrong.");
         }
       }, (err) {
         kLog("Error in forgot password: ${err.message}");

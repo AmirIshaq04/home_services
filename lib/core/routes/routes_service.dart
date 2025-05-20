@@ -2,6 +2,7 @@ import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/account_type/account_type.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/forgot_password.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/reset_password_screen.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_screen.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_success.dart';
@@ -102,6 +103,7 @@ abstract class Routes {
   static const ACCOUNTS = '/accounts';
   static const WIDHDRAWPAYMENTS = '/widhdrawPayment';
   static const PROFESSIONALNAVBAR = '/professioanalNavbar';
+  static const RESETPASSWORDSCREEN = '/resetPasswordScreen';
 }
 
 abstract class RouteServices {
@@ -161,6 +163,7 @@ abstract class RouteServices {
     Routes.ACCOUNTS: (context) => Accounts(),
     Routes.WIDHDRAWPAYMENTS: (context) => WidhdrawPayment(),
     Routes.PROFESSIONALNAVBAR: (context) => ProfessionalNavbar(),
+      Routes.RESETPASSWORDSCREEN: (context) => ResetPasswordScreen(),
   };
 
   //  add routing animation here!!
