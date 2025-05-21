@@ -7,6 +7,7 @@ import 'package:beatask_flutter/features/auth/data/models/request/document_uploa
 import 'package:beatask_flutter/features/auth/data/models/request/forgot_password_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/reset_password_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
 import 'package:beatask_flutter/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dartz/dartz.dart';
@@ -15,6 +16,25 @@ import 'package:dio/dio.dart';
 class AuthRepositoriesImpl extends AuthRepository {
   final AuthDatasource _authDatasource;
   AuthRepositoriesImpl(this._authDatasource);
+
+  @override
+  Future<Either<ResponseModel, Failure>> resetPassword(
+    String token,
+    ResetPasswordRequestModel model,
+  ) async {
+    try {
+      final response = await _authDatasource.resetPassword(
+        model.password,
+        token,
+      );
+      kLog(response.toJson().toString());
+      return left(response);
+    } on ServerException {
+      return right(const ServerFailure('Server failure'));
+    } catch (e) {
+      return right(const ConnectionFailure('Connection failure'));
+    }
+  }
 
   @override
   Future<Either<ResponseModel, Failure>> login(

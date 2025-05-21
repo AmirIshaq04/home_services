@@ -7,12 +7,41 @@ import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/laguages_screen.dart';
 import 'package:dio/dio.dart';
 
 class AuthDatasource {
   final BaseHttp _baseHttp;
   AuthDatasource(this._baseHttp);
+
+  Future<ResponseModel> resetPassword(String password, String token) async {
+    try {
+      var response = await _baseHttp.post(
+        endPointURL: "${ApiKeys.resetPassword}/$token",
+        addToCache: false,
+        data: {
+          "password": password,
+        },
+      );
+      final decodedResponse =
+          response is String ? json.decode(response) : response;
+      final dioResponse = _baseHttp.lastResponse;
+      kLog("status Code${dioResponse?.statusCode}");
+      kLog("Api response$response");
+      return ResponseModel(
+        message: decodedResponse["message"]?.toString(),
+        error: decodedResponse["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+        data: {},
+      );
+    } on DioException catch (e) {
+      kLog(e.message.toString());
+      throw ServerException(e.toString());
+    } catch (e) {
+      kLog(e.toString());
+      rethrow;
+    }
+  }
+
   Future<ResponseModel> forgotPassword(String email) async {
     try {
       var response = await _baseHttp.post(
