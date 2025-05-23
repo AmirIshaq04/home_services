@@ -34,8 +34,9 @@ class LoginCubit extends Cubit<LoginCubitState> {
     result.fold(
       (response) {
         progress?.dismiss();
-        toast(response.message.toString());
+
         if (response.statusCode == 200) {
+          toast(response.message.toString());
           final data = response.data;
 
           if (data != null && data is Map && data['user'] != null) {
@@ -63,6 +64,8 @@ class LoginCubit extends Cubit<LoginCubitState> {
           } else {
             toast('Login response missing user data.');
           }
+        } else {
+          toast(response.message.toString());
         }
       },
       (err) {
@@ -71,5 +74,4 @@ class LoginCubit extends Cubit<LoginCubitState> {
       },
     );
   }
-  
 }

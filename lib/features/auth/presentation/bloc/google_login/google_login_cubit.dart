@@ -1,4 +1,5 @@
 import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
@@ -21,15 +22,12 @@ class GoogleLoginCubit extends Cubit<GoogleLoginState> {
         serverClientId:
             '767341783243-204ot0hh2184i6gt6mfmksn0j0itb9nh.apps.googleusercontent.com',
       );
-
-      // ✅ Use the configured instance here
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
 
       if (googleUser == null) {
-        toast("Sign in failed");
         return;
       }
-
+      progress?.show();
       final GoogleSignInAuthentication googleAuth =
           await googleUser.authentication;
 
@@ -41,12 +39,12 @@ class GoogleLoginCubit extends Cubit<GoogleLoginState> {
 
       final result = await _googleLoginUseCase
           .call(GoogleAuthRequestModel(idToken: idToken));
-
+      progress?.dismiss();
       result.fold(
         (response) {
           if (response.statusCode == 200) {
             toast(response.message.toString());
-            navigationService.to(name: Routes.ACCOUNTTYPE);
+            navigationService.to(name: Routes.ONBOARDING);
           } else {
             toast(response.error.toString());
           }
@@ -56,7 +54,9 @@ class GoogleLoginCubit extends Cubit<GoogleLoginState> {
         },
       );
     } catch (e) {
-      toast(e.toString());
+      progress?.dismiss();
+      kLog("Google Sign-In error: $e");
+      toast("Something went wrong. Please try again.");
     }
   }
 }
