@@ -5,6 +5,7 @@ import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
 import 'package:dio/dio.dart';
@@ -12,6 +13,32 @@ import 'package:dio/dio.dart';
 class AuthDatasource {
   final BaseHttp _baseHttp;
   AuthDatasource(this._baseHttp);
+
+  Future<ResponseModel> googleLogin(GoogleAuthRequestModel model) async {
+    try {
+      final response = await _baseHttp.post(
+        endPointURL: ApiKeys.googleLogin,
+        data: model.toJson(),
+        addToCache: false,
+      );
+      final decodedResponse =
+          response is String ? json.decode(response) : response;
+      final dioResponse = _baseHttp.lastResponse;
+      kLog("status Code${dioResponse?.statusCode}");
+      kLog("Api response$response");
+      return ResponseModel(
+        message: decodedResponse['message'] ?? 'Login successful',
+        error: decodedResponse["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+        data: {
+          "token": decodedResponse["token"],
+          "user": decodedResponse["user"],
+        },
+      );
+    } on DioException catch (e) {
+      throw ServerException(e.toString());
+    }
+  }
 
   Future<ResponseModel> resetPassword(String password, String token) async {
     try {
@@ -101,25 +128,8 @@ class AuthDatasource {
     }
   }
 
-  Future<String> initiateGoogleSignIn() async {
-    try {
-      final response = await _baseHttp.get(
-        endPointURL: ApiKeys.googleLogin,
-        addToCache: false,
-      );
-
-      final url = response['url'] as String;
-      return url;
-    } on DioException catch (e) {
-      throw ServerException(e.toString());
-    }
-  }
-
   Future<ResponseModel> uploadDocument(FormData formData) async {
     try {
-      formData.fields.forEach((e) => print('🟡 Field: ${e.key} => ${e.value}'));
-      formData.files
-          .forEach((e) => print('📦 File: ${e.key} => ${e.value.filename}'));
 
       final response = await _baseHttp.post<Map<String, dynamic>>(
         endPointURL: ApiKeys.uploadDocuments,
@@ -158,8 +168,6 @@ class AuthDatasource {
         throw ServerException("Empty response from server");
       }
       final dioResponse = _baseHttp.lastResponse;
-
-      // return ResponseModel.fromJson(response);
       return ResponseModel(
         message: response["message"]
                 ?.toString()

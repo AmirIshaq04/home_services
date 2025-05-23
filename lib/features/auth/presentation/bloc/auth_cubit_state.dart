@@ -1,63 +1,3 @@
-// import 'package:equatable/equatable.dart';
-// import 'package:image_picker/image_picker.dart';
-
-// enum AuthStatus { initial, loading, success, failure }
-
-// class AuthCubitState extends Equatable {
-//   final AuthStatus status;
-//   final bool isFormValid;
-//   final bool showImageError;
-//   final String? errorMessage;
-//   final String? authToken;
-//   final bool agreedToTerms;
-//   final bool twoFactorAuth;
-//   final XFile? profilePicture;
-//   const AuthCubitState({
-//     this.status = AuthStatus.initial,
-//     this.errorMessage,
-//     required this.isFormValid,
-//     this.showImageError = false,
-//     this.agreedToTerms = false,
-//     this.twoFactorAuth = false,
-//     this.authToken,
-//     this.profilePicture,
-//   });
-
-//   AuthCubitState copyWith({
-//     AuthStatus? status,
-//     XFile? profilePicture,
-//     bool? isFormValid,
-//     bool? agreedToTerms,
-//     bool? twoFactorAuth,
-//     bool? showImageError,
-//     String? errorMessage,
-//     String? authToken,
-//   }) {
-//     return AuthCubitState(
-//       status: status ?? this.status,
-//       agreedToTerms: agreedToTerms ?? this.agreedToTerms,
-//       isFormValid: isFormValid ?? this.isFormValid,
-//       twoFactorAuth: twoFactorAuth ?? this.twoFactorAuth,
-//       showImageError: showImageError ?? this.showImageError,
-//       profilePicture: profilePicture ?? this.profilePicture,
-//       errorMessage: errorMessage ?? this.errorMessage,
-//       authToken: authToken ?? this.authToken,
-//     );
-//   }
-
-//   @override
-//   List<Object?> get props => [
-//         status,
-//         errorMessage,
-//         authToken,
-//         profilePicture,
-//         agreedToTerms,
-//         twoFactorAuth,
-//         showImageError,
-//         isFormValid
-//       ];
-// }
-
 import 'package:equatable/equatable.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -68,7 +8,6 @@ class AuthCubitState extends Equatable {
   final bool isFormValid;
   final bool showImageError;
   final String? errorMessage;
-  final String? authToken;
   final bool agreedToTerms;
   final bool twoFactorAuth;
   final XFile? profilePicture;
@@ -87,7 +26,6 @@ class AuthCubitState extends Equatable {
     this.showImageError = false,
     this.agreedToTerms = false,
     this.twoFactorAuth = false,
-    this.authToken,
     this.profilePicture,
     this.email,
     this.firstName,
@@ -123,7 +61,6 @@ class AuthCubitState extends Equatable {
       showImageError: showImageError ?? this.showImageError,
       profilePicture: profilePicture ?? this.profilePicture,
       errorMessage: errorMessage ?? this.errorMessage,
-      authToken: authToken ?? this.authToken,
       email: email ?? this.email,
       firstName: firstName ?? this.firstName,
       lastName: lastName ?? this.lastName,
@@ -138,7 +75,6 @@ class AuthCubitState extends Equatable {
   List<Object?> get props => [
         status,
         errorMessage,
-        authToken,
         profilePicture,
         agreedToTerms,
         twoFactorAuth,

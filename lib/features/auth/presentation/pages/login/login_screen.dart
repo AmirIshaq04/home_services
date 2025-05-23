@@ -3,6 +3,7 @@ import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/google_login/google_login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit_state.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/widgets/social_signin_widget.dart';
@@ -246,7 +247,9 @@ class LoginScreen extends StatelessWidget {
           children: [
             Expanded(
               child: SocialSigninWidget(
-                onTap: () {},
+                onTap: () {
+                  context.read<GoogleLoginCubit>().googleSignIn();
+                },
                 text: "Google",
                 image: Assets.images.main.google,
               ),

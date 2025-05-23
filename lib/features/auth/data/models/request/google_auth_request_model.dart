@@ -1,13 +1,9 @@
 class GoogleAuthRequestModel {
-  final String? redirectUrl;
-  final String? authToken;
+  final String idToken;
 
-  GoogleAuthRequestModel({this.redirectUrl, this.authToken});
+  GoogleAuthRequestModel({required this.idToken});
 
-  factory GoogleAuthRequestModel.fromJson(Map<String, dynamic> json) {
-    return GoogleAuthRequestModel(
-      redirectUrl: json['redirectUrl'],
-      authToken: json['authToken'],
-    );
-  }
+  Map<String, dynamic> toJson() => {
+        "idToken": idToken,
+      };
 }

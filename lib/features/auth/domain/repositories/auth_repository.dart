@@ -1,7 +1,7 @@
 import 'package:beatask_flutter/core/error/failure.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
-import 'package:beatask_flutter/features/auth/data/models/request/document_upload_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/forgot_password_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/reset_password_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
@@ -10,7 +10,8 @@ import 'package:dio/dio.dart';
 
 abstract class AuthRepository {
   Future<Either<ResponseModel, Failure>> register(ResgisterRequestModel model);
-  Future<Either<String, Failure>> initiateGoogleSignIn();
+  Future<Either<ResponseModel, Failure>> googleLogin(
+      GoogleAuthRequestModel model);
   Future<Either<ResponseModel, Failure>> verifyOtp(OtpRequestModel model);
   Future<Either<ResponseModel, Failure>> login(
     String email,

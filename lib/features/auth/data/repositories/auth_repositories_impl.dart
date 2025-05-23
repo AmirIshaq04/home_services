@@ -18,6 +18,17 @@ class AuthRepositoriesImpl extends AuthRepository {
   AuthRepositoriesImpl(this._authDatasource);
 
   @override
+  Future<Either<ResponseModel, Failure>> googleLogin(
+      GoogleAuthRequestModel model) async {
+    try {
+      final response = await _authDatasource.googleLogin(model);
+      return Left(response);
+    } on ServerException catch (e) {
+      return Right(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
   Future<Either<ResponseModel, Failure>> resetPassword(
     String token,
     ResetPasswordRequestModel model,
@@ -76,19 +87,7 @@ class AuthRepositoriesImpl extends AuthRepository {
     try {
       return await _authDatasource.uploadDocument(formData);
     } on ServerException catch (e) {
-      rethrow; // Let the usecase handle this
-    }
-  }
-
-  @override
-  Future<Either<String, Failure>> initiateGoogleSignIn() async {
-    try {
-      final redirectUrl = await _authDatasource.initiateGoogleSignIn();
-      return Left(redirectUrl);
-    } on ServerException {
-      return Right(ServerFailure("Server Error"));
-    } catch (e) {
-      return Right(ServerFailure(e.toString()));
+      rethrow; 
     }
   }
 

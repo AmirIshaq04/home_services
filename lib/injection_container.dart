@@ -12,6 +12,7 @@ import 'package:beatask_flutter/features/auth/domain/usecase/verify_otp_usecase.
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/forgot_password/forgot_password_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/google_login/google_login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/reset_password_cubit.dart';
@@ -52,12 +53,12 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => RegisterUsecase(
         sl(),
       ));
-  sl.registerLazySingleton(() => GoogleSignInUsecase(sl()));
   sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
   sl.registerLazySingleton(() => LoginUsecase(sl()));
   sl.registerLazySingleton(() => UploadDocumentUsecase(sl()));
   sl.registerLazySingleton(() => ForgotPasswordUsecase(sl()));
   sl.registerLazySingleton(() => ResetPasswordUsecase(sl()));
+   sl.registerLazySingleton(() => GoogleLoginUseCase(sl()));
   // sl.registerLazySingleton(() => CompanyRegisterUsecase(sl()));
   // sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
   // sl.registerLazySingleton(() => LoginUsecase(sl()));
@@ -73,7 +74,9 @@ Future<void> initializeDependencies() async {
 
   // //bloc
   sl.registerFactory(() => NavBarCubit());
-  sl.registerFactory(() => AuthCubit(sl(), sl()));
+  sl.registerFactory(() => AuthCubit(
+        sl(),
+      ));
   sl.registerFactory(() => AccountTypeCubit());
   sl.registerFactory(() => UploadDocumentsCubit(sl()));
   sl.registerFactory(() => OrderStatusCubit());
@@ -88,6 +91,8 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => OtpCubit(sl()));
   sl.registerFactory(() => ForgotPasswordCubit(sl()));
   sl.registerFactory(() => ResetPasswordCubit(sl()));
+  sl.registerFactory(() => GoogleLoginCubit(sl()));
+  
   // sl.registerFactory(() => BorderRadiusCubit());
   // sl.registerFactory(() => InboxCubit());
   // sl.registerFactory(() => ProfileCubit());
