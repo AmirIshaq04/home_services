@@ -4,10 +4,10 @@ import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
-import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_state.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/widgets/account_type_widget.dart';
+import 'package:beatask_flutter/features/onboarding/presentation/widgets/transition_page.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -23,35 +23,13 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  final PageController _pageController = PageController();
-  int _currentPage = 0;
-  late Timer _timer;
+  int _activeIndex = 0;
+
   final List<String> onboardingImages = [
     Assets.images.main.oneOnboard.path,
     Assets.images.main.twoOnb.path,
   ];
 
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer.periodic(Duration(seconds: 3), (timer) {
-      if (_pageController.hasClients) {
-        _currentPage = (_currentPage + 1) % onboardingImages.length;
-        _pageController.animateToPage(
-          _currentPage,
-          duration: Duration(milliseconds: 500),
-          curve: Curves.easeInOut,
-        );
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer.cancel();
-    _pageController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,11 +72,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         Center(
           child: SizedBox(
             height: context.height * 0.48,
-            child: PageView.builder(
-              controller: _pageController,
-              itemCount: onboardingImages.length,
-              itemBuilder: (context, index) {
-                return ImageView(onboardingImages[index]);
+            child: TransitionPage(
+              images: onboardingImages,
+              onPageChanged: (index) {
+                setState(() {
+                  _activeIndex = index;
+                });
               },
             ),
           ),
@@ -106,7 +85,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const Gap(10),
         Center(
           child: SmoothPageIndicator(
-            controller: _pageController,
+            controller: PageController(initialPage: _activeIndex),
             count: onboardingImages.length,
             effect: ColorTransitionEffect(
               dotHeight: 8,
@@ -133,7 +112,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               AccountTypeWidget(
                 onSelected: () {
                   navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
-                   print("screen is going for customer");
+                  
                 },
                 imageColor: state.selected == SelectedAccountType.customer
                     ? PrimaryColors.whiteColor
@@ -158,7 +137,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               AccountTypeWidget(
                 onSelected: () {
                   navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
-                  print("screen is going for professional");
+                 
                 },
                 imageColor: state.selected == SelectedAccountType.professional
                     ? PrimaryColors.whiteColor
