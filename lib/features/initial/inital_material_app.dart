@@ -4,7 +4,6 @@ import 'package:beatask_flutter/core/common/theme/theme.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/initial/inital_page.dart';
-
 import 'package:beatask_flutter/features/initial/providers.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +41,6 @@ class InitialMaterialApp extends StatelessWidget {
               mediaQuery.textScaleFactor > maxTextScaleFactor
                   ? maxTextScaleFactor
                   : mediaQuery.textScaleFactor;
-
           return ProgressHUD(
             child: MediaQuery(
               data: mediaQuery.copyWith(

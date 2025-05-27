@@ -33,7 +33,7 @@ class _CardTransitionState extends State<TransitionPage>
       duration: Duration(milliseconds: 800),
       vsync: this,
     );
-
+  
     _animation = CurvedAnimation(
       parent: _controller,
       curve: Curves.easeInOut,

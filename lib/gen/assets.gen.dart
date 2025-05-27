@@ -37,8 +37,16 @@ class $AssetsImagesMainGen {
   /// File path: assets/images/main/apple.svg
   String get apple => 'assets/images/main/apple.svg';
 
+  /// File path: assets/images/main/beat_icon.png
+  AssetGenImage get beatIcon =>
+      const AssetGenImage('assets/images/main/beat_icon.png');
+
   /// File path: assets/images/main/beat_logo.svg
   String get beatLogo => 'assets/images/main/beat_logo.svg';
+
+  /// File path: assets/images/main/beatask_text_white.png
+  AssetGenImage get beataskTextWhite =>
+      const AssetGenImage('assets/images/main/beatask_text_white.png');
 
   /// File path: assets/images/main/forgot_password_header.png
   AssetGenImage get forgotPasswordHeader =>
@@ -68,6 +76,9 @@ class $AssetsImagesMainGen {
   AssetGenImage get reviewsImage =>
       const AssetGenImage('assets/images/main/reviews_image.png');
 
+  /// File path: assets/images/main/splash_background.svg
+  String get splashBackground => 'assets/images/main/splash_background.svg';
+
   /// File path: assets/images/main/splash_text.svg
   String get splashText => 'assets/images/main/splash_text.svg';
 
@@ -88,7 +99,9 @@ class $AssetsImagesMainGen {
   /// List of all assets
   List<dynamic> get values => [
     apple,
+    beatIcon,
     beatLogo,
+    beataskTextWhite,
     forgotPasswordHeader,
     google,
     logoSignUp,
@@ -97,6 +110,7 @@ class $AssetsImagesMainGen {
     one,
     oneOnboard,
     reviewsImage,
+    splashBackground,
     splashText,
     svOnboard1,
     two,
