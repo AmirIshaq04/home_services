@@ -17,7 +17,13 @@ import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubi
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/reset_password_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
+import 'package:beatask_flutter/features/customer/data/datasources/chat_message_data_sorce.dart';
+import 'package:beatask_flutter/features/customer/data/repositories/message_repository_impl.dart';
+import 'package:beatask_flutter/features/customer/domain/repositories/messages_repository.dart';
+import 'package:beatask_flutter/features/customer/domain/usecases/get_messages_usecase.dart';
+import 'package:beatask_flutter/features/customer/domain/usecases/send_message.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/customer/messages/messages_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
@@ -37,17 +43,12 @@ Future<void> initializeDependencies() async {
 
   //data sources
   sl.registerLazySingleton<AuthDatasource>(() => AuthDatasource(sl()));
-  // sl.registerLazySingleton<CandidateSettingDatasource>(
-  //     () => CandidateSettingDatasource(sl()));
-  // sl.registerLazySingleton<CompanyFeedDatasource>(
-  //     () => CompanyFeedDatasource(sl()));
+  sl.registerLazySingleton<MessagesSocketsDataSource>(
+      () => MessagesSocketsDataSource(sl()));
 
-  // //repositories
   sl.registerLazySingleton<AuthRepository>(() => AuthRepositoriesImpl(sl()));
-  // sl.registerLazySingleton<CandidateSettingRepository>(
-  //     () => CandidateSettingRepositoriesImpl(sl()));
-  // sl.registerLazySingleton<CompanyFeedRepository>(
-  //     () => CompanyFeedRepositoriesImpl(sl()));
+  sl.registerLazySingleton<MessageRepository>(
+      () => MessageRepositoryImpl(sl()));
 
   //use case
   sl.registerLazySingleton(() => RegisterUsecase(
@@ -58,19 +59,9 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => UploadDocumentUsecase(sl()));
   sl.registerLazySingleton(() => ForgotPasswordUsecase(sl()));
   sl.registerLazySingleton(() => ResetPasswordUsecase(sl()));
-   sl.registerLazySingleton(() => GoogleLoginUseCase(sl()));
-  // sl.registerLazySingleton(() => CompanyRegisterUsecase(sl()));
-  // sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
-  // sl.registerLazySingleton(() => LoginUsecase(sl()));
-  // sl.registerLazySingleton(() => CandidateSettingUseCase(sl()));
-  // sl.registerLazySingleton(() => VerifyOtpEmailUpdateUseCase(sl()));
-  // sl.registerLazySingleton(() => ChangePasswordUseCase(sl()));
-  // sl.registerLazySingleton(() => ChangeUserNameUseCase(sl()));
-  // sl.registerLazySingleton(() => ForgotPasswordUseCase(sl()));
-  // sl.registerLazySingleton(() => ResendOtpUseCase(sl()));
-  // sl.registerLazySingleton(() => IndustriesUseCase(sl()));
-  // sl.registerFactory(() => DesignationUseCase(sl()));
-  // sl.registerLazySingleton(() => ComapanyJobsUsecase(sl()));
+  sl.registerLazySingleton(() => GoogleLoginUseCase(sl()));
+  sl.registerLazySingleton(() => SendMessageUseCase(sl()));
+  sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
   sl.registerFactory(() => NavBarCubit());
@@ -92,7 +83,12 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => ForgotPasswordCubit(sl()));
   sl.registerFactory(() => ResetPasswordCubit(sl()));
   sl.registerFactory(() => GoogleLoginCubit(sl()));
-  
+  sl.registerFactory(() => MessagesCubit(
+        sendMessageUseCase: sl(),
+        getMessagesUsecase: sl(),
+        messagesSocketsDataSource: sl(),
+      ));
+
   // sl.registerFactory(() => BorderRadiusCubit());
   // sl.registerFactory(() => InboxCubit());
   // sl.registerFactory(() => ProfileCubit());

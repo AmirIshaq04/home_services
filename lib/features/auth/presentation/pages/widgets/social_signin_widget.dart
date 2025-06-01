@@ -9,19 +9,23 @@ import 'package:gap/gap.dart';
 class SocialSigninWidget extends StatelessWidget {
   final String text;
   final String image;
-  final  Function() onTap;
-const   SocialSigninWidget(
-      {super.key, required this.text, required this.image, required this.onTap});
+  final Function() onTap;
+  const SocialSigninWidget(
+      {super.key,
+      required this.text,
+      required this.image,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+          height: 50,
           decoration: BoxDecoration(
             color: PrimaryColors.whiteColor,
             border: Border.all(color: PrimaryColors.lightGray),
-            borderRadius: AppBorderRadius.BORDER_RADIUS_22,
+            borderRadius: BorderRadius.circular(31),
           ),
           child: Center(
             child: Row(

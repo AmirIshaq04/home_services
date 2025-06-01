@@ -10,11 +10,13 @@ class SendMessageWidget extends StatelessWidget {
   final String hint;
   final EdgeInsetsGeometry? margin;
   final TextEditingController? controller;
+  final VoidCallback? onSendTap;
   const SendMessageWidget({
     super.key,
     this.margin,
     required this.hint,
     this.controller,
+    this.onSendTap,
   });
 
   @override
@@ -51,6 +53,23 @@ class SendMessageWidget extends StatelessWidget {
             ),
           ),
         ),
+        GestureDetector(
+          onTap: onSendTap,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: AppBorderRadius.BORDER_RADIUS_22,
+              border: Border.all(
+                color: PrimaryColors.lightGray,
+              ),
+            ),
+            child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Icon(
+                  Icons.send,
+                  color: PrimaryColors.blue50,
+                )),
+          ),
+        ),
         Gap(10),
         Container(
           decoration: BoxDecoration(
@@ -82,7 +101,7 @@ class SendMessageWidget extends StatelessWidget {
               height: context.height * 0.03,
             ),
           ),
-        )
+        ),
       ],
     ).padding(
       EdgeInsets.symmetric(vertical: 10.0, horizontal: 15.0),

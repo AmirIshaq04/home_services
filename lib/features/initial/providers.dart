@@ -7,6 +7,7 @@ import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.da
 import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/reset_password_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/customer/messages/messages_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
@@ -39,5 +40,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<ForgotPasswordCubit>(create: (_) => sl()),
     BlocProvider<ResetPasswordCubit>(create: (_) => sl()),
     BlocProvider<GoogleLoginCubit>(create: (_) => sl()),
+     BlocProvider<MessagesCubit>(create: (_) => sl()),
   ];
 }

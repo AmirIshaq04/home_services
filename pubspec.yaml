@@ -61,6 +61,7 @@ dependencies:
   file_picker: ^10.1.9
   sign_in_with_apple: ^7.0.1
   another_transformer_page_view: ^2.0.1
+  socket_io_client: ^3.1.2
 
 dev_dependencies:
   flutter_test:

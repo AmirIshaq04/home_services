@@ -20,7 +20,7 @@ import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_scr
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_success.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/serach_results_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/services_details_screen.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/message_scree.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/message_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/app_settings.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/deactivate_account.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/help_support.dart';
@@ -115,7 +115,7 @@ abstract class RouteServices {
     // Routes.INITIAL: (context) => const InitialPage(),
     Routes.ONBOARDING: (context) => OnboardingScreen(),
     Routes.LOGINSCREEN: (context) => LoginScreen(),
-    // Routes.REGISTER: (context) =>  SignUpScreen(),
+    Routes.REGISTER: (context) =>  SignUpScreen(),
     //Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
     // Routes.ACCOUNTTYPE: (context) => const AccountType(),

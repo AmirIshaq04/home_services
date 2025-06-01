@@ -34,8 +34,8 @@ class LoginScreen extends StatelessWidget {
               _header(context),
               const Gap(30),
               _body(context),
-              const Gap(15),
-              _footer(context),
+              // const Gap(15),
+              // _footer(context),
             ],
           ),
         ),
@@ -180,7 +180,7 @@ class LoginScreen extends StatelessWidget {
               ),
             ],
           ),
-          const Gap(15),
+          const Gap(100),
           ButtonWidget(
             label: "Next",
             color: state.isFormValid

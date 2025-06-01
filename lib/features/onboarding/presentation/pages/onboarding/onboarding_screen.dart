@@ -30,7 +30,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     Assets.images.main.twoOnb.path,
   ];
 
-
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -111,8 +110,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             children: [
               AccountTypeWidget(
                 onSelected: () {
-                  navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
-                  
+                  navigationService.to(name: Routes.REGISTER);
+                  //  navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
                 },
                 imageColor: state.selected == SelectedAccountType.customer
                     ? PrimaryColors.whiteColor
@@ -136,8 +135,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const Gap(15),
               AccountTypeWidget(
                 onSelected: () {
-                  navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
-                 
+                  navigationService.to(name: Routes.REGISTER);
+                  //navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
                 },
                 imageColor: state.selected == SelectedAccountType.professional
                     ? PrimaryColors.whiteColor

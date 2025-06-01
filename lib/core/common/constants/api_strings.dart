@@ -7,4 +7,5 @@ abstract class ApiKeys {
   static String get appleLogin => "/auth/apple";
   static String get forgotPassword => "/auth/forgot-password";
   static String get resetPassword => "/auth/reset-password";
+  static String get messages => "/messages";
 }

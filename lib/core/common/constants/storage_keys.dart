@@ -7,4 +7,6 @@ abstract class StorageKeys {
   static const String token = 'token';
   static const String rememberedEmail = 'email';
   static const String rememberedPassword = 'password';
+  static const String sender = 'senderId';
+  static const String receiver = 'receiverId';
 }
