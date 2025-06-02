@@ -23,8 +23,6 @@ class MessagesCubit extends Cubit<MessagesState> {
   void sendMessage(MessageModel message) async {
     try {
       await sendMessageUseCase(message);
-      // _messages.add(message);
-      // emit(MessagesLoadded(List.from(_messages)));
     } catch (_) {
       emit(MessageSendFailure());
     }
@@ -38,9 +36,6 @@ class MessagesCubit extends Cubit<MessagesState> {
           (a, b) => a.timestamp!.compareTo(b.timestamp!)); // ✅ Chronological
       _messages.clear();
       _messages.addAll(messages);
-      print("📨 Loading messages for $user1 & $user2");
-      print("📨 Response count: ${messages.length}");
-      
       emit(MessagesLoadded(List.from(_messages)));
     } catch (_) {
       emit(MessageSendFailure());
@@ -52,7 +47,7 @@ class MessagesCubit extends Cubit<MessagesState> {
     _subscription?.cancel();
     _subscription = getMessagesUsecase().listen((message) {
       _messages.add(message);
-      emit(MessagesLoadded(List.from(_messages))); // ✅ Emit updated list
+      emit(MessagesLoadded(List.from(_messages)));
     });
   }
 

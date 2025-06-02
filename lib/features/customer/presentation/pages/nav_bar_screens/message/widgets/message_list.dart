@@ -78,7 +78,7 @@ class _MessageListState extends State<MessageList> with WidgetsBindingObserver {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   ListView.builder(
-                    reverse: true,
+                    // reverse: true,
                     shrinkWrap: true,
                     itemCount: messages.length,
                     physics: const NeverScrollableScrollPhysics(),

@@ -32,13 +32,13 @@ class _MessageScreenState extends State<MessageScreen> {
     _messagesCubit = context.read<MessagesCubit>();
     _messagesCubit.streamMessages();
     _messagesCubit.loadMessages(senderId, receiverId);
-    _messagesCubit.messagesSocketsDataSource.connect(); // ✅ Connect socket
+    _messagesCubit.messagesSocketsDataSource.connect(); 
   }
 
   @override
   void dispose() {
     _messagesCubit.messagesSocketsDataSource
-        .disConnect(); // disconnect on dispose
+        .disConnect(); 
     messageController.dispose();
     super.dispose();
   }
@@ -102,17 +102,6 @@ class _MessageScreenState extends State<MessageScreen> {
               controller: messageController,
               margin: EdgeInsets.all(8),
               onSendTap: () {
-                // if (messageController.text.isNotEmpty) {
-                //   final msg = {
-                //     "text": messageController.text,
-                //     "sender": "6822d4c603f7816db9f84961",
-                //     "receiver": "6829c649129114a6c18e6e3d",
-                //     // "timestamp": DateTime.now().toIso8601String(),
-                //   };
-                //   print("Sending message: $msg"); // 👈 LOG IT HERE
-                //   _messagesCubit.messagesSocketsDataSource.sendMessage(msg);
-                //   messageController.clear();
-                // }
                 final text = messageController.text.trim();
                 if (text.isNotEmpty) {
                   final message = MessageModel(
