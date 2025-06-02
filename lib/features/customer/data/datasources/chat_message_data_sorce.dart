@@ -44,10 +44,10 @@ class MessagesSocketsDataSource {
   }
 
 
-Future<List<MessageModel>> fetchMessages(String user1, String user2) async {
+Future<List<MessageModel>> fetchMessages(String currentUserId, String otherUserId) async {
   try {
     var response = await _baseHttp.get(
-      endPointURL: "${ApiKeys.messages}/$user1/$user2",
+      endPointURL: "${ApiKeys.messages}/$currentUserId/$otherUserId",
     );
 
     if (response is List) {

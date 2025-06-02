@@ -25,6 +25,8 @@ class _MessageScreenState extends State<MessageScreen> {
   late final MessagesCubit _messagesCubit;
   final String senderId = "6822d4c603f7816db9f84961";
   final String receiverId = "6829c649129114a6c18e6e3d";
+  //   final String senderId = "6829c649129114a6c18e6e3d";
+  // final String receiverId = "6822d4c603f7816db9f84961";
 
   @override
   void initState() {

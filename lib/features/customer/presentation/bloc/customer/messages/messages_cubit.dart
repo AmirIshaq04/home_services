@@ -29,9 +29,9 @@ class MessagesCubit extends Cubit<MessagesState> {
   }
 
   // loading messages
-  Future<void> loadMessages(String user1, String user2) async {
+  Future<void> loadMessages(String currentUserId, String otherUserId) async {
     try {
-      final messages = await getMessagesUsecase.fetchMessages(user1, user2);
+      final messages = await getMessagesUsecase.fetchMessages(currentUserId, otherUserId);
       messages.sort(
           (a, b) => a.timestamp!.compareTo(b.timestamp!)); // ✅ Chronological
       _messages.clear();

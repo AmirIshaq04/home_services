@@ -24,7 +24,9 @@ class MessageRepositoryImpl extends MessageRepository {
   }
 
   @override
-  Future<List<MessageModel>> fetchMessages(String user1, String user2) async {
-    return await messagesSocketsDataSource.fetchMessages(user1, user2);
+  Future<List<MessageModel>> fetchMessages(
+      String currentUserId, String otherUserId) async {
+    return await messagesSocketsDataSource.fetchMessages(
+        currentUserId, otherUserId);
   }
 }
