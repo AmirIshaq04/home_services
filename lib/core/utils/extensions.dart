@@ -121,22 +121,52 @@ extension WidgetModifiers on Widget {
   }
 }
 
+// Widget gradient({required List<Color> colors}) {
+//   return ShaderMask(
+//     shaderCallback: (bounds) => LinearGradient(
+//       colors: colors,
+//       tileMode: TileMode.mirror,
+//     ).createShader(bounds),
+//     child: this,
+//   );
+// }
 
-  // Widget gradient({required List<Color> colors}) {
-  //   return ShaderMask(
-  //     shaderCallback: (bounds) => LinearGradient(
-  //       colors: colors,
-  //       tileMode: TileMode.mirror,
-  //     ).createShader(bounds),
-  //     child: this,
-  //   );
-  // }
-
+// extension DateTimeFormatter on DateTime {
+//   String formatTime() {
+//     final localTime = toLocal(); // convert to device's local time zone
+//     return DateFormat('HH:mm').format(localTime); // e.g., 20:45
+//   }
+// }
 
 extension MediaQueryExtensions on BuildContext {
   double get width => MediaQuery.of(this).size.width;
   double get height => MediaQuery.of(this).size.height;
-  User? get user => 
-     UserModel.fromJson(StorageService.getValue(StorageKeys.user)).user;
-  
+  User? get user =>
+      UserModel.fromJson(StorageService.getValue(StorageKeys.user)).user;
+}
+extension ChatDateFormatter on DateTime {
+  String formatChatDate() {
+    final now = DateTime.now();
+    final localTime = toLocal();
+    final difference = now.difference(localTime).inDays;
+
+    if (localTime.day == now.day &&
+        localTime.month == now.month &&
+        localTime.year == now.year) {
+      return 'Today';
+    } else if (localTime
+        .isAfter(DateTime(now.year, now.month, now.day).add(const Duration(days: 1)))) {
+      return 'Tomorrow';
+    } else if (difference == 1) {
+      return 'Yesterday';
+    } else if (difference < 7) {
+      return DateFormat('EEEE').format(localTime); // Monday, Tuesday...
+    } else {
+      return DateFormat('dd MMM yyyy').format(localTime); // 25 May 2025
+    }
+  }
+
+  String formatTime() {
+    return DateFormat('HH:mm').format(toLocal()); // 24-hour format
+  }
 }

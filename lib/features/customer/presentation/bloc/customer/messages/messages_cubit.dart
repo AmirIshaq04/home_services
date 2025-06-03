@@ -28,15 +28,30 @@ class MessagesCubit extends Cubit<MessagesState> {
     }
   }
 
+  //
+  void selectMessage(int? index) {
+    if (state is MessagesLoadded) {
+      final currentState = state as MessagesLoadded;
+      emit(MessagesLoadded(currentState.message, index));
+    }
+  }
+
   // loading messages
   Future<void> loadMessages(String currentUserId, String otherUserId) async {
     try {
-      final messages = await getMessagesUsecase.fetchMessages(currentUserId, otherUserId);
+      final messages =
+          await getMessagesUsecase.fetchMessages(currentUserId, otherUserId);
       messages.sort(
-          (a, b) => a.timestamp!.compareTo(b.timestamp!)); // ✅ Chronological
+          (a, b) => a.timestamp!.compareTo(b.timestamp!)); 
       _messages.clear();
       _messages.addAll(messages);
-      emit(MessagesLoadded(List.from(_messages)));
+      emit(MessagesLoadded(
+          List.from(_messages),
+          (state is MessagesLoadded)
+              ? (state as MessagesLoadded).selectedMessageIndex
+              : null));
+
+      // emit(MessagesLoadded(List.from(_messages)));
     } catch (_) {
       emit(MessageSendFailure());
     }
@@ -47,7 +62,13 @@ class MessagesCubit extends Cubit<MessagesState> {
     _subscription?.cancel();
     _subscription = getMessagesUsecase().listen((message) {
       _messages.add(message);
-      emit(MessagesLoadded(List.from(_messages)));
+      emit(MessagesLoadded(
+          List.from(_messages),
+          (state is MessagesLoadded)
+              ? (state as MessagesLoadded).selectedMessageIndex
+              : null));
+
+      //  emit(MessagesLoadded(List.from(_messages)));
     });
   }
 

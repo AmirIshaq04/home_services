@@ -11,9 +11,10 @@ class MessagesInitial extends MessagesState {}
 
 class MessagesLoadded extends MessagesState {
   final List<MessageModel> message;
-  const MessagesLoadded(this.message);
+  final int? selectedMessageIndex;
+  const MessagesLoadded(this.message, this.selectedMessageIndex);
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [message,selectedMessageIndex];
 }
 
 class MessageSendSuccess extends MessagesState {}
