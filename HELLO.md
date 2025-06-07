@@ -1,1 +1,1 @@
-Hello chat_messages!
+Hello stripe_feature!

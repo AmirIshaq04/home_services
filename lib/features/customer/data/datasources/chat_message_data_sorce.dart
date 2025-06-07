@@ -16,7 +16,7 @@ class MessagesSocketsDataSource {
 
   MessagesSocketsDataSource(this._baseHttp) {
     socket = IO.io(
-      "https://f692-223-123-8-201.ngrok-free.app",
+      "https://3ae4-2401-ba80-a353-9911-c037-7d2c-7109-195e.ngrok-free.app",
       <String, dynamic>{
         "transports": ["websocket"],
         "autoConnect": false,
@@ -43,26 +43,26 @@ class MessagesSocketsDataSource {
     socket.disconnect();
   }
 
+  Future<List<MessageModel>> fetchMessages(
+      String currentUserId, String otherUserId) async {
+    try {
+      var response = await _baseHttp.get(
+        endPointURL: "${ApiKeys.messages}/$currentUserId/$otherUserId",
+      );
 
-Future<List<MessageModel>> fetchMessages(String currentUserId, String otherUserId) async {
-  try {
-    var response = await _baseHttp.get(
-      endPointURL: "${ApiKeys.messages}/$currentUserId/$otherUserId",
-    );
-
-    if (response is List) {
-      return response
-          .map((e) => MessageModel.fromJson(e as Map<String, dynamic>))
-          .toList();
-    } else {
-      throw Exception("Unexpected response format: expected a list");
+      if (response is List) {
+        return response
+            .map((e) => MessageModel.fromJson(e as Map<String, dynamic>))
+            .toList();
+      } else {
+        throw Exception("Unexpected response format: expected a list");
+      }
+    } on DioException catch (dioError) {
+      kLog("Dio error: ${dioError.message}");
+      throw Exception("Failed to fetch messages (network error)");
+    } catch (e) {
+      kLog("Unexpected error: $e");
+      throw Exception("Failed to fetch messages: $e");
     }
-  } on DioException catch (dioError) {
-    kLog("Dio error: ${dioError.message}");
-    throw Exception("Failed to fetch messages (network error)");
-  } catch (e) {
-    kLog("Unexpected error: $e");
-    throw Exception("Failed to fetch messages: $e");
   }
-}
 }

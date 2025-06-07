@@ -231,7 +231,8 @@ class _SplashScreenState extends State<SplashScreen>
         if (accoutType == "customer") {
           navigationService.to(name: Routes.CUSTOMERNAVBAR);
         } else {
-          navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+           navigationService.to(name: Routes.CUSTOMERNAVBAR);
+        //  navigationService.to(name: Routes.PROFESSIONALNAVBAR);
         }
       } else {
         navigationService.to(name: Routes.ONBOARDING);

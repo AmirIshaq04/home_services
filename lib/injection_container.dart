@@ -31,7 +31,13 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/subscription_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_cubit.dart';
-import 'package:beatask_flutter/features/professional/presentation/bloc/upload_documents/upload_documents_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/data/datasources/stripe_datasource.dart';
+import 'package:beatask_flutter/features/stripe_feature/data/repositories/stripe_feature_repositories_impl.dart';
+import 'package:beatask_flutter/features/stripe_feature/domain/repositories/stripe_feature_repository.dart';
+import 'package:beatask_flutter/features/stripe_feature/domain/usecases/create_stripe_account_usecase.dart';
+import 'package:beatask_flutter/features/stripe_feature/domain/usecases/stripe_account_link_usecase.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/stripe_feature/stripe_feature_cubit.dart';
 import 'package:beatask_flutter/features/widgets/password_textfield.dart';
 import 'package:get_it/get_it.dart';
 
@@ -45,13 +51,18 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton<AuthDatasource>(() => AuthDatasource(sl()));
   sl.registerLazySingleton<MessagesSocketsDataSource>(
       () => MessagesSocketsDataSource(sl()));
+  sl.registerLazySingleton<StripeDatasource>(() => StripeDatasource(sl()));
 
   sl.registerLazySingleton<AuthRepository>(() => AuthRepositoriesImpl(sl()));
   sl.registerLazySingleton<MessageRepository>(
       () => MessageRepositoryImpl(sl()));
+  sl.registerLazySingleton<StripeFeatureRepository>(
+      () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
-  sl.registerLazySingleton(() => RegisterUsecase(
+  sl.registerLazySingleton(() => StripeAccountLinkUsecase(sl()));
+   sl.registerLazySingleton(() => RegisterUsecase(sl()));
+    sl.registerLazySingleton(() => CreateStripeAccountUsecase(
         sl(),
       ));
   sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
@@ -65,6 +76,7 @@ Future<void> initializeDependencies() async {
 
   // //bloc
   sl.registerFactory(() => NavBarCubit());
+   sl.registerFactory(() => AccountLinkCubit(sl()));
   sl.registerFactory(() => AuthCubit(
         sl(),
       ));
@@ -83,37 +95,11 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => ForgotPasswordCubit(sl()));
   sl.registerFactory(() => ResetPasswordCubit(sl()));
   sl.registerFactory(() => GoogleLoginCubit(sl()));
+   sl.registerFactory(() => StripeFeatureCubit(sl()));
   sl.registerFactory(() => MessagesCubit(
         sendMessageUseCase: sl(),
         getMessagesUsecase: sl(),
         messagesSocketsDataSource: sl(),
       ));
 
-  // sl.registerFactory(() => BorderRadiusCubit());
-  // sl.registerFactory(() => InboxCubit());
-  // sl.registerFactory(() => ProfileCubit());
-  // sl.registerFactory(() => CandidateProfileCubit());
-  // sl.registerFactory(() => PinFaceAuthCubit());
-  // sl.registerFactory(() => ForgotPasswordCubit(sl()));
-  // sl.registerFactory(() => AuthCubit(sl()));
-  // sl.registerFactory(() => FindTalentBotCubit());
-
-  // //register
-  // sl.registerFactory(() => CandidateRegisterCubit(sl()));
-  // sl.registerFactory(() => OtpCubit(sl()));
-  // sl.registerFactory(() => CompanyRegisterCubit(sl(), sl(), sl()));
-  // sl.registerFactory(() => LoginCubit(sl()));
-
-  // //setting... SettingsCubit
-  // sl.registerFactory(() => CandidateSettingCubit(sl()));
-  // sl.registerFactory(() => OtpVerifyEmailCubit(sl()));
-  // sl.registerFactory(() => ChangePasswordCubit(sl()));
-  // sl.registerFactory(() => ChangeUserNameCubit(sl()));
-  // sl.registerFactory(() => SettingsCubit());
-
-  // //company_side
-  // sl.registerFactory(() => AvailableCandidatesCubit());
-  // sl.registerFactory(() => FilterCubit());
-  // sl.registerFactory(() => JobsCubit(sl()));
-  // sl.registerFactory(() => FeedCubit());
 }

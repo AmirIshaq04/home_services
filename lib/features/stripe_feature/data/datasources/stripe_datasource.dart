@@ -1,0 +1,62 @@
+import 'dart:convert';
+import 'package:beatask_flutter/core/common/constants/api_strings.dart';
+import 'package:beatask_flutter/core/error/exception.dart';
+import 'package:beatask_flutter/core/models/response_model.dart';
+import 'package:beatask_flutter/core/services/http/base_http.dart';
+import 'package:beatask_flutter/core/services/log/log.dart';
+import 'package:beatask_flutter/features/stripe_feature/data/models/stripe_account_link_model.dart';
+import 'package:beatask_flutter/features/stripe_feature/data/models/stripe_create_account_model.dart';
+import 'package:dio/dio.dart';
+
+class StripeDatasource {
+  final BaseHttp _baseHttp;
+  StripeDatasource(this._baseHttp);
+
+  Future<StripeCreateAccountModel> createStripeAccount(String userId) async {
+    try {
+      final response = await _baseHttp.post(
+        endPointURL: ApiKeys.createStripeAccount,
+        data: {"userId": userId},
+      );
+
+      final decode = response is String ? json.decode(response) : response;
+      return StripeCreateAccountModel.fromJson(decode);
+    } on DioException catch (e) {
+      throw ServerException(e.toString());
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+Future<ResponseModel> stripeAccountLink(StripeAccountLinkModel model) async {
+  try {
+    kLog("🔼 Sending to API (userId): ${model.userId}");
+
+    final response = await _baseHttp.post(
+      endPointURL: ApiKeys.stripeAccountLink,
+      data: {"userId": model.userId},
+    );
+    kLog("Raw API response: $response");
+
+    final decodedResponse =
+        response is String ? json.decode(response) : response;
+
+    final dioResponse = _baseHttp.lastResponse;
+
+    kLog("Decoded API response: $decodedResponse");
+
+    return ResponseModel(
+      message: decodedResponse['message'] ?? 'Login successful',
+      error: decodedResponse["error"]?.toString(),
+      statusCode: dioResponse?.statusCode,
+      data: decodedResponse,
+    );
+  } on DioException catch (e) {
+    kLog("DioException: ${e.message}");
+    throw ServerException(e.toString());
+  } catch (e) {
+    kLog("Unexpected Exception: $e");
+    rethrow;
+  }
+}
+}

@@ -8,4 +8,6 @@ abstract class ApiKeys {
   static String get forgotPassword => "/auth/forgot-password";
   static String get resetPassword => "/auth/reset-password";
   static String get messages => "/messages";
+  static String get createStripeAccount => "/stripe/create-account";
+  static String get stripeAccountLink => "/stripe/account-link";
 }
