@@ -4,13 +4,16 @@ import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
-import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/subscription_cubit.dart';
-import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/subscription_cubit_state.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/widgets/subscrption_card.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_state.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_subscription/create_subscription_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_subscription/create_subscription_state.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:gap/gap.dart';
 
 class SubscriptionScreen extends StatelessWidget {
@@ -43,8 +46,180 @@ class SubscriptionScreen extends StatelessWidget {
           ),
           OrderStatusButton(
             outerPadding: EdgeInsets.zero,
-            onTap: () {
-              navigationService.to(name: Routes.SENDQOUTEBID);
+            onTap: () async {
+                final cubit = context.read<CreateSubscriptionCubit>();
+  final selected = cubit.state is CreateSubscriptionSuccess
+      ? (cubit.state as CreateSubscriptionSuccess).selected
+      : null;
+
+  if (selected == null) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Please select a subscription plan.')),
+    );
+    return;
+  }
+
+  final userId = '68402b3dfce24cc36309de5f';
+  final providerId = '68402277fce24cc36309de4c';
+  final planAmount = selected == SelectedSubscriptionType.introductory
+      ? '2999'
+      : '4999';
+  final planType = selected == SelectedSubscriptionType.introductory
+      ? 'introductory'
+      : 'premium';
+
+  try {
+    // STEP 1: Create billing details
+    final billingDetails = BillingDetails(
+      email: 'test@example.com',
+      phone: '+1234567890',
+      name: 'Test User',
+    );
+
+    // STEP 2: Create Payment Method
+    final paymentMethod = await Stripe.instance.createPaymentMethod(
+      params: PaymentMethodParams.card(
+        paymentMethodData: PaymentMethodData(
+          billingDetails: billingDetails,
+        ),
+      ),
+    );
+
+    final paymentMethodId = paymentMethod.id;
+
+    // STEP 3: Create Payment Intent via Cubit
+    final paymentIntentCubit = context.read<CreatePaymentIntentCubit>();
+    await paymentIntentCubit.createPaymentIntent(
+      amount: planAmount,
+      userId: userId,
+      providerId: providerId,
+      paymentethodId: paymentMethodId,
+    );
+
+    // STEP 4: Confirm Payment
+    final state = paymentIntentCubit.state;
+    if (state is CreatePaymentIntentSuccess) {
+      final clientSecret = state.clientSecret;
+
+      await Stripe.instance.confirmPayment(
+        paymentIntentClientSecret: clientSecret,
+        data: PaymentMethodParams.cardFromMethodId(
+          paymentMethodData: PaymentMethodDataCardFromMethod(
+            paymentMethodId: paymentMethodId,
+          ),
+        ),
+      );
+
+      // STEP 5: Create Subscription
+      cubit.createSubscription(
+        userId: userId,
+        plan: planType,
+        paymentMethodId: paymentMethodId,
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to get payment intent')),
+      );
+    }
+  } catch (e) {
+    print('Payment failed: $e');
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Payment failed')),
+    );
+  }
+              //  >>
+              // final cubit = context.read<CreateSubscriptionCubit>();
+              // final selected = cubit.state is CreateSubscriptionSuccess
+              //     ? (cubit.state as CreateSubscriptionSuccess).selected
+              //     : null;
+
+              // if (selected == null) {
+              //   ScaffoldMessenger.of(context).showSnackBar(
+              //     SnackBar(content: Text('Please select a subscription plan.')),
+              //   );
+              //   return;
+              // }
+
+              // final userId = '68402b3dfce24cc36309de5f';
+              // final providerId =
+              //     '68402277fce24cc36309de4c'; // e.g., the current professional's id
+              // final planAmount =
+              //     selected == SelectedSubscriptionType.introductory
+              //         ? '2999'
+              //         : '4999'; // Stripe uses cents
+              // final planType = selected == SelectedSubscriptionType.introductory
+              //     ? 'introductory'
+              //     : 'premium';
+
+              // try {
+              //   final paymentIntentCubit =
+              //       context.read<CreatePaymentIntentCubit>();
+
+              //   // Call your cubit to create Payment Intent
+              //   await paymentIntentCubit.createPaymentIntent(
+              //     amount: planAmount,
+              //     userId: userId,
+              //     providerId: providerId,
+              //     paymentethodId:
+              //         '',
+              //   );
+
+              //   // You must retrieve clientSecret from state or result
+              //   final state = paymentIntentCubit.state;
+              //   if (state is CreatePaymentIntentSuccess) {
+              //     final clientSecret = state.clientSecret;
+
+              //     // Initialize Stripe Payment Sheet
+              //     await Stripe.instance.initPaymentSheet(
+              //       paymentSheetParameters: SetupPaymentSheetParameters(
+              //         paymentIntentClientSecret: clientSecret,
+              //         merchantDisplayName: 'Beatask',
+              //         style: ThemeMode.light,
+              //       ),
+              //     );
+
+              //     // Present the payment sheet
+              //     await Stripe.instance.presentPaymentSheet();
+
+              //     // Call subscription API after successful payment
+              //     cubit.createSubscription(
+              //       userId: userId,
+              //       plan: planType,
+              //       paymentMethodId: '', // optional if required
+              //     );
+              //   } else {
+              //     // Show error
+              //     ScaffoldMessenger.of(context).showSnackBar(
+              //       SnackBar(content: Text('Failed to get payment intent')),
+              //     );
+              //   }
+              // } catch (e) {
+              //   print('Payment failed: $e');
+              //   ScaffoldMessenger.of(context).showSnackBar(
+              //     SnackBar(content: Text('Payment failed')),
+              //   );
+              // }
+
+//>>
+              // final cubit = context.read<CreateSubscriptionCubit>();
+              // final selected = cubit.state is CreateSubscriptionSuccess
+              //     ? (cubit.state as CreateSubscriptionSuccess).selected
+              //     : null;
+              // if (selected == null) {
+              //   ScaffoldMessenger.of(context).showSnackBar(
+              //     SnackBar(content: Text('Please select a subscription plan.')),
+              //   );
+              //   return;
+              // }
+              // final userId = "68402b3dfce24cc36309de5f";
+              // final plan = selected == SelectedSubscriptionType.introductory
+              //     ? "introductory"
+              //     : "premium";
+              // final paymentMethodId =
+              //     "your-payment-method"; // Get from Stripe/payment flow
+              // cubit.createSubscription(
+              //     userId: userId, plan: plan, paymentMethodId: paymentMethodId);
+              // navigationService.to(name: Routes.SENDQOUTEBID);
             },
             borderColor: PrimaryColors.lightGray,
             height: context.height * 0.06,
@@ -87,8 +262,10 @@ class SubscriptionScreen extends StatelessWidget {
               fontSize: 11, color: PrimaryColors.darkBlack, height: 1.5),
         ),
         Gap(30),
-        BlocBuilder<SubscriptionCubit, SubscriptionCubitState>(
+        BlocBuilder<CreateSubscriptionCubit, CreateSubscriptionState>(
             builder: (context, state) {
+          final selectedType =
+              state is CreateSubscriptionSuccess ? state.selected : null;
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -96,15 +273,15 @@ class SubscriptionScreen extends StatelessWidget {
                 child: SubscrptionCard(
                   onTap: () {
                     context
-                        .read<SubscriptionCubit>()
+                        .read<CreateSubscriptionCubit>()
                         .selectedType(SelectedSubscriptionType.introductory);
                   },
                   selectedColorContainer:
-                      state.selected == SelectedSubscriptionType.introductory
+                      selectedType == SelectedSubscriptionType.introductory
                           ? PrimaryColors.darkGreenColor
                           : PrimaryColors.introductoryText,
                   selectedColor:
-                      state.selected == SelectedSubscriptionType.introductory
+                      selectedType == SelectedSubscriptionType.introductory
                           ? PrimaryColors.darkGreenColor
                           : PrimaryColors.introductoryText,
                   topText: "Introductory",
@@ -119,16 +296,16 @@ class SubscriptionScreen extends StatelessWidget {
               Expanded(
                 child: SubscrptionCard(
                   selectedColor:
-                      state.selected == SelectedSubscriptionType.premium
+                      selectedType == SelectedSubscriptionType.premium
                           ? PrimaryColors.darkGreenColor
                           : PrimaryColors.introductoryText,
                   selectedColorContainer:
-                      state.selected == SelectedSubscriptionType.premium
+                      selectedType == SelectedSubscriptionType.premium
                           ? PrimaryColors.darkGreenColor
                           : PrimaryColors.introductoryText,
                   onTap: () {
                     context
-                        .read<SubscriptionCubit>()
+                        .read<CreateSubscriptionCubit>()
                         .selectedType(SelectedSubscriptionType.premium);
                   },
                   topText: "Premium",

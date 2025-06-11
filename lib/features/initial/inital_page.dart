@@ -229,10 +229,11 @@ class _SplashScreenState extends State<SplashScreen>
             UserModel.fromJson(Map<String, dynamic>.from(userData));
         final accoutType = userModel.accountType;
         if (accoutType == "customer") {
-          navigationService.to(name: Routes.CUSTOMERNAVBAR);
+          navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+          //navigationService.to(name: Routes.CUSTOMERNAVBAR);
         } else {
-           navigationService.to(name: Routes.CUSTOMERNAVBAR);
-        //  navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+          // navigationService.to(name: Routes.CUSTOMERNAVBAR);
+          navigationService.to(name: Routes.PROFESSIONALNAVBAR);
         }
       } else {
         navigationService.to(name: Routes.ONBOARDING);
@@ -241,54 +242,53 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   @override
-Widget build(BuildContext context) {
-  final screenWidth = MediaQuery.of(context).size.width;
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
 
-  
-  final containerWidth = screenWidth * 0.55; 
-  final logoSize = screenWidth * 0.1;        
-  final paddingLeft = logoSize + 10;         
+    final containerWidth = screenWidth * 0.55;
+    final logoSize = screenWidth * 0.1;
+    final paddingLeft = logoSize + 10;
 
-  return Scaffold(
-    backgroundColor: const Color(0xE5053138),
-    body: Center(
-      child: SizedBox(
-        width: containerWidth,
-        child: Stack(
-          alignment: Alignment.centerLeft,
-          children: [
-            AnimatedAlign(
-              alignment: showText ? Alignment.centerLeft : Alignment.center,
-              duration: const Duration(milliseconds: 600),
-              curve: Curves.easeInOut,
-              child: ImageView(
-                Assets.images.main.beatIcon.path,
-                width: logoSize,
-                height: logoSize,
-              ),
-            ),
-            AnimatedOpacity(
-              opacity: showText ? 1 : 0,
-              duration: const Duration(milliseconds: 600),
-              curve: Curves.easeInOut,
-              child: AnimatedSlide(
+    return Scaffold(
+      backgroundColor: const Color(0xE5053138),
+      body: Center(
+        child: SizedBox(
+          width: containerWidth,
+          child: Stack(
+            alignment: Alignment.centerLeft,
+            children: [
+              AnimatedAlign(
+                alignment: showText ? Alignment.centerLeft : Alignment.center,
                 duration: const Duration(milliseconds: 600),
                 curve: Curves.easeInOut,
-                offset: showText ? Offset.zero : const Offset(0.3, 0),
-                child: Padding(
-                  padding: EdgeInsets.only(left: paddingLeft),
-                  child: ImageView(
-                    Assets.images.main.beataskTextWhite.path,
-                    color: PrimaryColors.whiteColor,
-                    height: screenWidth * 0.07,
+                child: ImageView(
+                  Assets.images.main.beatIcon.path,
+                  width: logoSize,
+                  height: logoSize,
+                ),
+              ),
+              AnimatedOpacity(
+                opacity: showText ? 1 : 0,
+                duration: const Duration(milliseconds: 600),
+                curve: Curves.easeInOut,
+                child: AnimatedSlide(
+                  duration: const Duration(milliseconds: 600),
+                  curve: Curves.easeInOut,
+                  offset: showText ? Offset.zero : const Offset(0.3, 0),
+                  child: Padding(
+                    padding: EdgeInsets.only(left: paddingLeft),
+                    child: ImageView(
+                      Assets.images.main.beataskTextWhite.path,
+                      color: PrimaryColors.whiteColor,
+                      height: screenWidth * 0.07,
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 }

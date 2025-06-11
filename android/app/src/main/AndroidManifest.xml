@@ -2,8 +2,8 @@
     package="com.example.beatask_flutter">
 
   <application
-    android:label="beatask_flutter"
     android:name="${applicationName}"
+    android:label="beatask_flutter"
     android:icon="@mipmap/ic_launcher">
 
     <activity
@@ -15,37 +15,30 @@
       android:hardwareAccelerated="true"
       android:windowSoftInputMode="adjustResize">
 
-      <!-- Main launcher -->
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
 
-      <!-- App Link for reset-password -->
       <intent-filter android:autoVerify="true">
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-
         <data
           android:scheme="https"
           android:host="5077-2407-d000-f-d531-e15b-313c-921c-db17.ngrok-free.app"
           android:pathPrefix="/reset-password" />
       </intent-filter>
-
     </activity>
 
-    <!-- Flutter theme settings -->
     <meta-data
       android:name="io.flutter.embedding.android.NormalTheme"
       android:resource="@style/NormalTheme" />
     <meta-data
       android:name="flutterEmbedding"
       android:value="2" />
-
   </application>
 
-  <!-- Allow sharing and Chrome custom tabs -->
   <queries>
     <intent>
       <action android:name="android.intent.action.PROCESS_TEXT" />

@@ -10,4 +10,6 @@ abstract class ApiKeys {
   static String get messages => "/messages";
   static String get createStripeAccount => "/stripe/create-account";
   static String get stripeAccountLink => "/stripe/account-link";
+  static String get createSubscription => "/stripe/create-subscription";
+  static String get createPaymentIntent => "/stripe/create-payment-intent";
 }

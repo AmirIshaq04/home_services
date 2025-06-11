@@ -34,9 +34,13 @@ import 'package:beatask_flutter/features/professional/presentation/bloc/professi
 import 'package:beatask_flutter/features/stripe_feature/data/datasources/stripe_datasource.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/repositories/stripe_feature_repositories_impl.dart';
 import 'package:beatask_flutter/features/stripe_feature/domain/repositories/stripe_feature_repository.dart';
+import 'package:beatask_flutter/features/stripe_feature/domain/usecases/create_payment_intent_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/domain/usecases/create_stripe_account_usecase.dart';
+import 'package:beatask_flutter/features/stripe_feature/domain/usecases/create_subscription_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/domain/usecases/stripe_account_link_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_subscription/create_subscription_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/stripe_feature/stripe_feature_cubit.dart';
 import 'package:beatask_flutter/features/widgets/password_textfield.dart';
 import 'package:get_it/get_it.dart';
@@ -60,9 +64,11 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+  sl.registerLazySingleton(() => CreatePaymentIntentUsecase(sl()));
+  sl.registerLazySingleton(() => CreateSubscriptionUsecase(sl()));
   sl.registerLazySingleton(() => StripeAccountLinkUsecase(sl()));
-   sl.registerLazySingleton(() => RegisterUsecase(sl()));
-    sl.registerLazySingleton(() => CreateStripeAccountUsecase(
+  sl.registerLazySingleton(() => RegisterUsecase(sl()));
+  sl.registerLazySingleton(() => CreateStripeAccountUsecase(
         sl(),
       ));
   sl.registerLazySingleton(() => VerifyOtpUsecases(sl()));
@@ -75,8 +81,10 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+   sl.registerFactory(() => CreatePaymentIntentCubit(sl()));
+  sl.registerFactory(() => CreateSubscriptionCubit(sl(), sl()));
   sl.registerFactory(() => NavBarCubit());
-   sl.registerFactory(() => AccountLinkCubit(sl()));
+  sl.registerFactory(() => AccountLinkCubit(sl()));
   sl.registerFactory(() => AuthCubit(
         sl(),
       ));
@@ -95,11 +103,10 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => ForgotPasswordCubit(sl()));
   sl.registerFactory(() => ResetPasswordCubit(sl()));
   sl.registerFactory(() => GoogleLoginCubit(sl()));
-   sl.registerFactory(() => StripeFeatureCubit(sl()));
+  sl.registerFactory(() => StripeFeatureCubit(sl()));
   sl.registerFactory(() => MessagesCubit(
         sendMessageUseCase: sl(),
         getMessagesUsecase: sl(),
         messagesSocketsDataSource: sl(),
       ));
-
 }
