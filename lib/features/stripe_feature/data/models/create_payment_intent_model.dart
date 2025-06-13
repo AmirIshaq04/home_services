@@ -2,10 +2,10 @@ class CreatePaymentIntentModel {
   final String amount;
   final String userId;
   final String providerId;
-  final String paymentethodId;
+  final String paymentMethodId;
   CreatePaymentIntentModel(
       {required this.amount,
-      required this.paymentethodId,
+      required this.paymentMethodId,
       required this.providerId,
       required this.userId});
 
@@ -13,6 +13,6 @@ class CreatePaymentIntentModel {
         "amount": amount,
         "userId": userId,
         "providerId": providerId,
-        "paymentethodId": paymentethodId,
+        "paymentethodId": paymentMethodId,
       };
 }

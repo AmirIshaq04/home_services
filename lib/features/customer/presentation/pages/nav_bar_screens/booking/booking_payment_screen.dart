@@ -1,7 +1,10 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/payment_method_widget.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/widgets/payment_bottom_sheet.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BookingPaymentScreen extends StatelessWidget {
   const BookingPaymentScreen({super.key});
@@ -33,6 +36,26 @@ class BookingPaymentScreen extends StatelessWidget {
             serviceFee: "\$200",
             bookingFee: "\$2",
             totalFee: "\$200",
+            onTap: (){
+               showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: Colors.transparent,
+                  builder: (_) {
+                    return PaymentBottomSheet(
+                      totalFee: "202",
+                      onPayTap: () {
+                        Navigator.pop(context); // Close bottom sheet
+                        context.read<CreatePaymentIntentCubit>().startStripePayment(
+                          amount: "202.00", // amount in cents, for $202.00
+                          userId: "68402b3dfce24cc36309de5f", // replace with actual userId
+                          providerId: "68402277fce24cc36309de4c", // replace with actual providerId
+                        );
+                      },
+                    );
+                  },
+                );
+            },
           ),
         ],
       ),

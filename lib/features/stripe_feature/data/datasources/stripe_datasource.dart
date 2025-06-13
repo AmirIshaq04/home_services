@@ -14,6 +14,43 @@ class StripeDatasource {
   final BaseHttp _baseHttp;
   StripeDatasource(this._baseHttp);
 
+   Future<ResponseModel> createPaymentIntent(
+      CreatePaymentIntentModel model) async {
+    try {
+      final response = await _baseHttp.post(
+        endPointURL: ApiKeys.createPaymentIntent,
+        data: {
+          "amount": model.amount,
+          "userId": model.userId,
+          "providerId": model.providerId,
+          "paymentMethodId": model.paymentMethodId,
+        },
+      );
+      kLog("Raw API response: $response");
+
+      final decodedResponse =
+          response is String ? json.decode(response) : response;
+
+      final dioResponse = _baseHttp.lastResponse;
+
+      kLog("Decoded API response: $decodedResponse");
+
+      return ResponseModel(
+        message: decodedResponse['message'] ?? '',
+        error: decodedResponse["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+        data: decodedResponse,
+      );
+    } on DioException catch (e) {
+      kLog("DioException: ${e.message}");
+      throw ServerException(e.toString());
+    } catch (e) {
+      kLog("Unexpected Exception: $e");
+      rethrow;
+    }
+  }
+
+
   Future<ResponseModel> createSubscription(
       CreateSubscriptionModel model) async {
     try {
@@ -50,42 +87,7 @@ class StripeDatasource {
   }
 
 //
-  Future<ResponseModel> createPaymentIntent(
-      CreatePaymentIntentModel model) async {
-    try {
-      final response = await _baseHttp.post(
-        endPointURL: ApiKeys.createPaymentIntent,
-        data: {
-          "amount": model.amount,
-          "userId": model.userId,
-          "providerId": model.providerId,
-          "paymentethodId": model.paymentethodId,
-        },
-      );
-      kLog("Raw API response: $response");
-
-      final decodedResponse =
-          response is String ? json.decode(response) : response;
-
-      final dioResponse = _baseHttp.lastResponse;
-
-      kLog("Decoded API response: $decodedResponse");
-
-      return ResponseModel(
-        message: decodedResponse['message'] ?? '',
-        error: decodedResponse["error"]?.toString(),
-        statusCode: dioResponse?.statusCode,
-        data: decodedResponse,
-      );
-    } on DioException catch (e) {
-      kLog("DioException: ${e.message}");
-      throw ServerException(e.toString());
-    } catch (e) {
-      kLog("Unexpected Exception: $e");
-      rethrow;
-    }
-  }
-
+ 
   Future<StripeCreateAccountModel> createStripeAccount(String userId) async {
     try {
       final response = await _baseHttp.post(

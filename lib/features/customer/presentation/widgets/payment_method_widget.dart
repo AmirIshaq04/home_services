@@ -11,9 +11,11 @@ class PaymentMethodWidget extends StatelessWidget {
   final String serviceFee;
   final String bookingFee;
   final String totalFee;
+  final Function() onTap;
   const PaymentMethodWidget(
       {super.key,
       required this.serviceFee,
+      required this.onTap,
       required this.bookingFee,
       required this.totalFee});
 
@@ -209,7 +211,7 @@ class PaymentMethodWidget extends StatelessWidget {
                 color: PrimaryColors.darkGreenColor,
                 borderRadius: 31,
                 label: "Send Request",
-                onTap: () {}),
+                onTap: onTap),
           ],
         ),
       ),
