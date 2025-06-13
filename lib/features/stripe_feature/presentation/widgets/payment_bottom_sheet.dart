@@ -14,7 +14,7 @@ class PaymentBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: MediaQuery.of(context).viewInsets, // handles keyboard
+      padding: MediaQuery.of(context).viewInsets,
       child: SingleChildScrollView(
         child: Container(
           padding: const EdgeInsets.all(16),
@@ -41,8 +41,8 @@ class PaymentBottomSheet extends StatelessWidget {
               ElevatedButton(
                 onPressed: onPayTap,
                 child: Text(
-                  "Authorize \$${totalFee}",
-                  style: TextStyle(color: Colors.amber),
+                  "Authorize \$$totalFee",
+                  style: TextStyle(color: Colors.white),
                 ),
               ),
             ],

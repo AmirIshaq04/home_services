@@ -8,25 +8,35 @@ class AccountLinkCubit extends Cubit<AccountLinkState> {
   final StripeAccountLinkUsecase _usecase;
   AccountLinkCubit(this._usecase) : super((AccountLinkInitial()));
 
-  Future<void> accountLink({required String userId}) async {
+  Future<String?> accountLink({required String userId}) async {
     try {
       emit(AccountLinkLoading());
-         kLog("🔍 Sending userId: $userId"); // ✅ Log the userId before sending
+      kLog(" Sending userId: $userId");
       final model = StripeAccountLinkModel(userId: userId);
       final result = await _usecase.call(model);
-      result.fold((response) {
-        final url = response.data['url'];
-        if (url != null && url is String && url.isNotEmpty) {
-          kLog("Here is the url$url");
-          emit(AccountLinkSuccess(url));
-        }
-      }, (err) {
-        kLog(err.message);
-        emit(AccountLinkFailure(err.message.toString()));
-      });
+
+      final url = result.fold<String?>(
+        (response) {
+          final url = response.data['url'];
+          if (url != null && url is String && url.isNotEmpty) {
+            kLog("Here is the url$url");
+            emit(AccountLinkSuccess(url));
+            return url;
+          }
+          return null;
+        },
+        (err) {
+          kLog(err.message);
+          emit(AccountLinkFailure(err.message.toString()));
+          return null;
+        },
+      );
+
+      return url;
     } catch (e) {
       kLog("e$e");
       emit(AccountLinkFailure(e.toString()));
+      return null;
     }
   }
 }

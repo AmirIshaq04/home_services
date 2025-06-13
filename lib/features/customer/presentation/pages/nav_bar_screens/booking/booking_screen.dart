@@ -7,29 +7,14 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/booking/orde
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_card_widget.dart';
-import 'package:beatask_flutter/features/stripe_feature/domain/usecases/create_stripe_account_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/stripe_feature/stripe_feature_cubit.dart';
-import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/stripe_feature/stripe_feature_cubit_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
-class BookingScreen extends StatefulWidget {
+class BookingScreen extends StatelessWidget {
   const BookingScreen({super.key});
-
-  @override
-  State<BookingScreen> createState() => _BookingScreenState();
-}
-
-class _BookingScreenState extends State<BookingScreen> {
-  @override
-  void initState() {
-    super.initState();
-    final userId = "68402277fce24cc36309de4c";
-    context.read<StripeFeatureCubit>().createStripeAccount(userId: userId);
-    context.read<AccountLinkCubit>().accountLink(userId: userId);
-  }
 
   @override
   Widget build(BuildContext context) {

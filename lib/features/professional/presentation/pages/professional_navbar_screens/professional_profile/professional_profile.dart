@@ -4,13 +4,32 @@ import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/tile_widget.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/stripe_feature/stripe_feature_cubit.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfessionalProfile extends StatelessWidget {
   const ProfessionalProfile({super.key});
+
+  Future<void> openStripeOnboarding(BuildContext context, String url) async {
+    final uri = Uri.parse(url);
+    debugPrint("🚀 Launching Stripe URL: $uri");
+    if (await canLaunchUrl(uri)) {
+      final launched =
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+      debugPrint("✅ Launched: $launched");
+    } else {
+      debugPrint('❌ Cannot launch URL: $url');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Cannot launch Stripe URL")),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +46,37 @@ class ProfessionalProfile extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            const Gap(40),
+            TileWidget(
+              text: "Get Paid",
+              onTap: () async {
+                // final userId = "68402277fce24cc36309de4c";
+                // context
+                //     .read<StripeFeatureCubit>()
+                //     .createStripeAccount(userId: userId);
+                // final url = await context
+                //     .read<AccountLinkCubit>()
+                //     .accountLink(userId: userId);
+                final userId = "68402277fce24cc36309de4c";
+
+                await context
+                    .read<StripeFeatureCubit>()
+                    .createStripeAccount(userId: userId);
+
+                final url = await context
+                    .read<AccountLinkCubit>()
+                    .accountLink(userId: userId);
+
+                debugPrint("🌐 Stripe Onboarding URL returned: $url");
+
+                if (url != null) {
+                  await openStripeOnboarding(context, url);
+                } else {
+                  debugPrint("❌ URL is null. Something went wrong.");
+                }
+              },
+              image: Assets.images.userProfile.payment,
+            ),
             const Gap(40),
             TileWidget(
               onTap: () {
