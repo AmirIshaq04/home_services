@@ -7,8 +7,6 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/booking/orde
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_card_widget.dart';
-import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
-import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/stripe_feature/stripe_feature_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';

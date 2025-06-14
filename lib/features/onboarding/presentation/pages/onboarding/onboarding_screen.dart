@@ -37,10 +37,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Scaffold(
         backgroundColor: PrimaryColors.whiteColor,
         body: SafeArea(
-          child: Column(
-            children: [
-              body(context),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                body(context),
+              ],
+            ),
           ),
         ),
       ),

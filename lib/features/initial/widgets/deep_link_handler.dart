@@ -24,52 +24,84 @@ class _DeepLinkHandlerState extends State<DeepLinkHandler> {
     super.initState();
     _appLinks = AppLinks();
 
-  // Listen to incoming links (when app is in background or foreground)
-  _sub = _appLinks.uriLinkStream.listen((Uri uri) {
-    debugPrint('🔔 Stream received deep link URI: $uri');
-    _handleDeepLink(uri);
-  }, onError: (err) {
-    debugPrint('❌ Error in deep link stream: $err');
-  });
+    // Listen to incoming links (when app is in background or foreground)
+    _sub = _appLinks.uriLinkStream.listen((Uri uri) {
+      debugPrint('Stream received deep link URI: $uri');
+      _handleDeepLink(uri);
+    }, onError: (err) {
+      debugPrint('Error in deep link stream: $err');
+    });
 
-  // Handle deep link when app is launched via link (cold start)
-  WidgetsBinding.instance.addPostFrameCallback((_) async {
-    debugPrint('🔍 Checking initial deep link...');
-    try {
-      final uri = await _appLinks.getInitialLink();
-      debugPrint('🛬 initialUri: $uri');
-      if (uri != null) {
-        _handleDeepLink(uri);
+    // Handle deep link when app is launched via link (cold start)
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      debugPrint('Checking initial deep link...');
+      try {
+        final uri = await _appLinks.getInitialLink();
+        debugPrint('initialUri: $uri');
+        if (uri != null) {
+          _handleDeepLink(uri);
+        }
+      } catch (e) {
+        debugPrint(' Failed to get initial deep link: $e');
       }
-    } catch (e) {
-      debugPrint('❌ Failed to get initial deep link: $e');
-    }
-  });
+    });
   }
 
+  // void _handleDeepLink(Uri uri) async {
+  //   debugPrint(
+  //       '🕵️‍♂️ [_handleDeepLink] called at ${DateTime.now()} with URI: $uri');
+  //   debugPrint('🧩 Path segments: ${uri.pathSegments}');
+
+  //   if (uri.pathSegments.length == 2 &&
+  //       uri.pathSegments[0] == 'reset-password') {
+  //     final token = uri.pathSegments[1];
+  //     debugPrint('✅ Extracted token: $token');
+
+  //     if (token.isNotEmpty) {
+  //       await _storage.write(StorageKeys.token, token);
+  //       debugPrint('💾 Token saved: $token');
+  //       WidgetsBinding.instance.addPostFrameCallback((_) {
+  //         debugPrint('➡️ Navigating to ResetPasswordScreen with token');
+  //         navigationService.to(
+  //           name: Routes.RESETPASSWORDSCREEN,
+  //           arguments: {'token': token},
+  //         );
+  //       });
+  //     }
+  //   } else {
+  //     debugPrint('⚠️ Deep link URI did not match expected format.');
+  //   }
+  // }
   void _handleDeepLink(Uri uri) async {
+    debugPrint('[_handleDeepLink] URI: $uri');
     debugPrint(
-        '🕵️‍♂️ [_handleDeepLink] called at ${DateTime.now()} with URI: $uri');
-    debugPrint('🧩 Path segments: ${uri.pathSegments}');
+        ' Scheme: ${uri.scheme}, Host: ${uri.host}, Path: ${uri.path}');
 
     if (uri.pathSegments.length == 2 &&
         uri.pathSegments[0] == 'reset-password') {
       final token = uri.pathSegments[1];
-      debugPrint('✅ Extracted token: $token');
-
       if (token.isNotEmpty) {
         await _storage.write(StorageKeys.token, token);
-        debugPrint('💾 Token saved: $token');
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          debugPrint('➡️ Navigating to ResetPasswordScreen with token');
           navigationService.to(
             name: Routes.RESETPASSWORDSCREEN,
             arguments: {'token': token},
           );
         });
       }
+    }
+    else if (uri.scheme == 'https' && uri.path == '/success') {
+      debugPrint('Stripe onboarding success via HTTPS!');
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+      });
+    } else if (uri.scheme == 'https' && uri.path == '/reauth') {
+      debugPrint('Stripe onboarding reauth/failure via HTTPS');
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+      });
     } else {
-      debugPrint('⚠️ Deep link URI did not match expected format.');
+      debugPrint('Deep link did not match any known pattern.');
     }
   }
 
