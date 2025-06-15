@@ -37,10 +37,12 @@ import 'package:beatask_flutter/features/stripe_feature/domain/repositories/stri
 import 'package:beatask_flutter/features/stripe_feature/domain/usecases/create_payment_intent_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/domain/usecases/create_stripe_account_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/domain/usecases/create_subscription_usecase.dart';
+import 'package:beatask_flutter/features/stripe_feature/domain/usecases/release_payment_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/domain/usecases/stripe_account_link_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_subscription/create_subscription_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/release_payment/release_payment_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/stripe_feature/stripe_feature_cubit.dart';
 import 'package:beatask_flutter/features/widgets/password_textfield.dart';
 import 'package:get_it/get_it.dart';
@@ -64,6 +66,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+  sl.registerLazySingleton(() => ReleasePaymentUsecase(sl()));
   sl.registerLazySingleton(() => CreatePaymentIntentUsecase(sl()));
   sl.registerLazySingleton(() => CreateSubscriptionUsecase(sl()));
   sl.registerLazySingleton(() => StripeAccountLinkUsecase(sl()));
@@ -81,7 +84,8 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
-   sl.registerFactory(() => CreatePaymentIntentCubit(sl()));
+  sl.registerFactory(() => ReleasePaymentCubit(sl()));
+  sl.registerFactory(() => CreatePaymentIntentCubit(sl()));
   sl.registerFactory(() => CreateSubscriptionCubit(sl(), sl()));
   sl.registerFactory(() => NavBarCubit());
   sl.registerFactory(() => AccountLinkCubit(sl()));

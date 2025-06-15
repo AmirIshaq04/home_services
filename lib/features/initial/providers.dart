@@ -15,11 +15,10 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/subscription_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_cubit.dart';
-import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_state.dart';
-import 'package:beatask_flutter/features/professional/presentation/bloc/upload_documents/upload_documents_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_subscription/create_subscription_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/release_payment/release_payment_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/stripe_feature/stripe_feature_cubit.dart';
 import 'package:beatask_flutter/injection_container.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -49,5 +48,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<StripeFeatureCubit>(create: (_) => sl()),
     BlocProvider<AccountLinkCubit>(create: (_) => sl()),
     BlocProvider<CreateSubscriptionCubit>(create: (_) => sl()),
+    BlocProvider<ReleasePaymentCubit>(create: (_) => sl()),
   ];
 }

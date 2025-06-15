@@ -2,9 +2,11 @@ import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/tile_widget.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/release_payment/release_payment_cubit.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 class CustomerProfile extends StatelessWidget {
@@ -25,6 +27,15 @@ class CustomerProfile extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            const Gap(40),
+            TileWidget(
+              onTap: () {
+                context.read<ReleasePaymentCubit>().releasePayment(
+                    paymentIntentId: "pi_3RaM3TPDWFX8yHkS1EW1Mzu6");
+              },
+              text: "Release Payment",
+              image: Assets.images.userProfile.payment,
+            ),
             const Gap(40),
             TileWidget(
               onTap: () {

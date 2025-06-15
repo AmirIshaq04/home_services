@@ -4,6 +4,7 @@ import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
+import 'package:beatask_flutter/features/stripe_feature/data/models/capture_payment_models.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/create_payment_intent_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/create_subscription_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/stripe_account_link_model.dart';
@@ -14,7 +15,40 @@ class StripeDatasource {
   final BaseHttp _baseHttp;
   StripeDatasource(this._baseHttp);
 
-   Future<ResponseModel> createPaymentIntent(
+  Future<ResponseModel> releasePayment(CapturePaymentModels model) async {
+    try {
+      final response = await _baseHttp.post(
+        endPointURL: ApiKeys.capturePayment,
+        data: {
+          "paymentIntentId": model.paymentIntentId,
+        },
+      );
+      kLog("Raw API response: $response");
+
+      final decodedResponse =
+          response is String ? json.decode(response) : response;
+
+      final dioResponse = _baseHttp.lastResponse;
+
+      kLog("Decoded API response: $decodedResponse");
+
+      return ResponseModel(
+        message: decodedResponse['message'] ?? '',
+        error: decodedResponse["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+        data: decodedResponse,
+      );
+    } on DioException catch (e) {
+      kLog("DioException: ${e.message}");
+      throw ServerException(e.toString());
+    } catch (e) {
+      kLog("Unexpected Exception: $e");
+      rethrow;
+    }
+  }
+
+//
+  Future<ResponseModel> createPaymentIntent(
       CreatePaymentIntentModel model) async {
     try {
       final response = await _baseHttp.post(
@@ -49,7 +83,6 @@ class StripeDatasource {
       rethrow;
     }
   }
-
 
   Future<ResponseModel> createSubscription(
       CreateSubscriptionModel model) async {
@@ -87,7 +120,7 @@ class StripeDatasource {
   }
 
 //
- 
+
   Future<StripeCreateAccountModel> createStripeAccount(String userId) async {
     try {
       final response = await _baseHttp.post(
