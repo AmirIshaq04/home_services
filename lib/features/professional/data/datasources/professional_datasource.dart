@@ -1,4 +1,46 @@
-///signature of all api events here
-abstract class ProfessionalDatasource {
+import 'dart:convert';
 
+import 'package:beatask_flutter/core/common/constants/api_strings.dart';
+import 'package:beatask_flutter/core/error/exception.dart';
+import 'package:beatask_flutter/core/models/response_model.dart';
+import 'package:beatask_flutter/core/services/http/base_http.dart';
+import 'package:beatask_flutter/core/services/log/log.dart';
+import 'package:beatask_flutter/features/professional/data/models/add_services_models.dart';
+import 'package:dio/dio.dart';
+
+class ProfessionalDatasource {
+  final BaseHttp _baseHttp;
+  ProfessionalDatasource(this._baseHttp);
+
+  Future<ResponseModel> addService(AddServiceModel model) async {
+    try {
+      final response = await _baseHttp.post(
+        endPointURL: ApiKeys.addServices,
+        data: {
+          "serviceName": model.serviceName,
+          "serviceCategory": model.serviceCategory,
+          "relevantSkills": model.relevantSkills,
+          "experience": model.experience,
+          "pricing": model.pricing,
+          "discountedPrice": model.discountedPrice,
+          "description": model.description,
+          "serviceImage": model.serviceImage,
+          "certificate": model.certificate,
+        },
+        addToCache: false,
+      );
+      final decodedResponse =
+          response is String ? json.decode(response) : response;
+      final dioResponse = _baseHttp.lastResponse;
+      kLog("status Code${dioResponse?.statusCode}");
+      kLog("Api response$response");
+      return ResponseModel(
+        message: decodedResponse['message'],
+        error: decodedResponse["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+      );
+    } on DioException catch (e) {
+      throw ServerException(e.toString());
+    }
+  }
 }

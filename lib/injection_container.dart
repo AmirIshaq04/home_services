@@ -28,7 +28,12 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
+import 'package:beatask_flutter/features/professional/data/datasources/professional_datasource.dart';
+import 'package:beatask_flutter/features/professional/data/repositories/professional_repositories_impl.dart';
+import 'package:beatask_flutter/features/professional/domain/repositories/professional_repository.dart';
+import 'package:beatask_flutter/features/professional/domain/usecases/add_service_usecase.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
+import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/add_service_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/subscription_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/datasources/stripe_datasource.dart';
@@ -54,11 +59,15 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton(baseHttp);
 
   //data sources
+  sl.registerLazySingleton<ProfessionalDatasource>(
+      () => ProfessionalDatasource(sl()));
   sl.registerLazySingleton<AuthDatasource>(() => AuthDatasource(sl()));
   sl.registerLazySingleton<MessagesSocketsDataSource>(
       () => MessagesSocketsDataSource(sl()));
   sl.registerLazySingleton<StripeDatasource>(() => StripeDatasource(sl()));
-
+//repo
+  sl.registerLazySingleton<ProfessionalRepository>(
+      () => ProfessionalRepositoriesImpl(sl()));
   sl.registerLazySingleton<AuthRepository>(() => AuthRepositoriesImpl(sl()));
   sl.registerLazySingleton<MessageRepository>(
       () => MessageRepositoryImpl(sl()));
@@ -66,6 +75,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+  sl.registerLazySingleton(() => AddServiceUsecase(sl()));
   sl.registerLazySingleton(() => ReleasePaymentUsecase(sl()));
   sl.registerLazySingleton(() => CreatePaymentIntentUsecase(sl()));
   sl.registerLazySingleton(() => CreateSubscriptionUsecase(sl()));
@@ -84,6 +94,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+  sl.registerFactory(() => AddServiceCubit(sl()));
   sl.registerFactory(() => ReleasePaymentCubit(sl()));
   sl.registerFactory(() => CreatePaymentIntentCubit(sl()));
   sl.registerFactory(() => CreateSubscriptionCubit(sl(), sl()));
