@@ -123,7 +123,6 @@ class _NewServiceState extends State<NewService> {
                 return;
               }
 
-              // ✅ Validate experience field format
               if (experienceText.contains('.') ||
                   int.tryParse(experienceText) == null) {
                 Fluttertoast.showToast(
