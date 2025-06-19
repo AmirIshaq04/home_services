@@ -8,8 +8,8 @@ import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
 
 class UploadingWidget extends StatelessWidget {
-  const UploadingWidget({super.key});
-
+  const UploadingWidget({super.key,required this.onTap});
+   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -22,9 +22,12 @@ class UploadingWidget extends StatelessWidget {
       ),
       child: Column(
         children: [
-          ImageView(
-            Assets.images.professional.upload.path,
-            height: context.height * 0.05,
+          GestureDetector(
+            onTap: onTap,
+            child: ImageView(
+              Assets.images.professional.upload.path,
+              height: context.height * 0.05,
+            ),
           ),
           const Gap(12),
           Text(

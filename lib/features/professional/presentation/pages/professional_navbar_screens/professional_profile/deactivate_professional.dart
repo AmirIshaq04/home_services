@@ -9,8 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class DeactivateProfessional extends StatelessWidget {
-  const DeactivateProfessional({super.key});
-
+   DeactivateProfessional({super.key});
+ final TextEditingController controller = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -71,6 +71,7 @@ class DeactivateProfessional extends StatelessWidget {
                 ),
                 const Gap(15),
                 ProfileSetupTextfield(
+                  controller: controller,
                   suffixIcon: Icon(
                     Icons.visibility,
                     color: PrimaryColors.lightGray,

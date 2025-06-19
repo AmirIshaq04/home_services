@@ -13,6 +13,7 @@ class AddServiceLoading extends AddServiceState {}
 
 class AddServiceSuccess extends AddServiceState {
   final String serviceName;
+  final String pricingType;
   final String serviceCategory;
   final List<String> relevantSkills;
   final int experience;
@@ -23,7 +24,8 @@ class AddServiceSuccess extends AddServiceState {
   final File certificate;
 
   AddServiceSuccess(
-      {required this.serviceName,
+      {required this.pricingType,
+      required this.serviceName,
       required this.serviceCategory,
       required this.relevantSkills,
       required this.experience,
@@ -35,6 +37,7 @@ class AddServiceSuccess extends AddServiceState {
 
   AddServiceSuccess copyWith({
     String? serviceName,
+    String? pricingType,
     String? serviceCategory,
     List<String>? relevantSkills,
     int? experience,
@@ -45,6 +48,7 @@ class AddServiceSuccess extends AddServiceState {
     File? certificate,
   }) {
     return AddServiceSuccess(
+      pricingType: pricingType ?? this.pricingType,
       serviceName: serviceName ?? this.serviceName,
       serviceCategory: serviceCategory ?? this.serviceCategory,
       relevantSkills: relevantSkills ?? this.relevantSkills,
@@ -59,6 +63,7 @@ class AddServiceSuccess extends AddServiceState {
 
   @override
   List<Object?> get props => [
+        pricingType,
         serviceName,
         serviceCategory,
         relevantSkills,
@@ -75,21 +80,33 @@ class AddServiceFormState extends AddServiceState {
   final String? selectedCategory;
   final String? selectedSkill;
   final List<String> skillOptions;
+  final String? experienceError;
+  final String? priceError;
+  final String? discountError;
 
   AddServiceFormState(
-      {this.selectedCategory,
+      {this.experienceError,
+      this.priceError,
+      this.discountError,
+      this.selectedCategory,
       this.selectedSkill,
       this.skillOptions = const []});
 
   AddServiceFormState copyWith({
+    String? experienceError,
+    String? priceError,
+    String? discountError,
     String? selectedCategory,
     String? selectedSkill,
     List<String>? skillOptions,
   }) {
     return AddServiceFormState(
       selectedCategory: selectedCategory ?? this.selectedCategory,
-      selectedSkill: selectedSkill ?? this.selectedSkill,
       skillOptions: skillOptions ?? this.skillOptions,
+      selectedSkill: selectedSkill ?? this.selectedSkill,
+      experienceError: experienceError,
+      priceError: priceError,
+      discountError: discountError,
     );
   }
 
@@ -98,6 +115,9 @@ class AddServiceFormState extends AddServiceState {
         selectedCategory,
         selectedSkill,
         skillOptions,
+        discountError,
+        priceError,
+        experienceError,
       ];
 }
 

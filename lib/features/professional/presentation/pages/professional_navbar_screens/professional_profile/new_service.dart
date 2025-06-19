@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
@@ -9,9 +11,12 @@ import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_p
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/add_service_state.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/widgets/uploading_widget.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:gap/gap.dart';
+import 'package:image_picker/image_picker.dart';
 
 class NewService extends StatefulWidget {
   const NewService({super.key});
@@ -21,11 +26,38 @@ class NewService extends StatefulWidget {
 }
 
 class _NewServiceState extends State<NewService> {
+  final TextEditingController serviceNameController = TextEditingController();
+  final TextEditingController experience = TextEditingController();
+  final TextEditingController servicePrice = TextEditingController();
+  final TextEditingController discountedPrice = TextEditingController();
+  final TextEditingController description = TextEditingController();
   String? selectedValue;
+
   @override
   void initState() {
     super.initState();
     context.read<AddServiceCubit>().selectedCategory("Home Improvement");
+  }
+
+  void _pickImage() async {
+    final cubit = context.read<AddServiceCubit>();
+    final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (picked != null) {
+      final file = File(picked.path);
+      cubit.addImage(file);
+    }
+  }
+
+  void _pickFile() async {
+    final cubit = context.read<AddServiceCubit>();
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf'],
+    );
+    if (result != null && result.files.single.path != null) {
+      final file = File(result.files.single.path!);
+      cubit.addCertificate(file);
+    }
   }
 
   @override
@@ -65,9 +97,56 @@ class _NewServiceState extends State<NewService> {
           color: PrimaryColors.whiteColor,
           child: OrderStatusButton(
             onTap: () {
-              context
-                  .read<ProfessionalProfileEditCubit>()
-                  .profileSetupOption(ProfileInformationEdit.edit);
+              final cubit = context.read<AddServiceCubit>();
+              final addServiceState = cubit.state;
+
+              final serviceName = serviceNameController.text.trim();
+              final experienceText = experience.text.trim();
+              final priceVal = double.tryParse(servicePrice.text.trim());
+              final discountVal = double.tryParse(discountedPrice.text.trim());
+              final descriptionVal = description.text.trim();
+
+              final isTextFieldsFilled = serviceName.isNotEmpty &&
+                  experienceText.isNotEmpty &&
+                  priceVal != null &&
+                  descriptionVal.isNotEmpty;
+
+              final hasCategoryAndSkill =
+                  addServiceState is AddServiceFormState &&
+                      addServiceState.selectedCategory != null &&
+                      addServiceState.selectedSkill != null;
+
+              final hasFiles = cubit.hasImage && cubit.hasCertificate;
+
+              if (!isTextFieldsFilled || !hasCategoryAndSkill || !hasFiles) {
+                Fluttertoast.showToast(msg: "Please fill all required fields");
+                return;
+              }
+
+              // ✅ Validate experience field format
+              if (experienceText.contains('.') ||
+                  int.tryParse(experienceText) == null) {
+                Fluttertoast.showToast(
+                    msg: "Experience must be a whole number (e.g. 5, 6)");
+                return;
+              }
+
+              final experienceVal = int.parse(experienceText);
+
+              if (discountVal != null && discountVal >= priceVal) {
+                Fluttertoast.showToast(
+                    msg: "Discounted price must be less than original price");
+                return;
+              }
+
+              cubit.addNewService(
+                pricingType: "hourly",
+                serviceName: serviceName,
+                experience: experienceVal,
+                pricing: priceVal,
+                discountedPrice: discountVal ?? priceVal,
+                description: descriptionVal,
+              );
             },
             borderColor: PrimaryColors.lightGray,
             height: context.height * 0.05,
@@ -112,6 +191,8 @@ class _NewServiceState extends State<NewService> {
                   ),
                   const Gap(10),
                   ProfileSetupTextfield(
+                    textInputType: TextInputType.text,
+                    controller: serviceNameController,
                     backgroundColor: PrimaryColors.whiteColor,
                     hintText: "Enter Service Name",
                     hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -255,6 +336,8 @@ class _NewServiceState extends State<NewService> {
                   ),
                   const Gap(10),
                   ProfileSetupTextfield(
+                    textInputType: TextInputType.number,
+                    controller: experience,
                     backgroundColor: PrimaryColors.whiteColor,
                     hintText: "Experience in years",
                     hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -270,6 +353,8 @@ class _NewServiceState extends State<NewService> {
                   ),
                   const Gap(10),
                   ProfileSetupTextfield(
+                    textInputType: TextInputType.number,
+                    controller: servicePrice,
                     backgroundColor: PrimaryColors.whiteColor,
                     hintText: "Enter Service Pricing",
                     hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -297,6 +382,8 @@ class _NewServiceState extends State<NewService> {
                   ),
                   const Gap(10),
                   ProfileSetupTextfield(
+                    textInputType: TextInputType.number,
+                    controller: discountedPrice,
                     backgroundColor: PrimaryColors.whiteColor,
                     hintText: "Enter Service Pricing",
                     hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -311,7 +398,7 @@ class _NewServiceState extends State<NewService> {
                         ),
                   ),
                   const Gap(10),
-                  UploadingWidget(),
+                  UploadingWidget(onTap: _pickImage),
                   const Gap(15),
                   Text(
                     "Certificate of Service",
@@ -321,7 +408,9 @@ class _NewServiceState extends State<NewService> {
                         ),
                   ),
                   const Gap(10),
-                  UploadingWidget(),
+                  UploadingWidget(
+                    onTap: _pickFile,
+                  ),
                   const Gap(15),
                   Text(
                     "Service Description",
@@ -336,6 +425,8 @@ class _NewServiceState extends State<NewService> {
                         borderRadius: AppBorderRadius.BORDER_RADIUS_8,
                         color: PrimaryColors.whiteColor),
                     child: TextField(
+                      style: TextStyle(color: PrimaryColors.darkBlack),
+                      controller: description,
                       cursorColor: PrimaryColors.paymentFeeColor,
                       cursorHeight: 18,
                       maxLines: 4,

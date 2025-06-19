@@ -16,17 +16,7 @@ class ProfessionalDatasource {
     try {
       final response = await _baseHttp.post(
         endPointURL: ApiKeys.addServices,
-        data: {
-          "serviceName": model.serviceName,
-          "serviceCategory": model.serviceCategory,
-          "relevantSkills": model.relevantSkills,
-          "experience": model.experience,
-          "pricing": model.pricing,
-          "discountedPrice": model.discountedPrice,
-          "description": model.description,
-          "serviceImage": model.serviceImage,
-          "certificate": model.certificate,
-        },
+        data: await model.toFormData(),
         addToCache: false,
       );
       final decodedResponse =
@@ -38,6 +28,7 @@ class ProfessionalDatasource {
         message: decodedResponse['message'],
         error: decodedResponse["error"]?.toString(),
         statusCode: dioResponse?.statusCode,
+        data:dioResponse?.data,
       );
     } on DioException catch (e) {
       throw ServerException(e.toString());

@@ -9,8 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class WidhdrawPayment extends StatelessWidget {
-  const WidhdrawPayment({super.key});
-
+   WidhdrawPayment({super.key});
+ final TextEditingController controller = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -117,6 +117,7 @@ class WidhdrawPayment extends StatelessWidget {
         ),
         const Gap(5),
         ProfileSetupTextfield(
+          controller: controller,
           backgroundColor: PrimaryColors.whiteColor,
           hintText: "\$",
           hintStyle: Theme.of(context)

@@ -12,8 +12,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 class ProfileSetup extends StatelessWidget {
-  const ProfileSetup({super.key});
-
+  ProfileSetup({super.key});
+  final TextEditingController controller = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -148,7 +148,9 @@ class ProfileSetup extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            ProfileSetupTextfield(),
+            ProfileSetupTextfield(
+              controller: controller,
+            ),
             const Gap(15),
             Text(
               "Legal Last Name",
@@ -158,7 +160,9 @@ class ProfileSetup extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            ProfileSetupTextfield(),
+            ProfileSetupTextfield(
+              controller: controller,
+            ),
             const Gap(15),
             Text(
               "Email",
@@ -168,7 +172,9 @@ class ProfileSetup extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            ProfileSetupTextfield(),
+            ProfileSetupTextfield(
+              controller: controller,
+            ),
             const Gap(15),
             Text(
               "Phone Number",
@@ -178,7 +184,9 @@ class ProfileSetup extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            ProfileSetupTextfield(),
+            ProfileSetupTextfield(
+              controller: controller,
+            ),
             const Gap(15),
             Text(
               "Home Address",
@@ -188,7 +196,9 @@ class ProfileSetup extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            ProfileSetupTextfield(),
+            ProfileSetupTextfield(
+              controller: controller,
+            ),
           ],
         ),
         Gap(10),

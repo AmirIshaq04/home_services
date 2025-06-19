@@ -18,7 +18,7 @@ import 'package:gap/gap.dart';
 
 class ProfileInformation extends StatelessWidget {
   ProfileInformation({super.key});
-
+ final TextEditingController controller = TextEditingController();
   final List<UploadDocumentsModel> documentTypes = [
     // UploadDocumentsModel("Govt. Issued ID"),
     // UploadDocumentsModel("Driving License"),
@@ -169,7 +169,9 @@ class ProfileInformation extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            ProfileSetupTextfield(),
+            ProfileSetupTextfield(
+              controller: controller,
+            ),
             const Gap(15),
             Text(
               "Legal Last Name",
@@ -179,7 +181,9 @@ class ProfileInformation extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            ProfileSetupTextfield(),
+            ProfileSetupTextfield(
+              controller: controller,
+            ),
             const Gap(15),
             Text(
               "Email",
@@ -189,7 +193,9 @@ class ProfileInformation extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            ProfileSetupTextfield(),
+            ProfileSetupTextfield(
+              controller: controller,
+            ),
             const Gap(15),
             Text(
               "Phone Number",
@@ -199,7 +205,9 @@ class ProfileInformation extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            ProfileSetupTextfield(),
+            ProfileSetupTextfield(
+              controller: controller,
+            ),
             const Gap(15),
             Text(
               "Verifications",
@@ -210,6 +218,7 @@ class ProfileInformation extends StatelessWidget {
             ),
             const Gap(10),
             ProfileSetupTextfield(
+              controller: controller,
               onTap: () {
                 showBottomSheet(context);
               },

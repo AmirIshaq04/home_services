@@ -14,8 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class AddAccounts extends StatelessWidget {
-  const AddAccounts({super.key});
-
+   AddAccounts({super.key});
+  final TextEditingController controller = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -146,6 +146,7 @@ class AddAccounts extends StatelessWidget {
               ),
               const Gap(8),
               ProfileSetupTextfield(
+                controller: controller,
                 hintText: "Enter account name",
                 hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontSize: 16,
@@ -162,6 +163,7 @@ class AddAccounts extends StatelessWidget {
               ),
               const Gap(8),
               ProfileSetupTextfield(
+                controller: controller,
                 hintText: "Enter account number",
                 hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontSize: 16,
@@ -178,6 +180,7 @@ class AddAccounts extends StatelessWidget {
               ),
               const Gap(8),
               ProfileSetupTextfield(
+                controller: controller,
                 hintText: "Enter account routing number",
                 hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontSize: 16,
@@ -194,6 +197,7 @@ class AddAccounts extends StatelessWidget {
               ),
               const Gap(8),
               ProfileSetupTextfield(
+                controller: controller,
                 hintText: "Enter bank name",
                 hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontSize: 16,
