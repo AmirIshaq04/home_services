@@ -1,3 +1,4 @@
+import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
@@ -26,7 +27,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordCubitState> {
         progress?.dismiss();
         if (response.statusCode == 200) {
           toast(response.message ?? "Password reset link sent.");
-          // navigationService.to(name: name)
+          navigationService.to(name: Routes.ONBOARDING);
         } else {
           progress?.dismiss();
 

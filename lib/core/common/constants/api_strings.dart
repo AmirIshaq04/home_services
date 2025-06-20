@@ -14,4 +14,5 @@ abstract class ApiKeys {
   static String get createPaymentIntent => "/stripe/create-payment-intent";
   static String get capturePayment => "/stripe/capture-payment";
   static String get addServices => "/services";
+  static String get deactiveAccount => "/auth/deactivate-account";
 }

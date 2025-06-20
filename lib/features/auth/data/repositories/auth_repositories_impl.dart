@@ -3,7 +3,6 @@ import 'package:beatask_flutter/core/error/failure.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
-import 'package:beatask_flutter/features/auth/data/models/request/document_upload_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/forgot_password_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
@@ -16,6 +15,40 @@ import 'package:dio/dio.dart';
 class AuthRepositoriesImpl extends AuthRepository {
   final AuthDatasource _authDatasource;
   AuthRepositoriesImpl(this._authDatasource);
+
+  @override
+  Future<Either<ResponseModel, Failure>> deactivateAccount(String token) async {
+    try {
+      final response = await _authDatasource.deactivateAccount(token);
+      return Left(response);
+    } on ServerException {
+      return Right(
+        const ServerFailure("Server Failure"),
+      );
+    } catch (e) {
+      return Right(
+        const ServerFailure("Server Failure"),
+      );
+    }
+  }
+
+//
+  @override
+  Future<Either<ResponseModel, Failure>> register(
+      ResgisterRequestModel model) async {
+    try {
+      final responce = await _authDatasource.signUp(model);
+      return left(responce);
+    } on ServerException {
+      return right(
+        const ServerFailure("Server Failure"),
+      );
+    } catch (e) {
+      return right(
+        const ServerFailure("Server Failure"),
+      );
+    }
+  }
 
   @override
   Future<Either<ResponseModel, Failure>> googleLogin(
@@ -87,24 +120,8 @@ class AuthRepositoriesImpl extends AuthRepository {
     try {
       return await _authDatasource.uploadDocument(formData);
     } on ServerException catch (e) {
-      rethrow; 
-    }
-  }
-
-  @override
-  Future<Either<ResponseModel, Failure>> register(
-      ResgisterRequestModel model) async {
-    try {
-      final responce = await _authDatasource.signUp(model);
-      return left(responce);
-    } on ServerException {
-      return right(
-        const ServerFailure("Server Failure"),
-      );
-    } catch (e) {
-      return right(
-        const ServerFailure("Server Failure"),
-      );
+      kLog(e.message);
+      rethrow;
     }
   }
 

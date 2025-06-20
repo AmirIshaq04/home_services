@@ -2,6 +2,7 @@ import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
 import 'package:beatask_flutter/features/auth/data/repositories/auth_repositories_impl.dart';
 import 'package:beatask_flutter/features/auth/domain/repositories/auth_repository.dart';
+import 'package:beatask_flutter/features/auth/domain/usecase/deactivate_account_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/forgot_password_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/google_signin_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/login_usecase.dart';
@@ -11,6 +12,7 @@ import 'package:beatask_flutter/features/auth/domain/usecase/upload_documents_us
 import 'package:beatask_flutter/features/auth/domain/usecase/verify_otp_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/deactivate_account/deactivate_account_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/forgot_password/forgot_password_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/google_login/google_login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit.dart';
@@ -75,6 +77,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+    sl.registerLazySingleton(() => DeactivateAccountUsecase(sl()));
   sl.registerLazySingleton(() => AddServiceUsecase(sl()));
   sl.registerLazySingleton(() => ReleasePaymentUsecase(sl()));
   sl.registerLazySingleton(() => CreatePaymentIntentUsecase(sl()));
@@ -94,6 +97,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+   sl.registerFactory(() => DeactivateAccountCubit(sl()));
   sl.registerFactory(() => AddServiceCubit(sl()));
   sl.registerFactory(() => ReleasePaymentCubit(sl()));
   sl.registerFactory(() => CreatePaymentIntentCubit(sl()));

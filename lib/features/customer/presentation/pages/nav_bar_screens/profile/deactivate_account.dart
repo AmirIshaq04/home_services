@@ -1,15 +1,17 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/deactivate_account/deactivate_account_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/profile_setup_textfield.dart';
 import 'package:beatask_flutter/features/widgets/button.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 class DeactivateAccount extends StatelessWidget {
-   DeactivateAccount({super.key});
+  DeactivateAccount({super.key});
   final TextEditingController controller = TextEditingController();
   @override
   Widget build(BuildContext context) {
@@ -83,7 +85,13 @@ class DeactivateAccount extends StatelessWidget {
                     color: PrimaryColors.darkGreenColor,
                     borderRadius: 31,
                     label: "Deactivate",
-                    onTap: () {})
+                    onTap: () {
+                      final String token =
+                          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NGRjYzI4YjUwOTc2MjEzNDQ3ZTQxMiIsImVtYWlsIjoic3RyaXBldGVzdHBAeW9wbWFpbC5jb20iLCJpYXQiOjE3NTA0MTk1MTYsImV4cCI6MTc1MTAyNDMxNn0.0ev1gk5FrxPB5wkEsdMKFGBPxnYfDkBGThmAZJL1fMY";
+                      context
+                          .read<DeactivateAccountCubit>()
+                          .deactivateYourAccount(token);
+                    })
               ],
             )
           ],

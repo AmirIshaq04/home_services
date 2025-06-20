@@ -24,4 +24,5 @@ abstract class AuthRepository {
     ResetPasswordRequestModel model,
   );
   Future<ResponseModel> uploadDocument(FormData formData);
+  Future<Either<ResponseModel, Failure>> deactivateAccount(String token);
 }

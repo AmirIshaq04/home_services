@@ -14,6 +14,73 @@ class AuthDatasource {
   final BaseHttp _baseHttp;
   AuthDatasource(this._baseHttp);
 
+  Future<ResponseModel> deactivateAccount(String token) async {
+    try {
+      var response =
+          await _baseHttp.post(endPointURL: ApiKeys.deactiveAccount, header: {
+        'Authorization': 'Bearer $token',
+        'content-type': 'application/json',
+      });
+      var dioResponse = _baseHttp.lastResponse;
+      return ResponseModel(
+        statusCode: dioResponse?.statusCode,
+        message: response["message"]?.toString() ?? "No Message",
+        error: response['error'],
+        data: response['data'],
+      );
+    } on DioException catch (e) {
+      throw ServerException(e.toString());
+    }
+  }
+
+  //
+  Future<ResponseModel> signUp(ResgisterRequestModel model) async {
+    try {
+      final formData = await model.toFormData();
+
+      kLog(
+          "Sending fields: ${formData.fields.map((e) => '${e.key}: ${e.value}')}");
+      if (formData.files.isNotEmpty) {
+        kLog("Sending file: ${formData.files.first.value.filename}");
+      }
+
+      var response = await _baseHttp.post<Map<String, dynamic>>(
+        endPointURL: ApiKeys.customerRegister,
+        addToCache: false,
+        data: formData,
+      );
+
+      if (response == null) {
+        throw ServerException("Empty response from server");
+      }
+      final dioResponse = _baseHttp.lastResponse;
+      return ResponseModel(
+        message: response["message"]
+                ?.toString()
+                .replaceAll("[", "")
+                .replaceAll("]", "") ??
+            'No message',
+        error: response["error"],
+        statusCode: dioResponse?.statusCode,
+        data: response["data"],
+      );
+    } on DioException catch (e) {
+      String errorMessage = 'Registration failed';
+
+      if (e.response?.data != null) {
+        if (e.response!.data is Map) {
+          errorMessage = e.response!.data['message'] ??
+              e.response!.data['error'] ??
+              'Server error ${e.response!.statusCode}';
+        } else {
+          errorMessage = e.response!.data.toString();
+        }
+      }
+
+      throw ServerException(errorMessage);
+    }
+  }
+
   Future<ResponseModel> googleLogin(GoogleAuthRequestModel model) async {
     try {
       final response = await _baseHttp.post(
@@ -130,7 +197,6 @@ class AuthDatasource {
 
   Future<ResponseModel> uploadDocument(FormData formData) async {
     try {
-
       final response = await _baseHttp.post<Map<String, dynamic>>(
         endPointURL: ApiKeys.uploadDocuments,
         data: formData,
@@ -145,53 +211,6 @@ class AuthDatasource {
       throw ServerException(
         e.response?.data['message']?.toString() ?? 'Document upload failed',
       );
-    }
-  }
-
-  Future<ResponseModel> signUp(ResgisterRequestModel model) async {
-    try {
-      final formData = await model.toFormData();
-
-      kLog(
-          "Sending fields: ${formData.fields.map((e) => '${e.key}: ${e.value}')}");
-      if (formData.files.isNotEmpty) {
-        kLog("Sending file: ${formData.files.first.value.filename}");
-      }
-
-      var response = await _baseHttp.post<Map<String, dynamic>>(
-        endPointURL: ApiKeys.customerRegister,
-        addToCache: false,
-        data: formData,
-      );
-
-      if (response == null) {
-        throw ServerException("Empty response from server");
-      }
-      final dioResponse = _baseHttp.lastResponse;
-      return ResponseModel(
-        message: response["message"]
-                ?.toString()
-                .replaceAll("[", "")
-                .replaceAll("]", "") ??
-            'No message',
-        error: response["error"],
-        statusCode: dioResponse?.statusCode,
-        data: response["data"],
-      );
-    } on DioException catch (e) {
-      String errorMessage = 'Registration failed';
-
-      if (e.response?.data != null) {
-        if (e.response!.data is Map) {
-          errorMessage = e.response!.data['message'] ??
-              e.response!.data['error'] ??
-              'Server error ${e.response!.statusCode}';
-        } else {
-          errorMessage = e.response!.data.toString();
-        }
-      }
-
-      throw ServerException(errorMessage);
     }
   }
 
