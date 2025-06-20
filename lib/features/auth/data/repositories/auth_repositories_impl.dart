@@ -3,6 +3,7 @@ import 'package:beatask_flutter/core/error/failure.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/deactivate_account_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/forgot_password_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
@@ -17,9 +18,10 @@ class AuthRepositoriesImpl extends AuthRepository {
   AuthRepositoriesImpl(this._authDatasource);
 
   @override
-  Future<Either<ResponseModel, Failure>> deactivateAccount(String token) async {
+  Future<Either<ResponseModel, Failure>> deactivateAccount(
+      String token, DeactivateAccountRequestModel model) async {
     try {
-      final response = await _authDatasource.deactivateAccount(token);
+      final response = await _authDatasource.deactivateAccount(token, model);
       return Left(response);
     } on ServerException {
       return Right(

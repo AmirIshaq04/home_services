@@ -88,9 +88,9 @@ class DeactivateAccount extends StatelessWidget {
                     onTap: () {
                       final String token =
                           "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NGRjYzI4YjUwOTc2MjEzNDQ3ZTQxMiIsImVtYWlsIjoic3RyaXBldGVzdHBAeW9wbWFpbC5jb20iLCJpYXQiOjE3NTA0MTk1MTYsImV4cCI6MTc1MTAyNDMxNn0.0ev1gk5FrxPB5wkEsdMKFGBPxnYfDkBGThmAZJL1fMY";
-                      context
-                          .read<DeactivateAccountCubit>()
-                          .deactivateYourAccount(token);
+                      // context
+                      //     .read<DeactivateAccountCubit>()
+                      //     .deactivateYourAccount(token);
                     })
               ],
             )

@@ -5,6 +5,7 @@ import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/deactivate_account_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
@@ -14,13 +15,16 @@ class AuthDatasource {
   final BaseHttp _baseHttp;
   AuthDatasource(this._baseHttp);
 
-  Future<ResponseModel> deactivateAccount(String token) async {
+  Future<ResponseModel> deactivateAccount(
+      String token, DeactivateAccountRequestModel model) async {
     try {
-      var response =
-          await _baseHttp.post(endPointURL: ApiKeys.deactiveAccount, header: {
-        'Authorization': 'Bearer $token',
-        'content-type': 'application/json',
-      });
+      var response = await _baseHttp.post(
+          endPointURL: ApiKeys.deactiveAccount,
+          data: model.toJson(),
+          header: {
+            'Authorization': 'Bearer $token',
+            'content-type': 'application/json',
+          });
       var dioResponse = _baseHttp.lastResponse;
       return ResponseModel(
         statusCode: dioResponse?.statusCode,
