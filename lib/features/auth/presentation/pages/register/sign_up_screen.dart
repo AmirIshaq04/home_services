@@ -2,6 +2,7 @@ import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit_state.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/google_login/google_login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/widgets/social_signin_widget.dart';
 import 'package:beatask_flutter/features/widgets/password_textfield.dart';
 import 'package:flutter/material.dart';
@@ -245,7 +246,11 @@ class SignUpScreen extends StatelessWidget {
             ),
             const Gap(20),
             SocialSigninWidget(
-                onTap: () {}, text: "Google", image: Assets.images.main.google),
+                onTap: () {
+                  context.read<GoogleLoginCubit>().googleSignIn();
+                },
+                text: "Google",
+                image: Assets.images.main.google),
 
             // const Gap(25),
             // RichText(
