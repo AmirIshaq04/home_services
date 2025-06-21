@@ -38,6 +38,7 @@ import 'package:beatask_flutter/features/professional/presentation/pages/profess
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/accounts.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/add_accounts.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/deactivate_professional.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/delete_account_professioanl.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/new_service.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/payment_management.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/professional_reviews.dart';
@@ -104,6 +105,7 @@ abstract class Routes {
   static const WIDHDRAWPAYMENTS = '/widhdrawPayment';
   static const PROFESSIONALNAVBAR = '/professioanalNavbar';
   static const RESETPASSWORDSCREEN = '/resetPasswordScreen';
+  static const DELETEACCOUNTPROFESSIONAL = '/deleteAccountProfessional';
 }
 
 abstract class RouteServices {
@@ -115,7 +117,7 @@ abstract class RouteServices {
     // Routes.INITIAL: (context) => const InitialPage(),
     Routes.ONBOARDING: (context) => OnboardingScreen(),
     Routes.LOGINSCREEN: (context) => LoginScreen(),
-    Routes.REGISTER: (context) =>  SignUpScreen(),
+    Routes.REGISTER: (context) => SignUpScreen(),
     //Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
     // Routes.ACCOUNTTYPE: (context) => const AccountType(),
@@ -163,7 +165,8 @@ abstract class RouteServices {
     Routes.ACCOUNTS: (context) => Accounts(),
     Routes.WIDHDRAWPAYMENTS: (context) => WidhdrawPayment(),
     Routes.PROFESSIONALNAVBAR: (context) => ProfessionalNavbar(),
-      Routes.RESETPASSWORDSCREEN: (context) => ResetPasswordScreen(),
+    Routes.RESETPASSWORDSCREEN: (context) => ResetPasswordScreen(),
+     Routes.DELETEACCOUNTPROFESSIONAL: (context) => DeleteAccountProfessioanl(),
   };
 
   //  add routing animation here!!

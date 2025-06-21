@@ -114,6 +114,33 @@ class BaseHttp {
     return null;
   }
 
+  Future<T?> delete<T>({
+    required String endPointURL,
+    dynamic data,
+    Map<String, dynamic>? header,
+  }) async {
+    try {
+      final headers = Map<String, dynamic>.from(header ?? {});
+      headers['Content-Type'] = 'application/json';
+
+      final token = getToken();
+      if (token != null) {
+        headers['Authorization'] = 'Bearer $token';
+      }
+
+      final response = await _dio.delete(
+        endPointURL,
+        data: data,
+        options: Options(headers: headers),
+      );
+      lastResponse = response;
+      return response.data;
+    } on DioException catch (e) {
+      kLog('DELETE error to $endPointURL: ${e.message}');
+      rethrow;
+    }
+  }
+
   Future<T?> get<T>({
     required String endPointURL,
     Map<String, dynamic>? queryParameters,

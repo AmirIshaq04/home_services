@@ -6,6 +6,7 @@ import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/deactivate_account_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/delete_account_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
@@ -15,6 +16,31 @@ class AuthDatasource {
   final BaseHttp _baseHttp;
   AuthDatasource(this._baseHttp);
 
+  Future<ResponseModel> deleteAccount(
+      String token, DeleteAccountRequestModel model) async {
+ 
+    try {
+      var response = await _baseHttp.delete(
+          endPointURL: ApiKeys.deleteAccount,
+          data: model.toJson(),
+          header: {
+            'Authorization': 'Bearer $token',
+            'Content-type': 'application/json',
+          });
+      var dioResponse = _baseHttp.lastResponse;
+    
+      return ResponseModel(
+        statusCode: dioResponse?.statusCode,
+        message: response["message"]?.toString() ?? "No Message",
+        error: response['error'],
+        data: response['data'],
+      );
+    } on DioException catch (e) {
+      throw ServerException(e.toString());
+    }
+  }
+
+//
   Future<ResponseModel> deactivateAccount(
       String token, DeactivateAccountRequestModel model) async {
     try {
@@ -23,7 +49,7 @@ class AuthDatasource {
           data: model.toJson(),
           header: {
             'Authorization': 'Bearer $token',
-            'content-type': 'application/json',
+            'Content-type': 'application/json',
           });
       var dioResponse = _baseHttp.lastResponse;
       return ResponseModel(
@@ -36,6 +62,7 @@ class AuthDatasource {
       throw ServerException(e.toString());
     }
   }
+  //
 
   //
   Future<ResponseModel> signUp(ResgisterRequestModel model) async {

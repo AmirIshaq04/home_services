@@ -1,6 +1,7 @@
 import 'package:beatask_flutter/core/error/failure.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/deactivate_account_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/delete_account_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/forgot_password_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
@@ -25,5 +26,8 @@ abstract class AuthRepository {
     ResetPasswordRequestModel model,
   );
   Future<ResponseModel> uploadDocument(FormData formData);
-  Future<Either<ResponseModel, Failure>> deactivateAccount(String token, DeactivateAccountRequestModel model);
+  Future<Either<ResponseModel, Failure>> deactivateAccount(
+      String token, DeactivateAccountRequestModel model);
+  Future<Either<ResponseModel, Failure>> deleteAccount(
+      String token, DeleteAccountRequestModel model);
 }

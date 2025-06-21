@@ -166,7 +166,10 @@ class ProfessionalProfile extends StatelessWidget {
                   ),
                   const Gap(25),
                   TileWidget(
-                    onTap: () {},
+                    onTap: () {
+                      navigationService.to(
+                          name: Routes.DELETEACCOUNTPROFESSIONAL);
+                    },
                     text: "Delete Account",
                     textColor: PrimaryColors.unsuccessfulTextColor,
                     image: Assets.images.userProfile.deleteProfile.path,

@@ -1,6 +1,7 @@
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/deactivate_account/deactivate_account_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/delete_account/delete_account_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/forgot_password/forgot_password_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/google_login/google_login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit.dart';
@@ -52,6 +53,7 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<AccountLinkCubit>(create: (_) => sl()),
     BlocProvider<CreateSubscriptionCubit>(create: (_) => sl()),
     BlocProvider<ReleasePaymentCubit>(create: (_) => sl()),
-     BlocProvider<DeactivateAccountCubit>(create: (_) => sl()),
+    BlocProvider<DeactivateAccountCubit>(create: (_) => sl()),
+    BlocProvider<DeleteAccountCubit>(create: (_) => sl()),
   ];
 }

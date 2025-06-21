@@ -76,7 +76,7 @@ class DeactivateProfessional extends StatelessWidget {
                   ),
                   const Gap(15),
                   Text(
-                    "You will no longer be able to login to your account. Your account will be deactivated.",
+                    "You may come back in the 15 days and enjoy our services, in case you change mind.",
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 13,
                           height: 1.5,
