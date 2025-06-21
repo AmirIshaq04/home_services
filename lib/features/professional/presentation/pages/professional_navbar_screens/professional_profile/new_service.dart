@@ -18,28 +18,16 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:gap/gap.dart';
 import 'package:image_picker/image_picker.dart';
 
-class NewService extends StatefulWidget {
-  const NewService({super.key});
+class NewService extends StatelessWidget {
+  NewService({super.key});
 
-  @override
-  State<NewService> createState() => _NewServiceState();
-}
-
-class _NewServiceState extends State<NewService> {
   final TextEditingController serviceNameController = TextEditingController();
   final TextEditingController experience = TextEditingController();
   final TextEditingController servicePrice = TextEditingController();
   final TextEditingController discountedPrice = TextEditingController();
   final TextEditingController description = TextEditingController();
-  String? selectedValue;
 
-  @override
-  void initState() {
-    super.initState();
-    context.read<AddServiceCubit>().selectedCategory("Home Improvement");
-  }
-
-  void _pickImage() async {
+  Future<void> _pickImage(BuildContext context) async {
     final cubit = context.read<AddServiceCubit>();
     final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
     if (picked != null) {
@@ -48,7 +36,7 @@ class _NewServiceState extends State<NewService> {
     }
   }
 
-  void _pickFile() async {
+  Future<void> _pickFile(BuildContext context) async {
     final cubit = context.read<AddServiceCubit>();
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
@@ -162,309 +150,348 @@ class _NewServiceState extends State<NewService> {
   }
 
   Widget _body(BuildContext context) {
-    return BlocBuilder<AddServiceCubit, AddServiceState>(
+    return BlocConsumer<AddServiceCubit, AddServiceState>(
+      listener: (context, state) {
+        if (state is AddserviceFailure) {
+          Fluttertoast.showToast(msg: state.message);
+        } else if (state is AddServiceSuccess) {
+          Fluttertoast.showToast(msg: "Service added successfully!");
+        }
+      },
       builder: (context, state) {
+        final cubit = context.read<AddServiceCubit>();
+        AddServiceFormState? formState;
         if (state is AddServiceFormState) {
-          final formState = state;
-          final cubit = context.read<AddServiceCubit>();
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+          formState = state;
+        } else if (state is AddServiceSuccess) {
+          formState = AddServiceFormState(
+            selectedCategory: state.serviceCategory,
+            selectedSkill: state.relevantSkills.first,
+            skillOptions: cubit.categorySkillsMap[state.serviceCategory] ?? [],
+          );
+        } else {
+          formState = AddServiceFormState();
+        }
+        final isLoading = state is AddServiceLoading;
+        return Stack(
+          children: [
+            SingleChildScrollView(
+              child: Column(
                 children: [
-                  Text(
-                    "New Service",
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: PrimaryColors.selectPaymentTextColor,
-                          fontSize: 20,
-                        ),
-                  ),
-                  const Gap(20),
-                  Text(
-                    "Service Name",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: PrimaryColors.selectPaymentTextColor,
-                          fontSize: 15,
-                        ),
-                  ),
-                  const Gap(10),
-                  ProfileSetupTextfield(
-                    textInputType: TextInputType.text,
-                    controller: serviceNameController,
-                    backgroundColor: PrimaryColors.whiteColor,
-                    hintText: "Enter Service Name",
-                    hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 16, color: PrimaryColors.darkPurple),
-                  ),
-                  const Gap(15),
-                  Text(
-                    "Service Category",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: PrimaryColors.selectPaymentTextColor,
-                          fontSize: 15,
-                        ),
-                  ),
-                  const Gap(10),
-                  DropdownButtonFormField<String>(
-                    dropdownColor: PrimaryColors.whiteColor,
-                    focusColor: PrimaryColors.whiteColor,
-                    icon: Icon(
-                      Icons.expand_more,
-                      color: PrimaryColors.paymentFeeColor,
-                    ),
-                    hint: Text(
-                      'Select Service Category',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: PrimaryColors.paymentFeeColor,
-                          ),
-                    ),
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: PrimaryColors.whiteColor,
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                        borderSide: BorderSide(
-                          color: PrimaryColors.lightGray,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                        borderSide: BorderSide(
-                          color: PrimaryColors.lightGray,
-                        ),
-                      ),
-                      hintStyle:
-                          Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: PrimaryColors.darkBlack,
-                              ),
-                      border: OutlineInputBorder(),
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-                    ),
-                    value: formState.selectedCategory,
-                    items: cubit.categorySkillsMap.keys.map((category) {
-                      return DropdownMenuItem<String>(
-                        value: category,
-                        child: Text(
-                          category,
-                          style:
-                              Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: PrimaryColors.paymentFeeColor,
-                                  ),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (newValue) {
-                      if (newValue != null) {
-                        cubit.selectedCategory(newValue);
-                      }
-                    },
-                  ),
-                  const Gap(15),
-                  Text(
-                    "Relevant Skills",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: PrimaryColors.selectPaymentTextColor,
-                          fontSize: 15,
-                        ),
-                  ),
-                  const Gap(10),
-                  DropdownButtonFormField<String>(
-                    dropdownColor: PrimaryColors.whiteColor,
-                    focusColor: PrimaryColors.whiteColor,
-                    icon: Icon(
-                      Icons.expand_more,
-                      color: PrimaryColors.paymentFeeColor,
-                    ),
-                    hint: Text(
-                      'Choose Skills',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: PrimaryColors.paymentFeeColor,
-                          ),
-                    ),
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: PrimaryColors.whiteColor,
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                        borderSide: BorderSide(
-                          color: PrimaryColors.lightGray,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                        borderSide: BorderSide(
-                          color: PrimaryColors.lightGray,
-                        ),
-                      ),
-                      hintStyle:
-                          Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: PrimaryColors.darkBlack,
-                              ),
-                      border: OutlineInputBorder(),
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-                    ),
-                    value: formState.selectedSkill,
-                    items: formState.skillOptions.map((skill) {
-                      return DropdownMenuItem<String>(
-                        value: skill,
-                        child: Text(
-                          skill,
-                          style:
-                              Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: PrimaryColors.paymentFeeColor,
-                                  ),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (newValue) {
-                      if (newValue != null) {
-                        cubit.selectSkill(newValue);
-                      }
-                    },
-                  ),
-                  const Gap(15),
-                  Text(
-                    "Experience",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: PrimaryColors.selectPaymentTextColor,
-                          fontSize: 15,
-                        ),
-                  ),
-                  const Gap(10),
-                  ProfileSetupTextfield(
-                    textInputType: TextInputType.number,
-                    controller: experience,
-                    backgroundColor: PrimaryColors.whiteColor,
-                    hintText: "Experience in years",
-                    hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 16, color: PrimaryColors.darkPurple),
-                  ),
-                  const Gap(15),
-                  Text(
-                    "Pricing",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: PrimaryColors.selectPaymentTextColor,
-                          fontSize: 15,
-                        ),
-                  ),
-                  const Gap(10),
-                  ProfileSetupTextfield(
-                    textInputType: TextInputType.number,
-                    controller: servicePrice,
-                    backgroundColor: PrimaryColors.whiteColor,
-                    hintText: "Enter Service Pricing",
-                    hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 16, color: PrimaryColors.darkPurple),
-                  ),
-                  const Gap(15),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Discounted Price",
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: PrimaryColors.selectPaymentTextColor,
-                              fontSize: 15,
-                            ),
-                      ),
-                      Text(
-                        "Optional",
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: PrimaryColors.selectPaymentTextColor,
-                              fontSize: 12,
-                            ),
-                      ),
-                    ],
-                  ),
-                  const Gap(10),
-                  ProfileSetupTextfield(
-                    textInputType: TextInputType.number,
-                    controller: discountedPrice,
-                    backgroundColor: PrimaryColors.whiteColor,
-                    hintText: "Enter Service Pricing",
-                    hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 16, color: PrimaryColors.darkPurple),
-                  ),
-                  const Gap(15),
-                  Text(
-                    "Upload Service Image",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: PrimaryColors.selectPaymentTextColor,
-                          fontSize: 15,
-                        ),
-                  ),
-                  const Gap(10),
-                  UploadingWidget(onTap: _pickImage),
-                  const Gap(15),
-                  Text(
-                    "Certificate of Service",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: PrimaryColors.selectPaymentTextColor,
-                          fontSize: 15,
-                        ),
-                  ),
-                  const Gap(10),
-                  UploadingWidget(
-                    onTap: _pickFile,
-                  ),
-                  const Gap(15),
-                  Text(
-                    "Service Description",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: PrimaryColors.selectPaymentTextColor,
-                          fontSize: 15,
-                        ),
-                  ),
-                  const Gap(10),
-                  Container(
-                    decoration: BoxDecoration(
-                        borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                        color: PrimaryColors.whiteColor),
-                    child: TextField(
-                      style: TextStyle(color: PrimaryColors.darkBlack),
-                      controller: description,
-                      cursorColor: PrimaryColors.paymentFeeColor,
-                      cursorHeight: 18,
-                      maxLines: 4,
-                      decoration: InputDecoration(
-                        hintText: "Write Description",
-                        hintStyle: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(
-                                color: PrimaryColors.darkBlack, fontSize: 14),
-                        border: OutlineInputBorder(
-                          borderSide:
-                              BorderSide(color: PrimaryColors.lightGray),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide:
-                              BorderSide(color: PrimaryColors.lightGray),
-                        ),
-                        disabledBorder: OutlineInputBorder(
-                          borderSide:
-                              BorderSide(color: PrimaryColors.lightGray),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide:
-                              BorderSide(color: PrimaryColors.lightGray),
-                        ),
-                      ),
-                    ),
-                  ),
+                  _buildFormContent(context, formState, cubit),
                 ],
               ),
-              Gap(10),
-            ],
-          ).padding(
-            EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-          );
-        }
-        return SizedBox.shrink();
+            ),
+            if (isLoading)
+              Positioned.fill(
+                child: Container(
+                  color: Colors.black.withOpacity(0.3),
+                  child: const Center(child: CircularProgressIndicator()),
+                ),
+              ),
+          ],
+        );
       },
+    );
+  }
+
+  Widget _buildFormContent(BuildContext context, AddServiceFormState formState,
+      AddServiceCubit cubit) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "New Service",
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: PrimaryColors.selectPaymentTextColor,
+                    fontSize: 20,
+                  ),
+            ),
+            const Gap(20),
+            Text(
+              "Service Name",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: PrimaryColors.selectPaymentTextColor,
+                    fontSize: 15,
+                  ),
+            ),
+            const Gap(10),
+            ProfileSetupTextfield(
+              textInputType: TextInputType.text,
+              controller: serviceNameController,
+              backgroundColor: PrimaryColors.whiteColor,
+              hintText: "Enter Service Name",
+              hintStyle: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(fontSize: 16, color: PrimaryColors.darkPurple),
+            ),
+            const Gap(15),
+            Text(
+              "Service Category",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: PrimaryColors.selectPaymentTextColor,
+                    fontSize: 15,
+                  ),
+            ),
+            const Gap(10),
+            DropdownButtonFormField<String>(
+              dropdownColor: PrimaryColors.whiteColor,
+              focusColor: PrimaryColors.whiteColor,
+              icon: Icon(
+                Icons.expand_more,
+                color: PrimaryColors.paymentFeeColor,
+              ),
+              hint: Text(
+                'Select Service Category',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: PrimaryColors.paymentFeeColor,
+                    ),
+              ),
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: PrimaryColors.whiteColor,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                  borderSide: BorderSide(
+                    color: PrimaryColors.lightGray,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                  borderSide: BorderSide(
+                    color: PrimaryColors.lightGray,
+                  ),
+                ),
+                hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: PrimaryColors.darkBlack,
+                    ),
+                border: OutlineInputBorder(),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+              ),
+              value: formState.selectedCategory,
+              items: cubit.categorySkillsMap.keys.map((category) {
+                return DropdownMenuItem<String>(
+                  value: category,
+                  child: Text(
+                    category,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: PrimaryColors.paymentFeeColor,
+                        ),
+                  ),
+                );
+              }).toList(),
+              onChanged: (newValue) {
+                if (newValue != null) {
+                  cubit.selectedCategory(newValue);
+                }
+              },
+            ),
+            const Gap(15),
+            Text(
+              "Relevant Skills",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: PrimaryColors.selectPaymentTextColor,
+                    fontSize: 15,
+                  ),
+            ),
+            const Gap(10),
+            DropdownButtonFormField<String>(
+              dropdownColor: PrimaryColors.whiteColor,
+              focusColor: PrimaryColors.whiteColor,
+              icon: Icon(
+                Icons.expand_more,
+                color: PrimaryColors.paymentFeeColor,
+              ),
+              hint: Text(
+                'Choose Skills',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: PrimaryColors.paymentFeeColor,
+                    ),
+              ),
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: PrimaryColors.whiteColor,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                  borderSide: BorderSide(
+                    color: PrimaryColors.lightGray,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                  borderSide: BorderSide(
+                    color: PrimaryColors.lightGray,
+                  ),
+                ),
+                hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: PrimaryColors.darkBlack,
+                    ),
+                border: OutlineInputBorder(),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+              ),
+              value: formState.selectedSkill,
+              items: formState.skillOptions.map((skill) {
+                return DropdownMenuItem<String>(
+                  value: skill,
+                  child: Text(
+                    skill,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: PrimaryColors.paymentFeeColor,
+                        ),
+                  ),
+                );
+              }).toList(),
+              onChanged: (newValue) {
+                if (newValue != null) {
+                  cubit.selectSkill(newValue);
+                }
+              },
+            ),
+            const Gap(15),
+            Text(
+              "Experience",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: PrimaryColors.selectPaymentTextColor,
+                    fontSize: 15,
+                  ),
+            ),
+            const Gap(10),
+            ProfileSetupTextfield(
+              textInputType: TextInputType.number,
+              controller: experience,
+              backgroundColor: PrimaryColors.whiteColor,
+              hintText: "Experience in years",
+              hintStyle: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(fontSize: 16, color: PrimaryColors.darkPurple),
+            ),
+            const Gap(15),
+            Text(
+              "Pricing",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: PrimaryColors.selectPaymentTextColor,
+                    fontSize: 15,
+                  ),
+            ),
+            const Gap(10),
+            ProfileSetupTextfield(
+              textInputType: TextInputType.number,
+              controller: servicePrice,
+              backgroundColor: PrimaryColors.whiteColor,
+              hintText: "Enter Service Pricing",
+              hintStyle: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(fontSize: 16, color: PrimaryColors.darkPurple),
+            ),
+            const Gap(15),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Discounted Price",
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: PrimaryColors.selectPaymentTextColor,
+                        fontSize: 15,
+                      ),
+                ),
+                Text(
+                  "Optional",
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: PrimaryColors.selectPaymentTextColor,
+                        fontSize: 12,
+                      ),
+                ),
+              ],
+            ),
+            const Gap(10),
+            ProfileSetupTextfield(
+              textInputType: TextInputType.number,
+              controller: discountedPrice,
+              backgroundColor: PrimaryColors.whiteColor,
+              hintText: "Enter Service Pricing",
+              hintStyle: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(fontSize: 16, color: PrimaryColors.darkPurple),
+            ),
+            const Gap(15),
+            Text(
+              "Upload Service Image",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: PrimaryColors.selectPaymentTextColor,
+                    fontSize: 15,
+                  ),
+            ),
+            const Gap(10),
+            UploadingWidget(
+              onTap: () => _pickImage(context),
+            ),
+            const Gap(15),
+            Text(
+              "Certificate of Service",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: PrimaryColors.selectPaymentTextColor,
+                    fontSize: 15,
+                  ),
+            ),
+            const Gap(10),
+            UploadingWidget(
+              onTap: () => _pickFile(context),
+            ),
+            const Gap(15),
+            Text(
+              "Service Description",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: PrimaryColors.selectPaymentTextColor,
+                    fontSize: 15,
+                  ),
+            ),
+            const Gap(10),
+            Container(
+              decoration: BoxDecoration(
+                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                  color: PrimaryColors.whiteColor),
+              child: TextField(
+                style: TextStyle(color: PrimaryColors.darkBlack),
+                controller: description,
+                cursorColor: PrimaryColors.paymentFeeColor,
+                cursorHeight: 18,
+                maxLines: 4,
+                decoration: InputDecoration(
+                  hintText: "Write Description",
+                  hintStyle: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: PrimaryColors.darkBlack, fontSize: 14),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color: PrimaryColors.lightGray),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: PrimaryColors.lightGray),
+                  ),
+                  disabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: PrimaryColors.lightGray),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: PrimaryColors.lightGray),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        Gap(10),
+      ],
+    ).padding(
+      EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
     );
   }
 }

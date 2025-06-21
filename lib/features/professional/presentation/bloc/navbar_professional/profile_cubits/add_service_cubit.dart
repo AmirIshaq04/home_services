@@ -7,14 +7,15 @@ import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_p
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 class AddServiceCubit extends Cubit<AddServiceState> {
   final AddServiceUsecase _usecase;
 
   AddServiceCubit(
     this._usecase,
-  ) : super(AddServiceInitial());
+  ) : super(AddServiceInitial()){
+    selectedCategory("Home Improvement");
+  }
   File? _serviceImage;
   File? _certificate;
   bool get hasImage => _serviceImage != null;
@@ -185,19 +186,6 @@ class AddServiceCubit extends Cubit<AddServiceState> {
         emit(AddserviceFailure(message: "Please add image and certificate"));
         return false;
       }
-
-      emit(AddServiceSuccess(
-        pricingType: pricingType,
-        serviceName: serviceName,
-        serviceCategory: current.selectedCategory!,
-        relevantSkills: [current.selectedSkill!],
-        experience: experience,
-        pricing: pricing,
-        discountedPrice: discountedPrice,
-        description: description,
-        serviceImage: _serviceImage!,
-        certificate: _certificate!,
-      ));
       return true;
     }
 
@@ -205,7 +193,6 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     return false;
   }
   //
-
   Future<void> addNewService({
     required String serviceName,
     required String pricingType,
@@ -215,7 +202,6 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     required String description,
   }) async {
     final progress = ProgressHUD.of(navigationService.context);
-
     if (!prepareServiceData(
       pricingType: pricingType,
       serviceName: serviceName,
@@ -226,45 +212,48 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     )) {
       return;
     }
-
-    final current = state as AddServiceSuccess;
-
+    final formState = state as AddServiceFormState;
     final model = AddServiceModel(
       pricingType: pricingType,
-      serviceName: current.serviceName,
-      serviceCategory: current.serviceCategory,
-      relevantSkills: current.relevantSkills,
-      experience: current.experience,
-      pricing: current.pricing,
-      discountedPrice: current.discountedPrice,
-      description: current.description,
-      serviceImage: current.serviceImage,
-      certificate: current.certificate,
+      serviceName: serviceName,
+      serviceCategory: formState.selectedCategory!,
+      relevantSkills: [formState.selectedSkill!],
+      experience: experience,
+      pricing: pricing,
+      discountedPrice: discountedPrice,
+      description: description,
+      serviceImage: _serviceImage!,
+      certificate: _certificate!,
     );
-
     try {
       FocusManager.instance.primaryFocus?.unfocus();
       progress?.show();
-
       final result = await _usecase.call(model);
-
       result.fold((response) {
         final isSuccess = response.data["success"] == true;
         progress?.dismiss();
-
         if (response.statusCode == 201 && isSuccess) {
-          Fluttertoast.showToast(msg: "New Service has been added");
+          emit(AddServiceSuccess(
+            pricingType: pricingType,
+            serviceName: model.serviceName,
+            serviceCategory: model.serviceCategory,
+            relevantSkills: model.relevantSkills,
+            experience: model.experience,
+            pricing: model.pricing,
+            discountedPrice: model.discountedPrice,
+            description: model.description,
+            serviceImage: model.serviceImage,
+            certificate: model.certificate,
+          ));
         } else {
           emit(AddserviceFailure(message: response.error.toString()));
         }
       }, (err) {
         progress?.dismiss();
-        Fluttertoast.showToast(msg: err.message.toString());
         emit(AddserviceFailure(message: err.message.toString()));
       });
     } catch (e) {
       progress?.dismiss();
-      Fluttertoast.showToast(msg: e.toString());
       emit(AddserviceFailure(message: e.toString()));
     }
   }
