@@ -1,10 +1,10 @@
-import 'package:beatask_flutter/core/common/theme/border_radius.dart';
-import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
-import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/get_all_services/get_all_services_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/widgets/providers_card_widget.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/widgets/service_categories_card_widget.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/widgets/services_card_widget.dart';
 import 'package:beatask_flutter/features/professional/data/models/home/service_categories_model.dart';
 import 'package:beatask_flutter/features/professional/presentation/widgets/search_widget.dart';
 import 'package:beatask_flutter/features/professional/presentation/widgets/services_widget.dart';
@@ -81,26 +81,9 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
             mainAxisSpacing: 10,
           ),
           itemBuilder: (context, index) {
-            return Column(
-              children: [
-                ImageView(
-                  categoryList[index].image,
-                  fit: BoxFit.cover,
-                ),
-                Gap(10),
-                Container(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    categoryList[index].text,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 12,
-                          color: PrimaryColors.darkPurple,
-                        ),
-                  ),
-                ),
-              ],
+            return ServiceCategoriesCardWidget(
+              image: categoryList[index].image,
+              text: categoryList[index].text,
             );
           },
         ),
@@ -118,140 +101,13 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
             mainAxisSpacing: 10,
           ),
           itemBuilder: (context, index) {
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: PrimaryColors.lightGray),
-                ),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          ImageView(
-                            Assets.images.professional.image1.path,
-                            fit: BoxFit.cover,
-                            height: double.infinity,
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            child: Container(
-                              color: PrimaryColors.whiteColor,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Home Care",
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium
-                                        ?.copyWith(
-                                          color:
-                                              PrimaryColors.servicesHomeColor,
-                                          fontSize: 15,
-                                        ),
-                                  ),
-                                  const Gap(5),
-                                  SizedBox(
-                                    width: double.infinity,
-                                    child: Text(
-                                      "Top Home Services with experienced workers",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w300,
-                                            color:
-                                                PrimaryColors.servicesHomeColor,
-                                            fontSize: 12,
-                                          ),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      softWrap: true,
-                                    ),
-                                  ),
-                                  const Gap(5),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "\$98",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium
-                                            ?.copyWith(
-                                              fontWeight: FontWeight.w300,
-                                              color:
-                                                  PrimaryColors.darkGreenColor,
-                                              fontSize: 18,
-                                            ),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        softWrap: true,
-                                      ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          color: Color.fromARGB(
-                                              255, 230, 236, 237),
-                                          borderRadius:
-                                              AppBorderRadius.BORDER_RADIUS_4,
-                                          border: Border.all(
-                                              color: PrimaryColors.darkPurple),
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 4,
-                                            right: 4,
-                                            bottom: 2,
-                                            top: 2,
-                                          ),
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              navigationService.to(
-                                                name:
-                                                    Routes.SERVICEDETAILSSCREEN,
-                                              );
-                                            },
-                                            child: Text(
-                                              "View",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleMedium
-                                                  ?.copyWith(
-                                                    fontSize: 10,
-                                                    color: PrimaryColors
-                                                        .darkPurple,
-                                                  ),
-                                            ),
-                                          ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ],
-                              ).padding(
-                                EdgeInsets.only(
-                                  left: 5,
-                                  right: 5,
-                                  top: 7,
-                                  bottom: 5,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            return ServicesCardWidget(
+              image: Assets.images.professional.image1.path,
+              serviceNameText: "Home Care",
+              descriptionText: "Top Home Services with experienced workers",
+              price: "\$98",
+              viewText: "View",
+              onTap: () {},
             );
           },
         ),
@@ -269,155 +125,13 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
             mainAxisSpacing: 10,
           ),
           itemBuilder: (context, index) {
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: PrimaryColors.lightGray),
-                ),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          ImageView(
-                            Assets.images.professional.providersImage.path,
-                            fit: BoxFit.cover,
-                            height: double.infinity,
-                          ),
-                          Align(
-                            alignment: Alignment.topRight,
-                            child: Padding(
-                              padding: const EdgeInsets.all(5.0),
-                              child: Container(
-                                padding: EdgeInsets.all(5.0),
-                                decoration: BoxDecoration(
-                                    color: PrimaryColors.whiteColor,
-                                    shape: BoxShape.circle),
-                                child: Icon(
-                                  Icons.favorite_outline,
-                                  size: 16,
-                                  color: PrimaryColors.favoriteColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            child: Container(
-                              color: PrimaryColors.whiteColor,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Andy Omena",
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium
-                                        ?.copyWith(
-                                          color:
-                                              PrimaryColors.servicesHomeColor,
-                                          fontSize: 15,
-                                        ),
-                                  ),
-                                  const Gap(5),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Icon(
-                                            Icons.star,
-                                            size: 15,
-                                            color: PrimaryColors.starColor,
-                                          ),
-                                          const Gap(5),
-                                          Text(
-                                            "4.6",
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium
-                                                ?.copyWith(
-                                                  fontSize: 14,
-                                                  color: PrimaryColors
-                                                      .lightPurpleColor,
-                                                ),
-                                          ),
-                                          const Gap(5),
-                                          Text(
-                                            "(20)",
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall
-                                                ?.copyWith(
-                                                  fontSize: 12,
-                                                  color: PrimaryColors
-                                                      .lightPurpleColor,
-                                                ),
-                                          ),
-                                        ],
-                                      ),
-                                      GestureDetector(
-                                        onTap: () {
-                                          navigationService.to(
-                                              name: Routes.PROVIDERINFO);
-                                        },
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            color: Color.fromARGB(
-                                                255, 230, 236, 237),
-                                            borderRadius:
-                                                AppBorderRadius.BORDER_RADIUS_4,
-                                            border: Border.all(
-                                                color:
-                                                    PrimaryColors.darkPurple),
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 4,
-                                              right: 4,
-                                              bottom: 2,
-                                              top: 2,
-                                            ),
-                                            child: Text(
-                                              "View",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleMedium
-                                                  ?.copyWith(
-                                                    fontSize: 10,
-                                                    color: PrimaryColors
-                                                        .darkPurple,
-                                                  ),
-                                            ),
-                                          ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ],
-                              ).padding(
-                                EdgeInsets.only(
-                                  left: 5,
-                                  right: 5,
-                                  top: 7,
-                                  bottom: 5,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            return ProvidersCardWidget(
+              image: Assets.images.professional.providersImage.path,
+              providerName: "Andy Omena",
+              ratingPoint: "4.6",
+              totalRatingCount: "(20)",
+              onTap: () {},
+              viewText: "View",
             );
           },
         ),
