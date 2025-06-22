@@ -3,7 +3,7 @@ class MessageModel {
   final String receiver;
   final String text;
   final DateTime? timestamp;
-  final String? id; // MongoDB _id field, optional if needed
+  final String? id; 
 
   MessageModel({
     required this.sender,

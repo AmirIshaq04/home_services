@@ -22,13 +22,18 @@ import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.da
 import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/reset_password_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
 import 'package:beatask_flutter/features/customer/data/datasources/chat_message_data_sorce.dart';
+import 'package:beatask_flutter/features/customer/data/datasources/customer_datasource.dart';
+import 'package:beatask_flutter/features/customer/data/repositories/customer_repositories_impl.dart';
 import 'package:beatask_flutter/features/customer/data/repositories/message_repository_impl.dart';
+import 'package:beatask_flutter/features/customer/domain/repositories/customer_repository.dart';
 import 'package:beatask_flutter/features/customer/domain/repositories/messages_repository.dart';
+import 'package:beatask_flutter/features/customer/domain/usecases/get_all_services_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_messages_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/send_message.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/customer/messages/messages_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/get_all_services/get_all_services_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
@@ -65,6 +70,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton(baseHttp);
 
   //data sources
+  sl.registerLazySingleton<CustomerDatasource>(() => CustomerDatasource(sl()));
   sl.registerLazySingleton<ProfessionalDatasource>(
       () => ProfessionalDatasource(sl()));
   sl.registerLazySingleton<AuthDatasource>(() => AuthDatasource(sl()));
@@ -72,6 +78,8 @@ Future<void> initializeDependencies() async {
       () => MessagesSocketsDataSource(sl()));
   sl.registerLazySingleton<StripeDatasource>(() => StripeDatasource(sl()));
 //repo
+  sl.registerLazySingleton<CustomerRepository>(
+      () => CustomerRepositoriesImpl(sl()));
   sl.registerLazySingleton<ProfessionalRepository>(
       () => ProfessionalRepositoriesImpl(sl()));
   sl.registerLazySingleton<AuthRepository>(() => AuthRepositoriesImpl(sl()));
@@ -81,9 +89,10 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
-     sl.registerLazySingleton(() => GetServicesUsecase(sl()));
-      sl.registerLazySingleton(() => DeleteAccountUsecase(sl()));
-    sl.registerLazySingleton(() => DeactivateAccountUsecase(sl()));
+   sl.registerLazySingleton(() => GetAllServicesUsecase(sl()));
+  sl.registerLazySingleton(() => GetServicesUsecase(sl()));
+  sl.registerLazySingleton(() => DeleteAccountUsecase(sl()));
+  sl.registerLazySingleton(() => DeactivateAccountUsecase(sl()));
   sl.registerLazySingleton(() => AddServiceUsecase(sl()));
   sl.registerLazySingleton(() => ReleasePaymentUsecase(sl()));
   sl.registerLazySingleton(() => CreatePaymentIntentUsecase(sl()));
@@ -103,9 +112,10 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+   sl.registerFactory(() => GetAllServicesCubit(sl()));
   sl.registerFactory(() => GetServicesCubit(sl()));
   sl.registerFactory(() => DeleteAccountCubit(sl()));
-   sl.registerFactory(() => DeactivateAccountCubit(sl()));
+  sl.registerFactory(() => DeactivateAccountCubit(sl()));
   sl.registerFactory(() => AddServiceCubit(sl()));
   sl.registerFactory(() => ReleasePaymentCubit(sl()));
   sl.registerFactory(() => CreatePaymentIntentCubit(sl()));

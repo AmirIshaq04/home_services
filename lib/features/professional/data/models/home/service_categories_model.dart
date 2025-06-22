@@ -1,26 +1,26 @@
 import 'package:beatask_flutter/gen/assets.gen.dart';
 
-class ServiceGategoriesModel {
+class ServiceCategoriesModel {
   final String image;
   final String text;
-  ServiceGategoriesModel({required this.image, required this.text});
+  ServiceCategoriesModel({required this.image, required this.text});
 
-  static List<ServiceGategoriesModel> serviceList = [
-    ServiceGategoriesModel(
+  static List<ServiceCategoriesModel> serviceList = [
+    ServiceCategoriesModel(
         image: Assets.images.professional.image1.path,
         text: "Home Improvement"),
-    ServiceGategoriesModel(
+    ServiceCategoriesModel(
         image: Assets.images.professional.image2.path,
         text: "Cleaning Services"),
-    ServiceGategoriesModel(
+    ServiceCategoriesModel(
         image: Assets.images.professional.image3.path,
         text: "IT & Graphic Design"),
-    ServiceGategoriesModel(
+    ServiceCategoriesModel(
         image: Assets.images.professional.image4.path, text: "Wellness"),
-    ServiceGategoriesModel(
+    ServiceCategoriesModel(
         image: Assets.images.professional.image5.path,
         text: "Pet Care Services"),
-    ServiceGategoriesModel(
+    ServiceCategoriesModel(
         image: Assets.images.professional.image6.path,
         text: "Plumbing Services"),
   ];

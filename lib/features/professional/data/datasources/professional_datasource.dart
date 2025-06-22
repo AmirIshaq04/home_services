@@ -1,12 +1,10 @@
 import 'dart:convert';
-
 import 'package:beatask_flutter/core/common/constants/api_strings.dart';
 import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/professional/data/models/add_services_models.dart';
-import 'package:beatask_flutter/features/professional/data/models/home/get_services_model.dart';
 import 'package:dio/dio.dart';
 
 class ProfessionalDatasource {
