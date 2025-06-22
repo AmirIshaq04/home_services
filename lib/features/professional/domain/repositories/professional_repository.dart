@@ -6,4 +6,5 @@ import 'package:dartz/dartz.dart';
 ///write all local/remote api function signatures here
 abstract class ProfessionalRepository {
   Future<Either<ResponseModel, Failure>> addService(AddServiceModel model);
+  Future<Either<ResponseModel, Failure>> getServices();
 }

@@ -36,8 +36,10 @@ import 'package:beatask_flutter/features/professional/data/datasources/professio
 import 'package:beatask_flutter/features/professional/data/repositories/professional_repositories_impl.dart';
 import 'package:beatask_flutter/features/professional/domain/repositories/professional_repository.dart';
 import 'package:beatask_flutter/features/professional/domain/usecases/add_service_usecase.dart';
+import 'package:beatask_flutter/features/professional/domain/usecases/get_services_usecase.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/add_service_cubit.dart';
+import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/get_services/get_services_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/subscription_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/datasources/stripe_datasource.dart';
@@ -79,6 +81,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+     sl.registerLazySingleton(() => GetServicesUsecase(sl()));
       sl.registerLazySingleton(() => DeleteAccountUsecase(sl()));
     sl.registerLazySingleton(() => DeactivateAccountUsecase(sl()));
   sl.registerLazySingleton(() => AddServiceUsecase(sl()));
@@ -100,6 +103,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+  sl.registerFactory(() => GetServicesCubit(sl()));
   sl.registerFactory(() => DeleteAccountCubit(sl()));
    sl.registerFactory(() => DeactivateAccountCubit(sl()));
   sl.registerFactory(() => AddServiceCubit(sl()));

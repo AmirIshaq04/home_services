@@ -5,13 +5,26 @@ import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
+import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/get_services/get_services_cubit.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
-class ServiceListing extends StatelessWidget {
+class ServiceListing extends StatefulWidget {
   const ServiceListing({super.key});
+
+  @override
+  State<ServiceListing> createState() => _ServiceListingState();
+}
+
+class _ServiceListingState extends State<ServiceListing> {
+  @override
+  void initState() {
+    context.read<GetServicesCubit>().getServices();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

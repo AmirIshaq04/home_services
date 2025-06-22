@@ -16,6 +16,7 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/add_service_cubit.dart';
+import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/get_services/get_services_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/subscription_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/professional_navbar.dart/professional_navbar_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
@@ -55,5 +56,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<ReleasePaymentCubit>(create: (_) => sl()),
     BlocProvider<DeactivateAccountCubit>(create: (_) => sl()),
     BlocProvider<DeleteAccountCubit>(create: (_) => sl()),
+    BlocProvider<GetServicesCubit>(create: (_) => sl()),
   ];
 }
