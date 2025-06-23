@@ -45,11 +45,11 @@ class BookingPaymentScreen extends StatelessWidget {
                     return PaymentBottomSheet(
                       totalFee: "202",
                       onPayTap: () {
-                        Navigator.pop(context); // Close bottom sheet
+                        Navigator.pop(context); 
                         context.read<CreatePaymentIntentCubit>().startStripePayment(
                           amount: "202.00", // amount in cents, for $202.00
-                          userId: "68402b3dfce24cc36309de5f", // replace with actual userId
-                          providerId: "68402277fce24cc36309de4c", // replace with actual providerId
+                          userId: "685906031d26d5bd7157c346", // replace with actual userId
+                          providerId: "685906991d26d5bd7157c34f", // replace with actual providerId
                         );
                       },
                     );

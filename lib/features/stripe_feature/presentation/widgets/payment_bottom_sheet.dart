@@ -1,5 +1,9 @@
+import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/utils/extensions.dart';
+import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:gap/gap.dart';
 
 class PaymentBottomSheet extends StatelessWidget {
   final VoidCallback onPayTap;
@@ -25,26 +29,73 @@ class PaymentBottomSheet extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
+              Text(
                 "Enter Card Details",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: PrimaryColors.lightBlack),
               ),
               const SizedBox(height: 16),
-              CardField(
-                onCardChanged: (card) {},
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  labelText: "Card Details",
+              Container(
+                decoration: BoxDecoration(
+                  color: PrimaryColors.whiteColor,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: PrimaryColors.lightGray,
+                    width: 1.2,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 4,
+                      offset: Offset(0, 2),
+                    ),
+                  ],
+                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Card Details",
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: PrimaryColors.lightBlack),
+                    ),
+                    const Gap(15),
+                    CardField(
+                      onCardChanged: (card) {},
+                      style: const TextStyle(
+                        color: Colors.black,
+                        fontSize: 16,
+                      ),
+                      decoration: InputDecoration(
+                        hintStyle: TextStyle(color: PrimaryColors.lightGray),
+                        border: InputBorder.none,
+                        isCollapsed: true,
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    // CardFormField(
+                    //   onCardChanged: (details) {},
+                    //   style: CardFormStyle(
+                    //     placeholderColor: PrimaryColors.darkGreenColor,
+                    //     textColor: PrimaryColors.lightBlack,
+                    //   ),
+                    //   controller: CardFormEditController(),
+                    // ),
+                  ],
                 ),
               ),
               const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: onPayTap,
-                child: Text(
-                  "Authorize \$$totalFee",
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
+              OrderStatusButton(
+                  onTap: onPayTap,
+                  height: context.height * 0.051,
+                  text: "Pay Now",
+                  buttonColor: PrimaryColors.darkGreenColor)
             ],
           ),
         ),

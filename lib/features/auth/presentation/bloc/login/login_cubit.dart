@@ -38,7 +38,6 @@ class LoginCubit extends Cubit<LoginCubitState> {
         if (response.statusCode == 200) {
           toast(response.message.toString());
           final data = response.data;
-
           if (data != null && data is Map && data['user'] != null) {
             final userModel = UserModel(user: User.fromJson(data['user']));
 
