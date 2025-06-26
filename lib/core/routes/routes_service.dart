@@ -14,7 +14,9 @@ import 'package:beatask_flutter/features/customer/presentation/pages/customer_re
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/booking_payment_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/calendar_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/instant_booking_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/provider_info.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/recurring_booking.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/search_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_success.dart';
@@ -106,6 +108,8 @@ abstract class Routes {
   static const PROFESSIONALNAVBAR = '/professioanalNavbar';
   static const RESETPASSWORDSCREEN = '/resetPasswordScreen';
   static const DELETEACCOUNTPROFESSIONAL = '/deleteAccountProfessional';
+  static const INSTANTBOOKINGSCREEN = '/instantBookingScreen';
+  static const RECURRINGBOOKING = '/recurringBooking';
 }
 
 abstract class RouteServices {
@@ -166,7 +170,9 @@ abstract class RouteServices {
     Routes.WIDHDRAWPAYMENTS: (context) => WidhdrawPayment(),
     Routes.PROFESSIONALNAVBAR: (context) => ProfessionalNavbar(),
     Routes.RESETPASSWORDSCREEN: (context) => ResetPasswordScreen(),
-     Routes.DELETEACCOUNTPROFESSIONAL: (context) => DeleteAccountProfessioanl(),
+    Routes.DELETEACCOUNTPROFESSIONAL: (context) => DeleteAccountProfessioanl(),
+    Routes.INSTANTBOOKINGSCREEN: (context) => InstantBookingScreen(),
+    Routes.RECURRINGBOOKING: (context) => RecurringBooking(),
   };
 
   //  add routing animation here!!

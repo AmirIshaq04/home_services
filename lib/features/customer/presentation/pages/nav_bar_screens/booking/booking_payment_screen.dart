@@ -12,7 +12,7 @@ class BookingPaymentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: PrimaryColors.whiteColor,
+      backgroundColor: PrimaryColors.grayScaffoldColor,
       appBar: CustomAppBar(
         leadingIcon: Icons.chevron_left,
         onTap: () {
@@ -36,25 +36,29 @@ class BookingPaymentScreen extends StatelessWidget {
             serviceFee: "\$200",
             bookingFee: "\$2",
             totalFee: "\$200",
-            onTap: (){
-               showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  backgroundColor: Colors.transparent,
-                  builder: (_) {
-                    return PaymentBottomSheet(
-                      totalFee: "202",
-                      onPayTap: () {
-                        Navigator.pop(context); 
-                        context.read<CreatePaymentIntentCubit>().startStripePayment(
-                          amount: "202.00", // amount in cents, for $202.00
-                          userId: "685906031d26d5bd7157c346", // replace with actual userId
-                          providerId: "685906991d26d5bd7157c34f", // replace with actual providerId
-                        );
-                      },
-                    );
-                  },
-                );
+            onTap: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (_) {
+                  return PaymentBottomSheet(
+                    totalFee: "202",
+                    onPayTap: () {
+                      Navigator.pop(context);
+                      context
+                          .read<CreatePaymentIntentCubit>()
+                          .startStripePayment(
+                            amount: "202.00", // amount in cents, for $202.00
+                            userId:
+                                "685906031d26d5bd7157c346", // replace with actual userId
+                            providerId:
+                                "685906991d26d5bd7157c34f", // replace with actual providerId
+                          );
+                    },
+                  );
+                },
+              );
             },
           ),
         ],

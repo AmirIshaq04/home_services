@@ -43,14 +43,14 @@ class PaymentMethodWidget extends StatelessWidget {
                 onChanged: (value) {},
                 text: "Credit/Debit Card",
               ),
-              const Gap(15),
-              _buildPaymentContainer(
-                context: context,
-                image: Assets.images.userProfile.moneyHand,
-                isSelected: false,
-                onChanged: (value) {},
-                text: "Via Cash",
-              ),
+              // const Gap(15),
+              // _buildPaymentContainer(
+              //   context: context,
+              //   image: Assets.images.userProfile.moneyHand,
+              //   isSelected: false,
+              //   onChanged: (value) {},
+              //   text: "Via Cash",
+              // ),
             ],
           ).padding(
             EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),

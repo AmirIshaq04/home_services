@@ -46,6 +46,8 @@ class PrimaryColors {
   static Color get introductoryText => Color(0xffB8B8B8);
   static Color get paymentWalletTodayEarning => Color(0xffFAFAFA);
   static Color get disconnect => Color(0xff030303);
+  static Color get inActiveSwitchColor => Color(0xFFABABAB);
+   static Color get recurringDropdownText => Color(0xFF313144);
 
   //
   static Color get primary => const Color(0xFFFF0F7B);

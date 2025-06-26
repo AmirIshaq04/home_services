@@ -13,6 +13,7 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/customer/mes
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/get_all_services/get_all_services_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/recurring_booking/recurring_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
@@ -36,7 +37,7 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<UploadDocumentsCubit>(create: (_) => sl()),
     BlocProvider<OrderStatusCubit>(create: (_) => sl()),
     BlocProvider<HomeCubit>(create: (_) => sl()),
-    BlocProvider<CalendarCubit>(create: (_) => sl()),
+    // BlocProvider<CalendarCubit>(create: (_) => sl()),
     BlocProvider<QuoteNavbarCubit>(
       create: (_) => sl(),
     ),
@@ -59,5 +60,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<DeleteAccountCubit>(create: (_) => sl()),
     BlocProvider<GetServicesCubit>(create: (_) => sl()),
     BlocProvider<GetAllServicesCubit>(create: (_) => sl()),
+      BlocProvider<RecurringBookingCubit>(create: (_) => sl()),
   ];
 }

@@ -5,7 +5,6 @@ import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit_state.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/calendar_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/service_details_widget.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
@@ -152,14 +151,16 @@ class ServicesDetailsScreen extends StatelessWidget {
               const Divider(),
               _bookingOption(
                 onTap: () {
-                  navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
+                  navigationService.to(name: Routes.INSTANTBOOKINGSCREEN);
                 },
                 context: context,
                 image: Assets.images.userProfile.flash.path,
                 text: 'Instant Booking',
               ),
               _bookingOption(
-                onTap: () {},
+                onTap: () {
+                    navigationService.to(name: Routes.RECURRINGBOOKING);
+                },
                 context: context,
                 image: Assets.images.userProfile.arrowReset.path,
                 text: 'Recurring Booking',

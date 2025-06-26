@@ -1,6 +1,5 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
-import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:flutter/material.dart';
 
 class ProfileSetupTextfield extends StatelessWidget {
@@ -8,6 +7,9 @@ class ProfileSetupTextfield extends StatelessWidget {
   final String? errorText;
   final Color? backgroundColor;
   final String? hintText;
+  final int? maxLines;
+  final int? minLines;
+  final double? height;
   final TextEditingController controller;
   final bool? readOnly;
   final Function()? onTap;
@@ -19,8 +21,11 @@ class ProfileSetupTextfield extends StatelessWidget {
       this.errorText,
       this.readOnly = false,
       this.suffixIcon,
+      this.maxLines,
+      this.minLines,
       this.onChanged,
       this.textInputType,
+      this.height,
       this.onTap,
       required this.controller,
       this.hintText,
@@ -31,12 +36,14 @@ class ProfileSetupTextfield extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: backgroundColor ?? Colors.transparent,
-      height: context.height * 0.065,
+      // height: height ?? context.height * 0.065,
       child: TextField(
         keyboardType: textInputType,
         onChanged: onChanged,
         controller: controller,
         onTap: onTap,
+        maxLines: maxLines ?? 1,
+        minLines: minLines,
         readOnly: readOnly ?? false,
         style: TextStyle(color: PrimaryColors.darkBlack),
         cursorHeight: 18,

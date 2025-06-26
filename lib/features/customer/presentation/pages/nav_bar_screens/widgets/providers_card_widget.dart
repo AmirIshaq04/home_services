@@ -120,10 +120,6 @@ class ProvidersCardWidget extends StatelessWidget {
                               ),
                               GestureDetector(
                                 onTap: onTap,
-                                // onTap: () {
-                                //   navigationService.to(
-                                //       name: Routes.PROVIDERINFO);
-                                // },
                                 child: Container(
                                   decoration: BoxDecoration(
                                     color: Color.fromARGB(255, 230, 236, 237),
@@ -141,7 +137,7 @@ class ProvidersCardWidget extends StatelessWidget {
                                     ),
                                     child: Text(
                                       viewText,
-                                     // "View",
+                                      // "View",
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleMedium

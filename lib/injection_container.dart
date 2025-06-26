@@ -35,6 +35,7 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/customer/mes
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/get_all_services/get_all_services_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/recurring_booking/recurring_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
 import 'package:beatask_flutter/features/professional/data/datasources/professional_datasource.dart';
@@ -89,7 +90,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
-   sl.registerLazySingleton(() => GetAllServicesUsecase(sl()));
+  sl.registerLazySingleton(() => GetAllServicesUsecase(sl()));
   sl.registerLazySingleton(() => GetServicesUsecase(sl()));
   sl.registerLazySingleton(() => DeleteAccountUsecase(sl()));
   sl.registerLazySingleton(() => DeactivateAccountUsecase(sl()));
@@ -112,7 +113,8 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
-   sl.registerFactory(() => GetAllServicesCubit(sl()));
+  sl.registerFactory(() => RecurringBookingCubit());
+  sl.registerFactory(() => GetAllServicesCubit(sl()));
   sl.registerFactory(() => GetServicesCubit(sl()));
   sl.registerFactory(() => DeleteAccountCubit(sl()));
   sl.registerFactory(() => DeactivateAccountCubit(sl()));
@@ -129,7 +131,7 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => UploadDocumentsCubit(sl()));
   sl.registerFactory(() => OrderStatusCubit());
   sl.registerFactory(() => HomeCubit());
-  sl.registerFactory(() => CalendarCubit());
+  // sl.registerFactory(() => CalendarCubit());
   sl.registerFactory(() => QuoteNavbarCubit());
   sl.registerFactory(() => ProfessionalNavbarCubit());
   sl.registerFactory(() => SubscriptionCubit());

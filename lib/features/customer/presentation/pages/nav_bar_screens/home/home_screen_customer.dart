@@ -107,7 +107,9 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
               descriptionText: "Top Home Services with experienced workers",
               price: "\$98",
               viewText: "View",
-              onTap: () {},
+              onTap: () {
+                navigationService.to(name: Routes.SERVICEDETAILSSCREEN);
+              },
             );
           },
         ),
@@ -130,7 +132,9 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
               providerName: "Andy Omena",
               ratingPoint: "4.6",
               totalRatingCount: "(20)",
-              onTap: () {},
+              onTap: () {
+                navigationService.to(name: Routes.PROVIDERINFO);
+              },
               viewText: "View",
             );
           },
