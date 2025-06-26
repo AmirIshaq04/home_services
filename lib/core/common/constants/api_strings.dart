@@ -17,4 +17,5 @@ abstract class ApiKeys {
   static String get deactiveAccount => "/auth/deactivate-account";
   static String get deleteAccount => "/auth/delete-account";
   static String get getServices => "/services";
+  static String get addYourReview => "/reviews/add";
 }

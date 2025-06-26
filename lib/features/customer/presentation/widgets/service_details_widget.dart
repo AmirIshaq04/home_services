@@ -10,7 +10,29 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class ServiceDetailsWidget extends StatelessWidget {
-  const ServiceDetailsWidget({super.key});
+  final String categoryName;
+  final String serviceName;
+  final String postedTime;
+  final String price;
+  final String availability;
+  final String description;
+  final List<String> skills;
+  final Function() onTap;
+  final String ratingCount;
+  final String reviewsCount;
+
+  const ServiceDetailsWidget(
+      {super.key,
+      required this.categoryName,
+      required this.serviceName,
+      required this.postedTime,
+      required this.price,
+      required this.availability,
+      required this.description,
+        required this.ratingCount,
+      required this.reviewsCount,
+      required this.skills,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +49,8 @@ class ServiceDetailsWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Professional Home Cleaner",
+                  categoryName,
+                  // "Professional Home Cleaner",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 20,
                         color: PrimaryColors.selectPaymentTextColor,
@@ -46,7 +69,8 @@ class ServiceDetailsWidget extends StatelessWidget {
                 OrderStatusButton(
                   outerPadding: EdgeInsets.zero,
                   buttonColor: PrimaryColors.whiteColor,
-                  text: "Cleaning",
+                  text: serviceName,
+                  // "Cleaning",
                   borderColor: PrimaryColors.lightGray,
                   height: context.height * 0.046,
                   textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -59,7 +83,8 @@ class ServiceDetailsWidget extends StatelessWidget {
                 OrderStatusButton(
                   outerPadding: EdgeInsets.zero,
                   buttonColor: PrimaryColors.whiteColor,
-                  text: "1 minutes ago",
+                  text: postedTime,
+                  //"1 minutes ago",
                   textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 12,
                         color: PrimaryColors.selectPaymentTextColor,
@@ -77,7 +102,8 @@ class ServiceDetailsWidget extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      "\$89.99",
+                      price,
+                      //"\$89.99",
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             fontSize: 24,
                             color: PrimaryColors.darkGreenColor,
@@ -91,7 +117,8 @@ class ServiceDetailsWidget extends StatelessWidget {
                       outerPadding: EdgeInsets.zero,
                       buttonColor:
                           PrimaryColors.darkGreenColor.withOpacity(0.2),
-                      text: "Available ",
+                      text: availability,
+                      //"Available ",
                       textStyle:
                           Theme.of(context).textTheme.bodySmall?.copyWith(
                                 fontSize: 12,
@@ -120,11 +147,8 @@ class ServiceDetailsWidget extends StatelessWidget {
             ),
             const Gap(10),
             DescriptionWidget(
-              descriptionText:
-                  "Le Lorem Ipsum est simplement du faux texte les tse employé dans la composion et les es mise en page avant impression. Le Lorem Ipsum tues est lete faux texte standard de l’imprimerie depuis.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam viverra turpis a mi interdum estedictum at ut est. Etiam pulvinar, esorci et dignissim ultrices, mauris felis varius ipsum, at convallis felis estturpis lorem id nunc. Nulla tempus sodales arcu, sodales este geste enim tempor ai. Nam viverra esturna eu metus venenatis pellentesque. Aliquam bibendum, risus ac varius accumsan, nisi leo tincidunt leo, dessit amet consequat odio eros ut nisi. Suspendisse porta est justo at convallis tempus.",
-              skillsTextOne: "Plumber",
-              skillsTextTwo: "Cleaning",
-              skillsTextThree: "Fixing",
+              descriptionText: description,
+              skills: skills,
             ),
             const Gap(15),
             Container(
@@ -135,39 +159,48 @@ class ServiceDetailsWidget extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  RatingWidget(),
+                  RatingWidget(
+                    onTap: onTap,
+                    ratingCount: ratingCount,
+                    reviewsCount: reviewsCount,
+                  ),
                   const Gap(15),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20.0, vertical: 0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: AppBorderRadius.BORDER_RADIUS_22,
-                        border: Border.all(
-                          color: PrimaryColors.lightGray,
+                  GestureDetector(
+                    onTap: onTap,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0, vertical: 0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: AppBorderRadius.BORDER_RADIUS_22,
+                          border: Border.all(
+                            color: PrimaryColors.lightGray,
+                          ),
                         ),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            "See All Reviews",
-                            style:
-                                Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      fontSize: 14,
-                                      color: PrimaryColors.lightBlack,
-                                    ),
-                          ),
-                          const Gap(5),
-                          ImageView(
-                            Assets.images.userProfile.open,
-                            color: PrimaryColors.favoriteColor,
-                            height: context.height * 0.02,
-                          ),
-                        ],
-                      ).padding(
-                        EdgeInsets.symmetric(horizontal: 0, vertical: 5.0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "See All Reviews",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                    fontSize: 14,
+                                    color: PrimaryColors.lightBlack,
+                                  ),
+                            ),
+                            const Gap(5),
+                            ImageView(
+                              Assets.images.userProfile.open,
+                              color: PrimaryColors.favoriteColor,
+                              height: context.height * 0.02,
+                            ),
+                          ],
+                        ).padding(
+                          EdgeInsets.symmetric(horizontal: 0, vertical: 5.0),
+                        ),
                       ),
                     ),
                   )

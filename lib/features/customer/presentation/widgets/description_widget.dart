@@ -7,16 +7,13 @@ import 'package:gap/gap.dart';
 
 class DescriptionWidget extends StatelessWidget {
   final String descriptionText;
+  final List<String> skills;
 
-  const DescriptionWidget(
-      {super.key,
-      required this.descriptionText,
-      required this.skillsTextOne,
-      required this.skillsTextTwo,
-      required this.skillsTextThree});
-  final String skillsTextOne;
-  final String skillsTextTwo;
-  final String skillsTextThree;
+  const DescriptionWidget({
+    super.key,
+    required this.descriptionText,
+    required this.skills,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -61,12 +58,14 @@ class DescriptionWidget extends StatelessWidget {
                 ),
           ),
           const Gap(10),
-          Row(
-            children: [
-              OrderStatusButton(
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: skills.map((skill) {
+              return OrderStatusButton(
                 outerPadding: EdgeInsets.zero,
                 buttonColor: PrimaryColors.documentscontainerColor,
-                text: skillsTextOne,
+                text: skill,
                 textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontSize: 12,
                       color: PrimaryColors.selectPaymentTextColor,
@@ -74,34 +73,8 @@ class DescriptionWidget extends StatelessWidget {
                 borderColor: PrimaryColors.lightGray,
                 height: context.height * 0.048,
                 padding: EdgeInsets.symmetric(horizontal: 11.0, vertical: 0),
-              ),
-              const Gap(10),
-              OrderStatusButton(
-                outerPadding: EdgeInsets.zero,
-                buttonColor: PrimaryColors.documentscontainerColor,
-                text: skillsTextTwo,
-                textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontSize: 12,
-                      color: PrimaryColors.selectPaymentTextColor,
-                    ),
-                borderColor: PrimaryColors.lightGray,
-                height: context.height * 0.048,
-                padding: EdgeInsets.symmetric(horizontal: 11.0, vertical: 0),
-              ),
-              const Gap(10),
-              OrderStatusButton(
-                outerPadding: EdgeInsets.zero,
-                buttonColor: PrimaryColors.documentscontainerColor,
-                text: skillsTextThree,
-                textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontSize: 12,
-                      color: PrimaryColors.selectPaymentTextColor,
-                    ),
-                borderColor: PrimaryColors.lightGray,
-                height: context.height * 0.048,
-                padding: EdgeInsets.symmetric(horizontal: 11.0, vertical: 0),
-              ),
-            ],
+              );
+            }).toList(),
           ),
         ],
       ).padding(

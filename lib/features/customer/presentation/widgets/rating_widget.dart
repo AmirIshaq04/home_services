@@ -6,7 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class RatingWidget extends StatelessWidget {
-  const RatingWidget({super.key});
+  final Function() onTap;
+  final String ratingCount;
+  final String reviewsCount;
+  const RatingWidget(
+      {super.key,
+      required this.onTap,
+      required this.ratingCount,
+      required this.reviewsCount});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +24,7 @@ class RatingWidget extends StatelessWidget {
             Column(
               children: [
                 Text(
-                  "4.6",
+                  ratingCount,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 32,
                         color: PrimaryColors.rattingColor,
@@ -32,7 +39,7 @@ class RatingWidget extends StatelessWidget {
                   maxRating: 5,
                 ),
                 Text(
-                  "(201)",
+                  reviewsCount,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 16,
                         color: PrimaryColors.rattingColor,

@@ -5,12 +5,36 @@ import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
+import 'package:beatask_flutter/features/customer/data/models/add_review_service_model.dart';
 import 'package:dio/dio.dart';
 
 ///signature of all api events here
- class CustomerDatasource {
+class CustomerDatasource {
   final BaseHttp _baseHttp;
   CustomerDatasource(this._baseHttp);
+
+  Future<ResponseModel> addServiceReview(AddReviewServiceModel model) async {
+    try {
+      final response = await _baseHttp.post(
+        endPointURL: ApiKeys.addYourReview,
+        addToCache: false,
+        data: model.toJson(),
+      );
+      final decodedReponse =
+          response is String ? json.decode(response) : response;
+      final dioResponse = _baseHttp.lastResponse;
+      kLog("status Code${dioResponse?.statusCode}");
+      kLog("Api response$response");
+      return ResponseModel(
+        data: dioResponse?.data,
+        statusCode: dioResponse?.statusCode,
+        message: decodedReponse['message'],
+        error: decodedReponse['error'],
+      );
+    } on DioException catch (e) {
+      throw ServerException(e.toString());
+    }
+  }
 
   Future<ResponseModel> getServices() async {
     try {

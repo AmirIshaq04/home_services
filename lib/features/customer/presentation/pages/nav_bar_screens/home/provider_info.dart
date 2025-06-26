@@ -218,9 +218,7 @@ class ProviderInfo extends StatelessWidget {
                       DescriptionWidget(
                         descriptionText:
                             "Le Lorem Ipsum est simplement du faux texte les tse employé dans la composion et les es mise en page avant impression. Le Lorem Ipsum tues est lete faux texte standard de l’imprimerie depuis.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam viverra turpis a mi interdum estedictum at ut est. Etiam pulvinar, esorci et dignissim ultrices, mauris felis varius ipsum, at convallis felis estturpis lorem id nunc. Nulla tempus sodales arcu, sodales este geste enim tempor ai. Nam viverra esturna eu metus venenatis pellentesque. Aliquam bibendum, risus ac varius accumsan, nisi leo tincidunt leo, dessit amet consequat odio eros ut nisi. Suspendisse porta est justo at convallis tempus.",
-                        skillsTextOne: "Plumber",
-                        skillsTextTwo: "Cleaning",
-                        skillsTextThree: "Fixing",
+                        skills: ["Cleaning"],
                       )
                     else if (state.type == SelectedButton.reviews)
                       _reviewsWidget(context),
@@ -245,7 +243,11 @@ class ProviderInfo extends StatelessWidget {
       ),
       child: Column(
         children: [
-          RatingWidget(),
+          RatingWidget(
+            ratingCount: "4.5",
+            reviewsCount: "(201)",
+            onTap: () {},
+          ),
           ReviewsWidget(),
           ReviewsWidget(),
           ReviewsWidget(),

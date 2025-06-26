@@ -19,7 +19,7 @@ class ServicesDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: PrimaryColors.whiteColor,
+      backgroundColor: PrimaryColors.grayScaffoldColor,
       appBar: CustomAppBar(
         leadingIcon: Icons.chevron_left,
         onTap: () {
@@ -40,7 +40,21 @@ class ServicesDetailsScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            ServiceDetailsWidget(),
+            ServiceDetailsWidget(
+              ratingCount: "4.5",
+              reviewsCount: "(201)",
+              categoryName: "Professional Home Cleaner",
+              serviceName: "Cleaning",
+              availability: "Available",
+              description:
+                  "Lorem Ispem.................................................",
+              postedTime: "Momemt ago",
+              onTap: () {
+                navigationService.to(name: Routes.SEEALLREVIEWS);
+              },
+              price: "\$8",
+              skills: ["Cleaning"],
+            ),
           ],
         ),
       ),
@@ -159,7 +173,7 @@ class ServicesDetailsScreen extends StatelessWidget {
               ),
               _bookingOption(
                 onTap: () {
-                    navigationService.to(name: Routes.RECURRINGBOOKING);
+                  navigationService.to(name: Routes.RECURRINGBOOKING);
                 },
                 context: context,
                 image: Assets.images.userProfile.arrowReset.path,

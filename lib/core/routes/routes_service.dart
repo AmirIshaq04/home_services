@@ -18,6 +18,7 @@ import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_scr
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/provider_info.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/recurring_booking.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/search_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/see_all_reviews_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_success.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/serach_results_screen.dart';
@@ -110,6 +111,7 @@ abstract class Routes {
   static const DELETEACCOUNTPROFESSIONAL = '/deleteAccountProfessional';
   static const INSTANTBOOKINGSCREEN = '/instantBookingScreen';
   static const RECURRINGBOOKING = '/recurringBooking';
+  static const SEEALLREVIEWS = '/seeAllReviews';
 }
 
 abstract class RouteServices {
@@ -173,6 +175,7 @@ abstract class RouteServices {
     Routes.DELETEACCOUNTPROFESSIONAL: (context) => DeleteAccountProfessioanl(),
     Routes.INSTANTBOOKINGSCREEN: (context) => InstantBookingScreen(),
     Routes.RECURRINGBOOKING: (context) => RecurringBooking(),
+    Routes.SEEALLREVIEWS: (context) => SeeAllReviewsScreen(),
   };
 
   //  add routing animation here!!
