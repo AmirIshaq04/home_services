@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
@@ -19,8 +21,9 @@ class GoogleLoginCubit extends Cubit<GoogleLoginState> {
     try {
       final GoogleSignIn googleSignIn = GoogleSignIn(
         scopes: ['email', 'profile'],
-        serverClientId:
-            '767341783243-204ot0hh2184i6gt6mfmksn0j0itb9nh.apps.googleusercontent.com',
+        serverClientId: Platform.isAndroid
+            ? '767341783243-204ot0hh2184i6gt6mfmksn0j0itb9nh.apps.googleusercontent.com'
+            : '79045654913-91s9d3l2sb88ps0b0b7gfoj1ea0j4cf5.apps.googleusercontent.com',
       );
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
 
