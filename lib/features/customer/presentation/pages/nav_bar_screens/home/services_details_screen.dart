@@ -2,9 +2,12 @@ import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
+import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit_state.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_service/add_ratings_service_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_service/add_ratings_service_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/service_details_widget.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
@@ -12,6 +15,7 @@ import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
 class ServicesDetailsScreen extends StatelessWidget {
   const ServicesDetailsScreen({super.key});
@@ -41,6 +45,11 @@ class ServicesDetailsScreen extends StatelessWidget {
         child: Column(
           children: [
             ServiceDetailsWidget(
+              onTapRating: () {
+                final userId = "685906031d26d5bd7157c346";
+                final serviceId = "684fc57e18570a5c20a31e4c";
+                showRatingSheet(context, userId, serviceId);
+              },
               ratingCount: "4.5",
               reviewsCount: "(201)",
               categoryName: "Professional Home Cleaner",
@@ -125,6 +134,81 @@ class ServicesDetailsScreen extends StatelessWidget {
           );
         }),
       ),
+    );
+  }
+
+  void showRatingSheet(BuildContext context, String userId, String serviceId) {
+    double currentRating = 0.0;
+    showDialog(
+      context: context,
+      builder: (context) {
+        return BlocBuilder<AddRatingsServiceCubit, AddRatingsServiceState>(
+          builder: (context, state) {
+            return AlertDialog(
+              backgroundColor: PrimaryColors.whiteColor,
+              title: Text(
+                "Rate This Service",
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: PrimaryColors.fullBlack,
+                    ),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  RatingBar.builder(
+                    initialRating: 0,
+                    minRating: 1,
+                    unratedColor: PrimaryColors.lightGray,
+                    direction: Axis.horizontal,
+                    allowHalfRating: true,
+                    itemCount: 5,
+                    itemBuilder: (context, index) {
+                      return Icon(
+                        Icons.star,
+                        color: PrimaryColors.starColor,
+                      );
+                    },
+                    onRatingUpdate: (value) {
+                      currentRating = value;
+                    },
+                  ),
+                  const Gap(25),
+                  OrderStatusButton(
+                      height: context.height * 0.050,
+                      onTap: () {
+                        if (currentRating == 0) {
+                          toast("Please give at least one star");
+                          return;
+                        }
+                        context
+                            .read<AddRatingsServiceCubit>()
+                            .addRatingsService(
+                                userId: userId,
+                                serviceId: serviceId,
+                                ratings: currentRating);
+                        Navigator.pop(context);
+                      },
+                      text: "Rate",
+                      textStyle:
+                          Theme.of(context).textTheme.titleMedium?.copyWith(
+                                color: PrimaryColors.whiteColor,
+                              ),
+                      buttonColor: PrimaryColors.darkGreenColor)
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(
+                    "Cancel",
+                    style: TextStyle(color: Colors.black54),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 

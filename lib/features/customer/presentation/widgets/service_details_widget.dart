@@ -18,21 +18,24 @@ class ServiceDetailsWidget extends StatelessWidget {
   final String description;
   final List<String> skills;
   final Function() onTap;
+  final Function() onTapRating;
   final String ratingCount;
   final String reviewsCount;
 
-  const ServiceDetailsWidget(
-      {super.key,
-      required this.categoryName,
-      required this.serviceName,
-      required this.postedTime,
-      required this.price,
-      required this.availability,
-      required this.description,
-        required this.ratingCount,
-      required this.reviewsCount,
-      required this.skills,
-      required this.onTap});
+  const ServiceDetailsWidget({
+    super.key,
+    required this.categoryName,
+    required this.serviceName,
+    required this.postedTime,
+    required this.price,
+    required this.availability,
+    required this.description,
+    required this.ratingCount,
+    required this.reviewsCount,
+    required this.skills,
+    required this.onTap,
+    required this.onTapRating,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +53,6 @@ class ServiceDetailsWidget extends StatelessWidget {
               children: [
                 Text(
                   categoryName,
-                  // "Professional Home Cleaner",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 20,
                         color: PrimaryColors.selectPaymentTextColor,
@@ -70,7 +72,6 @@ class ServiceDetailsWidget extends StatelessWidget {
                   outerPadding: EdgeInsets.zero,
                   buttonColor: PrimaryColors.whiteColor,
                   text: serviceName,
-                  // "Cleaning",
                   borderColor: PrimaryColors.lightGray,
                   height: context.height * 0.046,
                   textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -84,7 +85,6 @@ class ServiceDetailsWidget extends StatelessWidget {
                   outerPadding: EdgeInsets.zero,
                   buttonColor: PrimaryColors.whiteColor,
                   text: postedTime,
-                  //"1 minutes ago",
                   textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 12,
                         color: PrimaryColors.selectPaymentTextColor,
@@ -103,7 +103,6 @@ class ServiceDetailsWidget extends StatelessWidget {
                   children: [
                     Text(
                       price,
-                      //"\$89.99",
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             fontSize: 24,
                             color: PrimaryColors.darkGreenColor,
@@ -118,7 +117,6 @@ class ServiceDetailsWidget extends StatelessWidget {
                       buttonColor:
                           PrimaryColors.darkGreenColor.withOpacity(0.2),
                       text: availability,
-                      //"Available ",
                       textStyle:
                           Theme.of(context).textTheme.bodySmall?.copyWith(
                                 fontSize: 12,
@@ -164,6 +162,56 @@ class ServiceDetailsWidget extends StatelessWidget {
                     ratingCount: ratingCount,
                     reviewsCount: reviewsCount,
                   ),
+                  const Gap(30),
+                  GestureDetector(
+                    onTap: onTapRating,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0, vertical: 0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: AppBorderRadius.BORDER_RADIUS_22,
+                          border: Border.all(
+                            color: PrimaryColors.lightGray,
+                          ),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Rate this service",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                    fontSize: 14,
+                                    color: PrimaryColors.lightBlack,
+                                  ),
+                            ),
+                            const Gap(5),
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.star,
+                                  size: 15,
+                                  color: PrimaryColors.starColor,
+                                ),
+                                const Gap(5),
+                                Icon(
+                                  Icons.star,
+                                  size: 15,
+                                  color: PrimaryColors.starColor,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ).padding(
+                          EdgeInsets.symmetric(horizontal: 0, vertical: 5.0),
+                        ),
+                      ),
+                    ),
+                  ),
                   const Gap(15),
                   GestureDetector(
                     onTap: onTap,
@@ -203,7 +251,7 @@ class ServiceDetailsWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-                  )
+                  ),
                 ],
               ).padding(
                 EdgeInsets.symmetric(horizontal: 0, vertical: 20.0),
