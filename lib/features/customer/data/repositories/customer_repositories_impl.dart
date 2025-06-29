@@ -10,6 +10,17 @@ class CustomerRepositoriesImpl extends CustomerRepository {
   final CustomerDatasource _customerDatasource;
   CustomerRepositoriesImpl(this._customerDatasource);
 
+   @override
+  Future<Either<ResponseModel, Failure>> getReviewsService(
+      String serviceId) async {
+    try {
+      final response = await _customerDatasource.geReviewsService(serviceId);
+      return Left(response);
+    } on ServerException catch (e) {
+      return right(ServerFailure(e.toString()));
+    }
+  }
+
   @override
   Future<Either<ResponseModel, Failure>> addServiceReview(
       AddReviewServiceModel model) async {
@@ -30,4 +41,7 @@ class CustomerRepositoriesImpl extends CustomerRepository {
       return right(ServerFailure(e.toString()));
     }
   }
+
+  //
+ 
 }

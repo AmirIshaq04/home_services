@@ -1,9 +1,10 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
-import 'package:beatask_flutter/features/customer/data/models/add_review_service_model.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/add_review_service_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/add_review_service_state.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/get_reviews_service_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/get_reviews_service_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/widgets/see_all_reviews_widget.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
@@ -11,12 +12,26 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-
 import '../../../../../../core/common/theme/primary_colors.dart';
 
-class SeeAllReviewsScreen extends StatelessWidget {
-  SeeAllReviewsScreen({super.key});
+class SeeAllReviewsScreen extends StatefulWidget {
+  const SeeAllReviewsScreen({super.key});
+
+  @override
+  State<SeeAllReviewsScreen> createState() => _SeeAllReviewsScreenState();
+}
+
+class _SeeAllReviewsScreenState extends State<SeeAllReviewsScreen> {
   final TextEditingController reviewController = TextEditingController();
+  @override
+  void initState() {
+    context.read<GetReviewsServiceCubit>().getServiceReview(
+          serviceId: "684fc57e18570a5c20a31e4c",
+          showLoader: true,
+        );
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,80 +54,96 @@ class SeeAllReviewsScreen extends StatelessWidget {
               color: Color(0xff181818),
             ),
       ),
-      body: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-            child: ClipRRect(
-              borderRadius: AppBorderRadius.BORDER_RADIUS_12,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: PrimaryColors.whiteColor,
-                  borderRadius: AppBorderRadius.BORDER_RADIUS_12,
-                  border: Border.all(
-                    color: PrimaryColors.lightGray,
-                  ),
-                ),
-                child: ListView.builder(
-                  padding: EdgeInsets.only(
-                    bottom: 15.0,
-                  ),
-                  itemCount: 10,
-                  itemBuilder: (context, index) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10.0),
-                          child: SeeAllReviewsWidget(
-                            profileTitle: "Ronnie Jason",
-                            providerName: "Beaverise User",
-                            postedTime: "1 month ago",
-                            ratingCount: "4.5",
-                            review:
-                                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sit amet turpis nec ante consequat consectetur. Praesent varius consequat metus ut vehicula. Sed dignissim fringilla ligula, auctor imperdiet risus tristique id.",
-                          ),
-                        ),
-                        const Gap(20),
-                        Divider(
-                          thickness: 2,
-                          color: PrimaryColors.descriptionDivider,
-                        ).padding(
-                          EdgeInsets.only(left: 20.0, right: 20.0),
-                        ),
-                        const Gap(20),
-                      ],
-                    ).padding(
-                      const EdgeInsets.symmetric(horizontal: 10.0),
-                    );
-                  },
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: 10,
-            left: 15,
-            right: 15,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15.0),
-              child: OrderStatusButton(
-                onTap: () {
-                  showReviewsDialogue(context);
-                },
-                height: context.height * 0.061,
-                isReviewButton: true,
-                text: "Write Review",
-                textStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontSize: 14,
-                      color: PrimaryColors.darkGreenColor,
+      body: BlocConsumer<GetReviewsServiceCubit, GetReviewsServiceState>(
+        listener: (context, state) {
+          if (state is GetReviewServicFailure) {
+            toast(state.error);
+          }
+        },
+        builder: (context, state) {
+          if (state is GetReviewServicLoading) {
+            return Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+          if (state is GetReviewServicFailure) {
+            toast(state.error);
+          }
+          if (state is GetReviewServiceSuccess) {
+            final reviews = state.reviews;
+
+            return Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                  child: ClipRRect(
+                    borderRadius: AppBorderRadius.BORDER_RADIUS_12,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: PrimaryColors.whiteColor,
+                        borderRadius: AppBorderRadius.BORDER_RADIUS_12,
+                        border: Border.all(color: PrimaryColors.lightGray),
+                      ),
+                      child: ListView.builder(
+                        padding: const EdgeInsets.only(bottom: 15.0),
+                        itemCount: reviews.length,
+                        itemBuilder: (context, index) {
+                          final review = reviews[index];
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10.0),
+                                child: SeeAllReviewsWidget(
+                                  profileTitle: "Ronnie Jason",
+                                  providerName: "Beaverise User",
+                                  postedTime: review.createdAt.timeAgo(),
+                                  ratingCount: "4.5",
+                                  review: review.review,
+                                ),
+                              ),
+                              const Gap(20),
+                              Divider(
+                                thickness: 2,
+                                color: PrimaryColors.descriptionDivider,
+                              ).padding(
+                                  const EdgeInsets.symmetric(horizontal: 20)),
+                              const Gap(20),
+                            ],
+                          ).padding(const EdgeInsets.symmetric(horizontal: 10));
+                        },
+                      ),
                     ),
-                buttonColor: PrimaryColors.whiteColor,
-                borderColor: PrimaryColors.lightGray,
-              ),
-            ),
-          ),
-        ],
+                  ),
+                ),
+                Positioned(
+                  bottom: 10,
+                  left: 15,
+                  right: 15,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                    child: OrderStatusButton(
+                      onTap: () => showReviewsDialogue(context),
+                      height: context.height * 0.061,
+                      isReviewButton: true,
+                      text: "Write Review",
+                      textStyle:
+                          Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontSize: 14,
+                                color: PrimaryColors.darkGreenColor,
+                              ),
+                      buttonColor: PrimaryColors.whiteColor,
+                      borderColor: PrimaryColors.lightGray,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          }
+
+          return const SizedBox.shrink(); // Default fallback
+        },
       ),
     );
   }
@@ -129,6 +160,9 @@ class SeeAllReviewsScreen extends StatelessWidget {
               reviewController.clear();
               toast("Thanks for the review");
               Navigator.pop(context);
+              context.read<GetReviewsServiceCubit>().getServiceReview(
+                    serviceId: "684fc57e18570a5c20a31e4c",
+                  );
             }
           },
           builder: (context, state) {
@@ -151,6 +185,7 @@ class SeeAllReviewsScreen extends StatelessWidget {
                 cursorColor: PrimaryColors.lightGray,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: PrimaryColors.fullBlack,
+                      fontSize: 15,
                     ),
                 maxLines: 4,
                 decoration: InputDecoration(
@@ -159,6 +194,7 @@ class SeeAllReviewsScreen extends StatelessWidget {
                   hintText: "Enter your review here...",
                   hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: PrimaryColors.lightBlack,
+                        fontSize: 15,
                       ),
                   border: OutlineInputBorder(
                     borderRadius: AppBorderRadius.BORDER_RADIUS_12,
@@ -199,6 +235,12 @@ class SeeAllReviewsScreen extends StatelessWidget {
                                 userId: userId,
                                 serviceId: serviceId,
                                 review: review,
+                              );
+                          context
+                              .read<GetReviewsServiceCubit>()
+                              .getServiceReview(
+                                serviceId: "684fc57e18570a5c20a31e4c",
+                                showLoader: false,
                               );
                         },
                         text: "Send",

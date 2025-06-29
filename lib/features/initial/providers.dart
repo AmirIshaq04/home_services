@@ -15,6 +15,7 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/recurring_booking/recurring_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/add_review_service_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/get_reviews_service_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
@@ -63,5 +64,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<GetAllServicesCubit>(create: (_) => sl()),
     BlocProvider<RecurringBookingCubit>(create: (_) => sl()),
     BlocProvider<AddReviewServiceCubit>(create: (_) => sl()),
+    BlocProvider<GetReviewsServiceCubit>(create: (_) => sl()),
   ];
 }

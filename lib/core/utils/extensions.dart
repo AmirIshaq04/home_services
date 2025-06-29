@@ -144,6 +144,7 @@ extension MediaQueryExtensions on BuildContext {
   User? get user =>
       UserModel.fromJson(StorageService.getValue(StorageKeys.user)).user;
 }
+
 extension ChatDateFormatter on DateTime {
   String formatChatDate() {
     final now = DateTime.now();
@@ -154,8 +155,8 @@ extension ChatDateFormatter on DateTime {
         localTime.month == now.month &&
         localTime.year == now.year) {
       return 'Today';
-    } else if (localTime
-        .isAfter(DateTime(now.year, now.month, now.day).add(const Duration(days: 1)))) {
+    } else if (localTime.isAfter(
+        DateTime(now.year, now.month, now.day).add(const Duration(days: 1)))) {
       return 'Tomorrow';
     } else if (difference == 1) {
       return 'Yesterday';
@@ -170,3 +171,14 @@ extension ChatDateFormatter on DateTime {
     return DateFormat('HH:mm').format(toLocal()); // 24-hour format
   }
 }
+
+extension TimeAgoExtension on DateTime {
+  String timeAgo() {
+    final diff = DateTime.now().difference(this);
+    if (diff.inDays >= 1) return '${diff.inDays} days ago';
+    if (diff.inHours >= 1) return '${diff.inHours} hours ago';
+    if (diff.inMinutes >= 1) return '${diff.inMinutes} minutes ago';
+    return 'Just now';
+  }
+}
+

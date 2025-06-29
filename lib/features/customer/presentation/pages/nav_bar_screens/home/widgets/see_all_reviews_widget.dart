@@ -3,7 +3,6 @@ import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:custom_rating_bar/custom_rating_bar.dart';
-import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -41,7 +40,6 @@ class SeeAllReviewsWidget extends StatelessWidget {
                   children: [
                     Text(
                       providerName,
-                      //"Ronnie Jason",
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontSize: 16,
                             color: PrimaryColors.charcoalGray,
@@ -49,7 +47,6 @@ class SeeAllReviewsWidget extends StatelessWidget {
                     ),
                     Text(
                       profileTitle,
-                      // "Beaverise User",
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontSize: 12,
                             color: PrimaryColors.reviewsJobTitle,
@@ -87,8 +84,6 @@ class SeeAllReviewsWidget extends StatelessWidget {
                 const Gap(5),
                 Text(
                   ratingCount,
-
-                  // "4.5",
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontSize: 12,
                         color: PrimaryColors.selectPaymentTextColor,
@@ -100,7 +95,6 @@ class SeeAllReviewsWidget extends StatelessWidget {
               children: [
                 Text(
                   postedTime,
-                  //  "1 month ago",
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: 12,
                         color: PrimaryColors.selectPaymentTextColor,
@@ -111,16 +105,19 @@ class SeeAllReviewsWidget extends StatelessWidget {
           ],
         ),
         const Gap(10),
-        Text(
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
-          review,
-          //"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sit amet turpis nec ante consequat consectetur. Praesent varius consequat metus ut vehicula. Sed dignissim fringilla ligula, auctor imperdiet risus tristique id.",
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontSize: 12,
-                fontWeight: FontWeight.w300,
-                color: PrimaryColors.selectPaymentTextColor,
-              ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            textAlign: TextAlign.left,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            review,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w300,
+                  color: PrimaryColors.selectPaymentTextColor,
+                ),
+          ),
         ),
       ],
     ).padding(
