@@ -27,7 +27,7 @@ class GetReviewsServiceCubit extends Cubit<GetReviewsServiceState> {
             reviews: data,
           ));
         } else {
-          emit(GetReviewServicFailure(error: "Failed to Add review"));
+          emit(GetReviewServicFailure(error: "Failed to get review"));
         }
       }, (err) {
         emit(GetReviewServicFailure(error: err.message));

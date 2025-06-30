@@ -125,8 +125,10 @@ class NewService extends StatelessWidget {
                     msg: "Discounted price must be less than original price");
                 return;
               }
-
+              final userId = "685906031d26d5bd7157c346";
               cubit.addNewService(
+                userId: userId,
+                isAvailable: addServiceState.isAvailable,
                 pricingType: "hourly",
                 serviceName: serviceName,
                 experience: experienceVal,
@@ -203,12 +205,42 @@ class NewService extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "New Service",
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: PrimaryColors.selectPaymentTextColor,
-                    fontSize: 20,
-                  ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "New Service",
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: PrimaryColors.selectPaymentTextColor,
+                        fontSize: 20,
+                      ),
+                ),
+                Row(
+                  children: [
+                    Text(
+                      formState.isAvailable ? "Available" : "Not Available",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: formState.isAvailable
+                                ? PrimaryColors.darkGreenColor
+                                : PrimaryColors.paymentFeeColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                    ),
+                    const SizedBox(width: 8),
+                    Transform.scale(
+                      scale: 0.7,
+                      child: Switch(
+                        value: formState.isAvailable,
+                        onChanged: cubit.availability,
+                        activeTrackColor: PrimaryColors.darkGreenColor,
+                        activeColor: PrimaryColors.whiteColor,
+                        inactiveTrackColor: PrimaryColors.lightGray,
+                        inactiveThumbColor: PrimaryColors.whiteColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
             const Gap(20),
             Text(

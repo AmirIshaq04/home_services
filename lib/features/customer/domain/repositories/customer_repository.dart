@@ -9,6 +9,7 @@ abstract class CustomerRepository {
   Future<Either<ResponseModel, Failure>> addServiceReview(
       AddReviewServiceModel model);
   Future<Either<ResponseModel, Failure>> getServices();
+  Future<Either<ResponseModel, Failure>> getRatingsService(String serviceId);
   Future<Either<ResponseModel, Failure>> getReviewsService(String serviceId);
   Future<Either<ResponseModel, Failure>> addServicesRatings(
       AddRatingsServiceModel model);

@@ -13,7 +13,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
 
   AddServiceCubit(
     this._usecase,
-  ) : super(AddServiceInitial()){
+  ) : super(AddServiceInitial()) {
     selectedCategory("Home Improvement");
   }
   File? _serviceImage;
@@ -143,14 +143,29 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     ],
   };
 
-//
+  void availability(bool value) {
+    final current = state;
+    if (current is AddServiceFormState) {
+      emit(current.copyWith(
+        isAvailable: value,
+      ));
+    } else if (current is AddServiceSuccess) {
+      emit(current.copyWith(isAvailable: value));
+    }
+  }
 
   void selectedCategory(String category) {
     final skills = categorySkillsMap[category] ?? [];
+    final current = state;
+    bool isAvailable = true;
+    if (current is AddServiceFormState) {
+      isAvailable = current.isAvailable;
+    }
     emit(AddServiceFormState(
       selectedCategory: category,
       skillOptions: skills,
       selectedSkill: null,
+      isAvailable: isAvailable,
     ));
   }
 
@@ -167,14 +182,16 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     _certificate = certificate;
   }
 
-  bool prepareServiceData({
-    required String serviceName,
-    required String pricingType,
-    required int experience,
-    required double pricing,
-    required double discountedPrice,
-    required String description,
-  }) {
+  bool prepareServiceData(
+      {required String userId,
+      required String serviceName,
+      required String pricingType,
+      required int experience,
+      required double pricing,
+      required double discountedPrice,
+      required String description,
+      required bool isAvailable,
+      re}) {
     final current = state;
     if (current is AddServiceFormState) {
       if (current.selectedCategory == null || current.selectedSkill == null) {
@@ -192,6 +209,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     emit(AddserviceFailure(message: "Invalid form state"));
     return false;
   }
+
   //
   Future<void> addNewService({
     required String serviceName,
@@ -200,10 +218,14 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     required double pricing,
     required double discountedPrice,
     required String description,
+    required bool isAvailable,
+    required String userId,
   }) async {
     final progress = ProgressHUD.of(navigationService.context);
     if (!prepareServiceData(
+      userId: userId,
       pricingType: pricingType,
+      isAvailable: isAvailable,
       serviceName: serviceName,
       experience: experience,
       pricing: pricing,
@@ -214,6 +236,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     }
     final formState = state as AddServiceFormState;
     final model = AddServiceModel(
+      userId: userId,
       pricingType: pricingType,
       serviceName: serviceName,
       serviceCategory: formState.selectedCategory!,
@@ -224,6 +247,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       description: description,
       serviceImage: _serviceImage!,
       certificate: _certificate!,
+      isAvailable: isAvailable,
     );
     try {
       FocusManager.instance.primaryFocus?.unfocus();
@@ -234,7 +258,9 @@ class AddServiceCubit extends Cubit<AddServiceState> {
         progress?.dismiss();
         if (response.statusCode == 201 && isSuccess) {
           emit(AddServiceSuccess(
+            userId: userId,
             pricingType: pricingType,
+            isAvailable: isAvailable,
             serviceName: model.serviceName,
             serviceCategory: model.serviceCategory,
             relevantSkills: model.relevantSkills,

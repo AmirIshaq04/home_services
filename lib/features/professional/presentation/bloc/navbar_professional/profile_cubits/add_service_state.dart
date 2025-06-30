@@ -13,6 +13,8 @@ class AddServiceLoading extends AddServiceState {}
 
 class AddServiceSuccess extends AddServiceState {
   final String serviceName;
+  final String userId;
+  final bool isAvailable;
   final String pricingType;
   final String serviceCategory;
   final List<String> relevantSkills;
@@ -26,7 +28,9 @@ class AddServiceSuccess extends AddServiceState {
   AddServiceSuccess(
       {required this.pricingType,
       required this.serviceName,
+      required this.userId,
       required this.serviceCategory,
+      this.isAvailable = true,
       required this.relevantSkills,
       required this.experience,
       required this.pricing,
@@ -37,6 +41,8 @@ class AddServiceSuccess extends AddServiceState {
 
   AddServiceSuccess copyWith({
     String? serviceName,
+    String? userId,
+    bool? isAvailable,
     String? pricingType,
     String? serviceCategory,
     List<String>? relevantSkills,
@@ -48,6 +54,8 @@ class AddServiceSuccess extends AddServiceState {
     File? certificate,
   }) {
     return AddServiceSuccess(
+      userId: userId ?? this.userId,
+      isAvailable: isAvailable ?? this.isAvailable,
       pricingType: pricingType ?? this.pricingType,
       serviceName: serviceName ?? this.serviceName,
       serviceCategory: serviceCategory ?? this.serviceCategory,
@@ -72,12 +80,15 @@ class AddServiceSuccess extends AddServiceState {
         discountedPrice,
         description,
         serviceImage,
-        certificate
+        certificate,
+        isAvailable,
       ];
 }
 
 class AddServiceFormState extends AddServiceState {
   final String? selectedCategory;
+  final bool isAvailable;
+
   final String? selectedSkill;
   final List<String> skillOptions;
   final String? experienceError;
@@ -87,6 +98,7 @@ class AddServiceFormState extends AddServiceState {
   AddServiceFormState(
       {this.experienceError,
       this.priceError,
+      this.isAvailable = true,
       this.discountError,
       this.selectedCategory,
       this.selectedSkill,
@@ -94,6 +106,7 @@ class AddServiceFormState extends AddServiceState {
 
   AddServiceFormState copyWith({
     String? experienceError,
+    bool? isAvailable,
     String? priceError,
     String? discountError,
     String? selectedCategory,
@@ -101,6 +114,7 @@ class AddServiceFormState extends AddServiceState {
     List<String>? skillOptions,
   }) {
     return AddServiceFormState(
+      isAvailable: isAvailable ?? this.isAvailable,
       selectedCategory: selectedCategory ?? this.selectedCategory,
       skillOptions: skillOptions ?? this.skillOptions,
       selectedSkill: selectedSkill ?? this.selectedSkill,
@@ -118,6 +132,7 @@ class AddServiceFormState extends AddServiceState {
         discountError,
         priceError,
         experienceError,
+        isAvailable,
       ];
 }
 
