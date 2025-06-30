@@ -19,7 +19,7 @@ class HomeProfileHeader extends StatelessWidget {
               EdgeInsets.only(right: 15.0, left: 5.0, bottom: 5.0, top: 5.0),
           decoration: BoxDecoration(
             borderRadius: AppBorderRadius.BORDER_RADIUS_26,
-            color: Color(0xffFFFFFF),
+            color: PrimaryColors.whiteColor,
             border: Border.all(
               color: PrimaryColors.lightGray,
             ),

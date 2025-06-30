@@ -26,55 +26,58 @@ class SearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      readOnly: readOnly,
-      onTap: onTap,
-      style: TextStyle(color: PrimaryColors.darkBlack),
-      cursorHeight: 18,
-      cursorColor: PrimaryColors.lightBlack,
-      controller: controller,
-      onChanged: onChanged,
-      decoration: InputDecoration(
-          hintText: hintText,
-          hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: PrimaryColors.lightBlack,
-                fontSize: 15,
+    return Container(
+      color: PrimaryColors.whiteColor,
+      child: TextField(
+        readOnly: readOnly,
+        onTap: onTap,
+        style: TextStyle(color: PrimaryColors.darkBlack),
+        cursorHeight: 18,
+        cursorColor: PrimaryColors.lightBlack,
+        controller: controller,
+        onChanged: onChanged,
+        decoration: InputDecoration(
+            hintText: hintText,
+            hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: PrimaryColors.lightBlack,
+                  fontSize: 15,
+                ),
+            suffixIcon: InkWell(
+              onTap: postfixOnTap,
+              child: Icon(
+                postfixIcon,
+                color: PrimaryColors.darkBlack,
+                size: 18,
               ),
-          suffixIcon: InkWell(
-            onTap: postfixOnTap,
-            child: Icon(
-              postfixIcon,
-              color: PrimaryColors.darkBlack,
-              size: 18,
             ),
-          ),
-          prefixIcon: Padding(
-            padding: const EdgeInsets.only(
-              top: 5.0,
+            prefixIcon: Padding(
+              padding: const EdgeInsets.only(
+                top: 5.0,
+              ),
+              child: Icon(
+                icon,
+                color: PrimaryColors.lightGray,
+              ),
             ),
-            child: Icon(
-              icon,
-              color: PrimaryColors.lightGray,
-            ),
-          ),
-          border: OutlineInputBorder(
+            border: OutlineInputBorder(
+                borderRadius: AppBorderRadius.BORDER_RADIUS_26,
+                borderSide: BorderSide(
+                  color: PrimaryColors.lightGray,
+                )),
+            focusedBorder: OutlineInputBorder(
               borderRadius: AppBorderRadius.BORDER_RADIUS_26,
               borderSide: BorderSide(
                 color: PrimaryColors.lightGray,
-              )),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: AppBorderRadius.BORDER_RADIUS_26,
-            borderSide: BorderSide(
-              color: PrimaryColors.lightGray,
+              ),
             ),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: AppBorderRadius.BORDER_RADIUS_26,
-            borderSide: BorderSide(
-              color: PrimaryColors.lightGray,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: AppBorderRadius.BORDER_RADIUS_26,
+              borderSide: BorderSide(
+                color: PrimaryColors.lightGray,
+              ),
             ),
-          ),
-          contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 10)),
+            contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 10)),
+      ),
     );
   }
 }
