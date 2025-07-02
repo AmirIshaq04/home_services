@@ -34,6 +34,7 @@ import 'package:beatask_flutter/features/customer/domain/usecases/get_messages_u
 import 'package:beatask_flutter/features/customer/domain/usecases/get_ratings_service_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_reviews_service_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/send_message.dart';
+import 'package:beatask_flutter/features/customer/domain/usecases/show_categories_usecase.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/customer/messages/messages_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
@@ -44,6 +45,7 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/recurring_booking/recurring_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/add_review_service_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/get_reviews_service_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
 import 'package:beatask_flutter/features/professional/data/datasources/professional_datasource.dart';
@@ -98,6 +100,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+  sl.registerLazySingleton(() => ShowCategoriesUsecase(sl()));
   sl.registerLazySingleton(() => GetRatingsServiceUsecase(sl()));
   sl.registerLazySingleton(() => AddRatingsServiceUse(sl()));
   sl.registerLazySingleton(() => GetReviewsServiceUsecase(sl()));
@@ -125,7 +128,8 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
-   sl.registerFactory(() => GetRatingsServiceCubit(sl()));
+   sl.registerFactory(() => ShowCategoriesCubit(sl()));
+  sl.registerFactory(() => GetRatingsServiceCubit(sl()));
   sl.registerFactory(() => AddRatingsServiceCubit(sl()));
   sl.registerFactory(() => GetReviewsServiceCubit(sl()));
   sl.registerFactory(() => AddReviewServiceCubit(sl()));

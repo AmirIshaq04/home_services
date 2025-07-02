@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -108,12 +109,14 @@ class ImageView extends StatelessWidget {
             fit: fit,
             imageUrl: imagePath!,
             color: color,
-            placeholder: (context, url) => const SizedBox(
-              height: 30,
-              width: 30,
-              child: LinearProgressIndicator(
-                color: Colors.black45,
-                backgroundColor: Colors.black38,
+            placeholder: (context, url) => SizedBox(
+              height: height ?? 60,
+              width: width ?? 60,
+              child: const Center(
+                child: CupertinoActivityIndicator(
+                  radius: 12,
+                  color: Colors.grey,
+                ),
               ),
             ),
             errorWidget: (context, url, error) => Image.asset(

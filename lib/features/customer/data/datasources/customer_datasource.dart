@@ -14,6 +14,28 @@ class CustomerDatasource {
   final BaseHttp _baseHttp;
   CustomerDatasource(this._baseHttp);
 
+  Future<ResponseModel> showCategories() async {
+    try {
+      final response = await _baseHttp.get(
+        endPointURL: ApiKeys.showAllCategories,
+        addToCache: false,
+      );
+      final decodedResponse =
+          response is String ? json.decode(response) : response;
+      final dioResponse = _baseHttp.lastResponse;
+      kLog("status Code${dioResponse?.statusCode}");
+      kLog("Api response$response");
+      return ResponseModel(
+        message: decodedResponse['message'],
+        error: decodedResponse["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+        data: dioResponse?.data,
+      );
+    } on DioException catch (e) {
+      throw ServerException(e.toString());
+    }
+  }
+
   Future<ResponseModel> getRatingsService(String serviceId) async {
     try {
       final response = await _baseHttp.get(

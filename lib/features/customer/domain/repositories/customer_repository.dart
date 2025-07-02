@@ -8,6 +8,7 @@ import 'package:dartz/dartz.dart';
 abstract class CustomerRepository {
   Future<Either<ResponseModel, Failure>> addServiceReview(
       AddReviewServiceModel model);
+  Future<Either<ResponseModel, Failure>> showCategories();
   Future<Either<ResponseModel, Failure>> getServices();
   Future<Either<ResponseModel, Failure>> getRatingsService(String serviceId);
   Future<Either<ResponseModel, Failure>> getReviewsService(String serviceId);

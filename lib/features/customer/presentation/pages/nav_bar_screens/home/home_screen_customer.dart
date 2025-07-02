@@ -2,7 +2,8 @@ import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/get_all_services/get_all_services_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/widgets/providers_card_widget.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/widgets/service_categories_card_widget.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/widgets/services_card_widget.dart';
@@ -10,10 +11,12 @@ import 'package:beatask_flutter/features/professional/data/models/home/service_c
 import 'package:beatask_flutter/features/professional/presentation/widgets/search_widget.dart';
 import 'package:beatask_flutter/features/professional/presentation/widgets/services_widget.dart';
 import 'package:beatask_flutter/features/widgets/home_profile_header.dart';
+import 'package:beatask_flutter/features/widgets/shimmars/customer_home_category_shimmar.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:shimmer/shimmer.dart';
 
 class HomeScreenCustomer extends StatefulWidget {
   const HomeScreenCustomer({
@@ -28,7 +31,7 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
   final TextEditingController serachController = TextEditingController();
   @override
   void initState() {
-    context.read<GetAllServicesCubit>().getServices();
+    context.read<ShowCategoriesCubit>().showCategories();
     super.initState();
   }
 
@@ -71,21 +74,43 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
             const Gap(30),
             ServicesWidget(text: "Service Categories"),
             const Gap(15),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              itemCount: categoryList.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                childAspectRatio: 0.8,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-              ),
-              itemBuilder: (context, index) {
-                return ServiceCategoriesCardWidget(
-                  image: categoryList[index].image,
-                  text: categoryList[index].text,
-                );
+            BlocConsumer<ShowCategoriesCubit, ShowCategoriesState>(
+              listener: (context, state) {},
+              builder: (context, state) {
+                if (state is ShowCategoriesLoading) {
+                  return CustomerHomeCategoryShimmar(
+                    crossAxisCount: 3,
+                    childAspectRatio: 0.8,
+                    itemCount: 6,
+                  );
+                }
+                if (state is ShowCategoriesLoaded) {
+                  final category = state.categories.length > 6
+                      ? state.categories.sublist(0, 6)
+                      : state.categories;
+
+                  // final category = category[index];
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: category.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      childAspectRatio: 0.8,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                    ),
+                    itemBuilder: (context, index) {
+                      final baseUrl =
+                          'https://cdb1-2407-d000-f-a6a8-f8e6-6a49-501d-c429.ngrok-free.app/uploads/';
+                      return ServiceCategoriesCardWidget(
+                        image: '$baseUrl${category[index].image}',
+                        text: category[index].name,
+                      );
+                    },
+                  );
+                }
+                return SizedBox.shrink();
               },
             ),
           ],
