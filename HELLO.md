@@ -1,1 +1,1 @@
-Hello stripe_feature!
+Hello notifications!

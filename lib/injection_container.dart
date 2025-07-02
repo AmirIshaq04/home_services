@@ -48,6 +48,12 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
+import 'package:beatask_flutter/features/notifications/data/datasources/notification_http_datasource.dart';
+import 'package:beatask_flutter/features/notifications/data/datasources/notifications_datasource.dart';
+import 'package:beatask_flutter/features/notifications/data/repositories/notifications_repositories_impl.dart';
+import 'package:beatask_flutter/features/notifications/domain/repositories/notifications_repository.dart';
+import 'package:beatask_flutter/features/notifications/domain/usecases/send_notifications_usecases.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notifications_cubit.dart';
 import 'package:beatask_flutter/features/professional/data/datasources/professional_datasource.dart';
 import 'package:beatask_flutter/features/professional/data/repositories/professional_repositories_impl.dart';
 import 'package:beatask_flutter/features/professional/domain/repositories/professional_repository.dart';
@@ -81,6 +87,10 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton(baseHttp);
 
   //data sources
+  sl.registerLazySingleton<NotificationsDatasource>(
+      () => NotificationsDatasource(sl()));
+  sl.registerLazySingleton<NotificationHttpDatasource>(
+      () => NotificationHttpDatasource(sl()));
   sl.registerLazySingleton<CustomerDatasource>(() => CustomerDatasource(sl()));
   sl.registerLazySingleton<ProfessionalDatasource>(
       () => ProfessionalDatasource(sl()));
@@ -89,6 +99,8 @@ Future<void> initializeDependencies() async {
       () => MessagesSocketsDataSource(sl()));
   sl.registerLazySingleton<StripeDatasource>(() => StripeDatasource(sl()));
 //repo
+  sl.registerLazySingleton<NotificationsRepository>(
+      () => NotificationsRepositoriesImpl(sl()));
   sl.registerLazySingleton<CustomerRepository>(
       () => CustomerRepositoriesImpl(sl()));
   sl.registerLazySingleton<ProfessionalRepository>(
@@ -100,6 +112,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+  sl.registerLazySingleton(() => SendNotificationsUsecases(sl()));
   sl.registerLazySingleton(() => ShowCategoriesUsecase(sl()));
   sl.registerLazySingleton(() => GetRatingsServiceUsecase(sl()));
   sl.registerLazySingleton(() => AddRatingsServiceUse(sl()));
@@ -128,7 +141,8 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
-   sl.registerFactory(() => ShowCategoriesCubit(sl()));
+   sl.registerFactory(() => SendNotificationsCubit(sl()));
+  sl.registerFactory(() => ShowCategoriesCubit(sl()));
   sl.registerFactory(() => GetRatingsServiceCubit(sl()));
   sl.registerFactory(() => AddRatingsServiceCubit(sl()));
   sl.registerFactory(() => GetReviewsServiceCubit(sl()));

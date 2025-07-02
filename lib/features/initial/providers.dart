@@ -21,6 +21,7 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar/quote_navbar_cubit.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notifications_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/add_service_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/get_services/get_services_cubit.dart';
@@ -71,5 +72,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<AddRatingsServiceCubit>(create: (_) => sl()),
     BlocProvider<GetRatingsServiceCubit>(create: (_) => sl()),
     BlocProvider<ShowCategoriesCubit>(create: (_) => sl()),
+    BlocProvider<SendNotificationsCubit>(create: (_) => sl()),
   ];
 }

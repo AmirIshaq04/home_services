@@ -1,3 +1,4 @@
+import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:flutter/material.dart';
 
 class SnackBarHelper {
@@ -9,7 +10,8 @@ class SnackBarHelper {
   }) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message),
+        content: Text(message,
+            style: TextStyle(color: PrimaryColors.darkGreenColor)),
         backgroundColor: backgroundColor ?? Colors.black,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

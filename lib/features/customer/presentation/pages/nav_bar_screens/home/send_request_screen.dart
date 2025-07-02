@@ -5,15 +5,19 @@ import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notification_state.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notifications_cubit.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
+import 'package:beatask_flutter/features/widgets/snack_bar_helper.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 class SendRequestScreen extends StatelessWidget {
-  SendRequestScreen({super.key});
+  SendRequestScreen({super.key, this.selectedValue});
   final List<String> options = ['Option 1', 'Option 2', 'Option 3'];
-  String? selectedValue;
+  final String? selectedValue;
 
   @override
   Widget build(BuildContext context) {
@@ -48,22 +52,51 @@ class SendRequestScreen extends StatelessWidget {
         ),
         child: BottomAppBar(
           color: PrimaryColors.whiteColor,
-          child: OrderStatusButton(
-            onTap: () {
-              navigationService.to(name: Routes.SENDREQUESTSUCCESS);
-            },
-            height: context.height * 0.040,
-            outerPadding: EdgeInsets.zero,
-            buttonColor: PrimaryColors.darkGreenColor,
-            text: "Post Now",
-            borderRadius: AppBorderRadius.BORDER_RADIUS_27,
-            textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  fontSize: 18,
-                  color: PrimaryColors.whiteColor,
-                ),
-            borderColor: PrimaryColors.darkGreenColor,
-            padding: EdgeInsets.symmetric(horizontal: 11.0, vertical: 0),
-          ),
+          child: BlocConsumer<SendNotificationsCubit, SendNotificationState>(
+              listener: (context, state) {
+            if (state is SendNotificationFailure) {
+              SnackBarHelper.show(
+                context,
+                state.error,
+                backgroundColor: PrimaryColors.lightGray,
+              );
+            }
+          }, builder: (context, state) {
+            // if (state is SendNotificationsLoading) {
+            //   return Center(
+            //     child: CircularProgressIndicator(
+            //       color: PrimaryColors.darkGreenColor,
+            //     ),
+            //   );
+            // }
+            return OrderStatusButton(
+              onTap: () {
+                final toUserId = "685906991d26d5bd7157c34f";
+                final title = "second job";
+                final type = "job";
+                final jobId = "job100";
+                final scheduledTime = DateTime.now();
+                context.read<SendNotificationsCubit>().sendNotification(
+                    toUserId: toUserId,
+                    title: title,
+                    type: type,
+                    jobId: jobId,
+                    scheduledTime: scheduledTime);
+                //  navigationService.to(name: Routes.SENDREQUESTSUCCESS);
+              },
+              height: context.height * 0.040,
+              outerPadding: EdgeInsets.zero,
+              buttonColor: PrimaryColors.darkGreenColor,
+              text: "Post Now",
+              borderRadius: AppBorderRadius.BORDER_RADIUS_27,
+              textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontSize: 18,
+                    color: PrimaryColors.whiteColor,
+                  ),
+              borderColor: PrimaryColors.darkGreenColor,
+              padding: EdgeInsets.symmetric(horizontal: 11.0, vertical: 0),
+            );
+          }),
         ),
       ),
       body: SingleChildScrollView(
