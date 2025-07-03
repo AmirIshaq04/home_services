@@ -19,8 +19,9 @@ class NotificationsDatasource {
   }
   final _notificationsController =
       StreamController<Map<String, dynamic>>.broadcast();
-  Stream<Map<String, dynamic>> get notificationStream =>
-      _notificationsController.stream;
+  Stream<Map<String, dynamic>> get notificationStream {
+    return _notificationsController.stream;
+  }
 
   void connect({
     required String userId,
@@ -30,32 +31,22 @@ class NotificationsDatasource {
     socket.connect();
 
     socket.onConnect((_) {
-      print('✅ Connected to Notification Socket');
-      print('✅ Connected to Notification Socket');
-
-      // ✅ Required to receive notifications
       socket.emit('register', userId);
-      print("🔐 Emitted register event for user: $userId");
     });
 
     socket.on('notification', (data) {
-      print('📥 Notification received: $data');
       if (data is Map) {
         _notificationsController.add(Map<String, dynamic>.from(data));
       }
     });
 
-    socket.onDisconnect((_) => print('🔌 Socket disconnected'));
-    socket.onError((err) => print('❌ Socket error: $err'));
-    socket.onConnectError((err) => print('❌ Connect error: $err'));
+    socket.onDisconnect((_) => print('Socket disconnected'));
+    socket.onError((err) => print('Socket error: $err'));
+    socket.onConnectError((err) => print('Connect error: $err'));
 
-    socket.onConnectError((err) {
-      print('❌ Notification Socket Connection Error: $err');
-    });
+    socket.onConnectError((err) {});
 
-    socket.onError((err) {
-      print('❌ Notification Socket Error: $err');
-    });
+    socket.onError((err) {});
 
     _setupAutoReconnect();
   }
@@ -74,7 +65,6 @@ class NotificationsDatasource {
   void disconnect() {
     socket.disconnect();
     _notificationsController.close();
-    print('🔕 Socket disconnected');
   }
 
   bool get isConnected => socket.connected;

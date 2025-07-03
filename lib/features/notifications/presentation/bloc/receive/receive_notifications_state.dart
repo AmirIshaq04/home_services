@@ -11,7 +11,7 @@ abstract class ReceiveNotificationsState extends Equatable {
 class ReceiveNotificationsInitial extends ReceiveNotificationsState {}
 
 class ReceiveNotificationsReceived extends ReceiveNotificationsState {
-  final Data notification;
+  final NotificationData notification;
 
   const ReceiveNotificationsReceived(this.notification);
 

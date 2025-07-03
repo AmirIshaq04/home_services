@@ -91,9 +91,9 @@ Future<void> initializeDependencies() async {
 
   //data sources
 
-sl.registerLazySingleton<NotificationsDatasource>(
-  () => NotificationsDatasource(sl(), Staging().socketUrl()),
-);
+  sl.registerLazySingleton<NotificationsDatasource>(
+    () => NotificationsDatasource(sl(), Staging().socketUrl()),
+  );
   sl.registerLazySingleton<NotificationHttpDatasource>(
       () => NotificationHttpDatasource(sl()));
   sl.registerLazySingleton<CustomerDatasource>(() => CustomerDatasource(sl()));
@@ -117,7 +117,7 @@ sl.registerLazySingleton<NotificationsDatasource>(
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
-   sl.registerLazySingleton(() => ReceiveNotificationsUsecase(sl()));
+  sl.registerLazySingleton(() => ReceiveNotificationsUsecase(sl()));
   sl.registerLazySingleton(() => SendNotificationsUsecases(sl()));
   sl.registerLazySingleton(() => ShowCategoriesUsecase(sl()));
   sl.registerLazySingleton(() => GetRatingsServiceUsecase(sl()));
@@ -147,8 +147,8 @@ sl.registerLazySingleton<NotificationsDatasource>(
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
-     sl.registerFactory(() => ReceiveNotificationsCubit(sl()));
-   sl.registerFactory(() => SendNotificationsCubit(sl()));
+  sl.registerFactory(() => ReceiveNotificationsCubit(sl()));
+  sl.registerFactory(() => SendNotificationsCubit(sl()));
   sl.registerFactory(() => ShowCategoriesCubit(sl()));
   sl.registerFactory(() => GetRatingsServiceCubit(sl()));
   sl.registerFactory(() => AddRatingsServiceCubit(sl()));

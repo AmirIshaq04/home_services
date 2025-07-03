@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'package:beatask_flutter/core/env/types/staging.env.dart';
 import 'package:beatask_flutter/core/services/notifications_helper/notifications_helper.dart';
 import 'package:beatask_flutter/features/notifications/data/datasources/notifications_datasource.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/receive/receive_notifications_cubit.dart';
 import 'package:beatask_flutter/injection_container.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
@@ -26,7 +26,7 @@ class Initializer {
     runZonedGuarded(() async {
       WidgetsFlutterBinding.ensureInitialized();
       await EasyLocalization.ensureInitialized();
-      await dotenv.load(); // 👈 Load .env file
+      await dotenv.load(); 
       Stripe.publishableKey = dotenv.env['STRIPE_PUBLISHABLE_KEY'] ?? '';
       await Stripe.instance.applySettings();
       FlutterError.onError = (details) {
@@ -35,12 +35,9 @@ class Initializer {
             logStatus: LogStatus.ERROR, tag: initializerTag);
       };
       await _initServices();
-
-      /// 👇 Inject socket connection manually for testing
    final userId = "685906991d26d5bd7157c34f";
-
-    // ✅ Now connect to socket with test user
     sl<NotificationsDatasource>().connect(userId: userId);
+    sl<ReceiveNotificationsCubit>().startListening(); 
       runApp();
     }, (error, stack) {
       kLog('runZonedGuarded: ${error.toString()}',

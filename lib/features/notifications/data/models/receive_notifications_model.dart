@@ -2,12 +2,13 @@ import 'dart:convert';
 
 ReceiveNotificationsModel receiveNotificationsFromJson(String str) =>
     ReceiveNotificationsModel.fromJson(json.decode(str));
+
 String receiveNotificationsToJson(ReceiveNotificationsModel data) =>
     json.encode(data.toJson());
 
 class ReceiveNotificationsModel {
-  bool success;
-  List<Data> data;
+  final bool success;
+  final List<NotificationData> data;
 
   ReceiveNotificationsModel({
     required this.success,
@@ -16,8 +17,10 @@ class ReceiveNotificationsModel {
 
   factory ReceiveNotificationsModel.fromJson(Map<String, dynamic> json) =>
       ReceiveNotificationsModel(
-        success: json["success"],
-        data: List<Data>.from(json["data"].map((x) => Data.fromJson(x))),
+        success: json["success"] ?? false,
+        data: List<NotificationData>.from(
+          json["data"].map((x) => NotificationData.fromJson(x)),
+        ),
       );
 
   Map<String, dynamic> toJson() => {
@@ -26,17 +29,17 @@ class ReceiveNotificationsModel {
       };
 }
 
-class Data {
-  Metadata metadata;
-  String id;
-  String toUserId;
-  String title;
-  String type;
-  bool isRead;
-  DateTime timestamp;
-  int v;
+class NotificationData {
+  final Metadata metadata;
+  final String id;
+  final String toUserId;
+  final String title;
+  final String type;
+  final bool isRead;
+  final DateTime timestamp;
+  final int v;
 
-  Data({
+  NotificationData({
     required this.metadata,
     required this.id,
     required this.toUserId,
@@ -47,15 +50,16 @@ class Data {
     required this.v,
   });
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
+  factory NotificationData.fromJson(Map<String, dynamic> json) =>
+      NotificationData(
         metadata: Metadata.fromJson(json["metadata"]),
-        id: json["_id"],
-        toUserId: json["toUserId"],
-        title: json["title"],
-        type: json["type"],
-        isRead: json["isRead"],
+        id: json["_id"] ?? "",
+        toUserId: json["toUserId"] ?? "",
+        title: json["title"] ?? "",
+        type: json["type"] ?? "",
+        isRead: json["isRead"] ?? false,
         timestamp: DateTime.parse(json["timestamp"]),
-        v: json["__v"],
+        v: json["__v"] ?? 0,
       );
 
   Map<String, dynamic> toJson() => {
@@ -71,8 +75,8 @@ class Data {
 }
 
 class Metadata {
-  String jobId;
-  DateTime scheduledTime;
+  final String jobId;
+  final DateTime scheduledTime;
 
   Metadata({
     required this.jobId,
@@ -80,7 +84,7 @@ class Metadata {
   });
 
   factory Metadata.fromJson(Map<String, dynamic> json) => Metadata(
-        jobId: json["jobId"],
+        jobId: json["jobId"] ?? "",
         scheduledTime: DateTime.parse(json["scheduledTime"]),
       );
 

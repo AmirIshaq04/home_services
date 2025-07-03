@@ -5,6 +5,7 @@ import 'package:beatask_flutter/features/initial/widgets/deep_link_handler.dart'
 import 'package:flutter/material.dart';
 
 void main() async {
+  
   Initializer().init(() {
     runApp(
       LanguageInitializer(
