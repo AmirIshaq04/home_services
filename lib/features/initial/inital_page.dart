@@ -198,8 +198,10 @@ import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/services/storage/storage.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/receive/receive_notifications_cubit.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -229,16 +231,19 @@ class _SplashScreenState extends State<SplashScreen>
             UserModel.fromJson(Map<String, dynamic>.from(userData));
         final accoutType = userModel.accountType;
         if (accoutType == "customer") {
-       // navigationService.to(name: Routes.PROFESSIONALNAVBAR);
-       navigationService.to(name: Routes.CUSTOMERNAVBAR);
+        navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+      // navigationService.to(name: Routes.CUSTOMERNAVBAR);
         } else {
-          navigationService.to(name: Routes.CUSTOMERNAVBAR);
-          //navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+          //navigationService.to(name: Routes.CUSTOMERNAVBAR);
+          navigationService.to(name: Routes.PROFESSIONALNAVBAR);
         }
       } else {
         navigationService.to(name: Routes.ONBOARDING);
       }
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+  context.read<ReceiveNotificationsCubit>().startListening();
+});
   }
 
   @override

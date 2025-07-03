@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'package:beatask_flutter/core/env/types/staging.env.dart';
+import 'package:beatask_flutter/core/services/notifications_helper/notifications_helper.dart';
+import 'package:beatask_flutter/features/notifications/data/datasources/notifications_datasource.dart';
 import 'package:beatask_flutter/injection_container.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
@@ -7,7 +10,10 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get_storage/get_storage.dart';
 import '../services/log/log.dart';
 import 'lifecycle_handler.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart'; // 👈 Add this import
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'dart:io';
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class Initializer {
   static const initializerTag = 'Initialization';
@@ -29,6 +35,12 @@ class Initializer {
             logStatus: LogStatus.ERROR, tag: initializerTag);
       };
       await _initServices();
+
+      /// 👇 Inject socket connection manually for testing
+   final userId = "685906991d26d5bd7157c34f";
+
+    // ✅ Now connect to socket with test user
+    sl<NotificationsDatasource>().connect(userId: userId);
       runApp();
     }, (error, stack) {
       kLog('runZonedGuarded: ${error.toString()}',
@@ -42,6 +54,8 @@ class Initializer {
       await _initStorage();
       _initScreenPreference();
       WidgetsBinding.instance.addObserver(Handler());
+      await NotificationsHelper.initialize();
+      await _requestNotificationPermission();
     } catch (err) {
       rethrow;
     }
@@ -60,5 +74,17 @@ class Initializer {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
+  }
+
+  static Future<void> _requestNotificationPermission() async {
+    if (Platform.isAndroid) {
+      final androidInfo = await DeviceInfoPlugin().androidInfo;
+      if (androidInfo.version.sdkInt >= 33) {
+        final status = await Permission.notification.request();
+        if (status != PermissionStatus.granted) {
+          print("Notification permission not granted");
+        }
+      }
+    }
   }
 }

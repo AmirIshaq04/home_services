@@ -1,23 +1,29 @@
+import 'dart:async';
+
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:connectivity_plus/connectivity_plus.dart';
+
 class NotificationsDatasource {
   late IO.Socket socket;
   final BaseHttp _baseHttp;
-
-  NotificationsDatasource(this._baseHttp) {
+  final String socketUrl;
+  NotificationsDatasource(this._baseHttp, this.socketUrl) {
     socket = IO.io(
-      " https://cdb1-2407-d000-f-a6a8-f8e6-6a49-501d-c429.ngrok-free.app",
+      socketUrl,
       <String, dynamic>{
         "transports": ["websocket"],
         "autoConnect": false,
       },
     );
   }
+  final _notificationsController =
+      StreamController<Map<String, dynamic>>.broadcast();
+  Stream<Map<String, dynamic>> get notificationStream =>
+      _notificationsController.stream;
 
   void connect({
     required String userId,
-    required Function(Map<String, dynamic>) onNotification,
   }) {
     socket.io.options?['query'] = {'userId': userId};
 
@@ -25,18 +31,23 @@ class NotificationsDatasource {
 
     socket.onConnect((_) {
       print('✅ Connected to Notification Socket');
+      print('✅ Connected to Notification Socket');
+
+      // ✅ Required to receive notifications
+      socket.emit('register', userId);
+      print("🔐 Emitted register event for user: $userId");
     });
 
     socket.on('notification', (data) {
       print('📥 Notification received: $data');
       if (data is Map) {
-        onNotification(Map<String, dynamic>.from(data));
+        _notificationsController.add(Map<String, dynamic>.from(data));
       }
     });
 
-    socket.onDisconnect((_) {
-      print('🔌 Disconnected from Notification Socket');
-    });
+    socket.onDisconnect((_) => print('🔌 Socket disconnected'));
+    socket.onError((err) => print('❌ Socket error: $err'));
+    socket.onConnectError((err) => print('❌ Connect error: $err'));
 
     socket.onConnectError((err) {
       print('❌ Notification Socket Connection Error: $err');
@@ -45,11 +56,25 @@ class NotificationsDatasource {
     socket.onError((err) {
       print('❌ Notification Socket Error: $err');
     });
+
+    _setupAutoReconnect();
+  }
+
+  void _setupAutoReconnect() {
+    Connectivity().onConnectivityChanged.listen((result) {
+      if (result.contains(ConnectivityResult.mobile) ||
+          result.contains(ConnectivityResult.wifi)) {
+        if (!socket.connected) {
+          socket.connect();
+        }
+      }
+    });
   }
 
   void disconnect() {
     socket.disconnect();
-    print('🔕 Notification Socket Disconnected');
+    _notificationsController.close();
+    print('🔕 Socket disconnected');
   }
 
   bool get isConnected => socket.connected;

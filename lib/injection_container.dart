@@ -1,3 +1,4 @@
+import 'package:beatask_flutter/core/env/types/staging.env.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/features/auth/data/datasources/auth_datasource.dart';
 import 'package:beatask_flutter/features/auth/data/repositories/auth_repositories_impl.dart';
@@ -52,7 +53,9 @@ import 'package:beatask_flutter/features/notifications/data/datasources/notifica
 import 'package:beatask_flutter/features/notifications/data/datasources/notifications_datasource.dart';
 import 'package:beatask_flutter/features/notifications/data/repositories/notifications_repositories_impl.dart';
 import 'package:beatask_flutter/features/notifications/domain/repositories/notifications_repository.dart';
+import 'package:beatask_flutter/features/notifications/domain/usecases/receive_notifications_usecase.dart';
 import 'package:beatask_flutter/features/notifications/domain/usecases/send_notifications_usecases.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/receive/receive_notifications_cubit.dart';
 import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notifications_cubit.dart';
 import 'package:beatask_flutter/features/professional/data/datasources/professional_datasource.dart';
 import 'package:beatask_flutter/features/professional/data/repositories/professional_repositories_impl.dart';
@@ -87,8 +90,10 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton(baseHttp);
 
   //data sources
-  sl.registerLazySingleton<NotificationsDatasource>(
-      () => NotificationsDatasource(sl()));
+
+sl.registerLazySingleton<NotificationsDatasource>(
+  () => NotificationsDatasource(sl(), Staging().socketUrl()),
+);
   sl.registerLazySingleton<NotificationHttpDatasource>(
       () => NotificationHttpDatasource(sl()));
   sl.registerLazySingleton<CustomerDatasource>(() => CustomerDatasource(sl()));
@@ -112,6 +117,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+   sl.registerLazySingleton(() => ReceiveNotificationsUsecase(sl()));
   sl.registerLazySingleton(() => SendNotificationsUsecases(sl()));
   sl.registerLazySingleton(() => ShowCategoriesUsecase(sl()));
   sl.registerLazySingleton(() => GetRatingsServiceUsecase(sl()));
@@ -141,6 +147,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+     sl.registerFactory(() => ReceiveNotificationsCubit(sl()));
    sl.registerFactory(() => SendNotificationsCubit(sl()));
   sl.registerFactory(() => ShowCategoriesCubit(sl()));
   sl.registerFactory(() => GetRatingsServiceCubit(sl()));

@@ -1,4 +1,3 @@
-
 import 'package:beatask_flutter/core/common/constants/api_strings.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
@@ -12,7 +11,7 @@ class MessagesSocketsDataSource {
 
   MessagesSocketsDataSource(this._baseHttp) {
     socket = IO.io(
-      "https://3ae4-2401-ba80-a353-9911-c037-7d2c-7109-195e.ngrok-free.app",
+      "https://b9ff-2407-d000-f-ee51-dc77-8097-4e13-f6e7.ngrok-free.app",
       <String, dynamic>{
         "transports": ["websocket"],
         "autoConnect": false,

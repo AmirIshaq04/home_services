@@ -43,4 +43,33 @@ class NotificationHttpDatasource {
       }
     }
   }
+
+  Future<ResponseModel> showNotification(String userId) async {
+    try {
+      final response = await _baseHttp.get(
+        endPointURL: "${ApiKeys.receiveNotifications}$userId",
+        addToCache: false,
+      );
+      final decodedResponse =
+          response is String ? json.decode(response) : response;
+      final dioResponse = _baseHttp.lastResponse;
+      kLog("status Code${dioResponse?.statusCode}");
+      kLog("Api response$response");
+      return ResponseModel(
+        message: decodedResponse['message'],
+        error: decodedResponse["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+        data: dioResponse?.data,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.receiveTimeout) {
+        throw ServerException("No internet connection. Please try again.");
+      } else {
+        throw ServerException("Something went wrong: ${e.message}");
+      }
+    }
+  }
 }
