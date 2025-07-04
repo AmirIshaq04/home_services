@@ -55,8 +55,10 @@ import 'package:beatask_flutter/features/notifications/data/repositories/notific
 import 'package:beatask_flutter/features/notifications/domain/repositories/notifications_repository.dart';
 import 'package:beatask_flutter/features/notifications/domain/usecases/receive_notifications_usecase.dart';
 import 'package:beatask_flutter/features/notifications/domain/usecases/send_notifications_usecases.dart';
+import 'package:beatask_flutter/features/notifications/domain/usecases/unread_notifications_usecase.dart';
 import 'package:beatask_flutter/features/notifications/presentation/bloc/receive/receive_notifications_cubit.dart';
 import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notifications_cubit.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/show/show_notifications_cubit.dart';
 import 'package:beatask_flutter/features/professional/data/datasources/professional_datasource.dart';
 import 'package:beatask_flutter/features/professional/data/repositories/professional_repositories_impl.dart';
 import 'package:beatask_flutter/features/professional/domain/repositories/professional_repository.dart';
@@ -117,6 +119,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+  sl.registerLazySingleton(() => UnreadNotificationsUsecase(sl()));
   sl.registerLazySingleton(() => ReceiveNotificationsUsecase(sl()));
   sl.registerLazySingleton(() => SendNotificationsUsecases(sl()));
   sl.registerLazySingleton(() => ShowCategoriesUsecase(sl()));
@@ -147,6 +150,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+  sl.registerFactory(() => ShowNotificationsCubit(sl(),sl()));
   sl.registerFactory(() => ReceiveNotificationsCubit(sl()));
   sl.registerFactory(() => SendNotificationsCubit(sl()));
   sl.registerFactory(() => ShowCategoriesCubit(sl()));

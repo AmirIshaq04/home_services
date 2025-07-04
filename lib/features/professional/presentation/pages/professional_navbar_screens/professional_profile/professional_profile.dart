@@ -5,6 +5,9 @@ import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/tile_widget.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/show/show_notifications_cubit.dart';
+import 'package:beatask_flutter/features/notifications/presentation/bloc/show/show_notifications_state.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/show_notifications_screen.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/stripe_feature/stripe_feature_cubit.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
@@ -14,8 +17,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:gap/gap.dart';
 
-class ProfessionalProfile extends StatelessWidget {
+class ProfessionalProfile extends StatefulWidget {
   const ProfessionalProfile({super.key});
+
+  @override
+  State<ProfessionalProfile> createState() => _ProfessionalProfileState();
+}
+
+class _ProfessionalProfileState extends State<ProfessionalProfile> {
+  @override
+  void initState() {
+    final userId = "685906991d26d5bd7157c34f";
+    context.read<ShowNotificationsCubit>().unreadNotifications(userId: userId);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -114,22 +129,75 @@ class ProfessionalProfile extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            ImageView(
-                              Assets.images.userProfile.alert.path,
-                              color: PrimaryColors.favoriteColor,
-                              height: context.height * 0.025,
-                            ),
+                            BlocBuilder<ShowNotificationsCubit,
+                                    ShowNotificationsState>(
+                                builder: (context, state) {
+                              if (state
+                                  is ShowNotificationsUnreadCountSuccess) {
+                                return Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    // ImageView(
+                                    //   Assets.images.userProfile.alert.path,
+                                    //   color: PrimaryColors.favoriteColor,
+                                    //   height: context.height * 0.030,
+                                    // ),
+                                    Icon(
+                                      Icons.notifications_none_outlined,
+                                      color: PrimaryColors.darkGreenColor,
+                                    ),
+
+                                    if (state.unreadCount > 0)
+                                      Positioned(
+                                        top: -4,
+                                        right: -2,
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 6, vertical: 2),
+                                          decoration: BoxDecoration(
+                                            color: PrimaryColors.darkGreenColor,
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                            border: Border.all(
+                                                color: Colors.white, width: 1),
+                                          ),
+                                          constraints: const BoxConstraints(
+                                            minWidth: 20,
+                                            minHeight: 16,
+                                          ),
+                                          child: Text(
+                                            '${state.unreadCount > 99 ? '99+' : state.unreadCount}',
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                );
+                              }
+                              return SizedBox.shrink();
+                            }),
                             const Gap(13),
                             Expanded(
-                              child: Text(
-                                "Notifications",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleMedium
-                                    ?.copyWith(
-                                      fontSize: 16,
-                                      color: PrimaryColors.profileTileColor,
-                                    ),
+                              child: GestureDetector(
+                                onTap: () {
+                                  navigationService.to(
+                                      name: Routes.SHOWNOTIFICATIONS);
+                                },
+                                child: Text(
+                                  "Notifications",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium
+                                      ?.copyWith(
+                                        fontSize: 16,
+                                        color: PrimaryColors.profileTileColor,
+                                      ),
+                                ),
                               ),
                             ),
                             Transform.translate(

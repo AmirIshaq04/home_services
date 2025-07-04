@@ -23,5 +23,6 @@ abstract class ApiKeys {
   static String get getServiceRating => "/ratings/service";
   static String get showAllCategories => "/categories";
   static String get sendNotification => "/notifications/send";
-  static String get receiveNotifications => "notifications/user";
+  static String get receiveNotifications => "/notifications/user";
+  static String get unreadNotifications => "/notifications/unread-count";
 }

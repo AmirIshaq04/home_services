@@ -8,4 +8,5 @@ abstract class NotificationsRepository {
   Future<Either<ResponseModel, Failure>> sendNotificatin(
       SendNotificationsModel model);
   Future<Either<ResponseModel, Failure>> receiveNotificatin(String userId);
+  Future<Either<ResponseModel, Failure>> unreadNotificatins(String userId);
 }

@@ -76,7 +76,7 @@ class NotificationsHelper {
           color: Colors.white70,
         ),
       ),
-      duration: const Duration(seconds: 4),
+      duration: const Duration(seconds: 10),
       boxShadows: [
         BoxShadow(
           color: Colors.black.withOpacity(0.2),

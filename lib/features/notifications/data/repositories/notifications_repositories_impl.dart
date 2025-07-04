@@ -11,6 +11,21 @@ class NotificationsRepositoriesImpl extends NotificationsRepository {
   NotificationsRepositoriesImpl(this._datasource);
 
   @override
+  Future<Either<ResponseModel, Failure>> unreadNotificatins(
+      String userId) async {
+    try {
+      final response = await _datasource.unreadNotifications(userId);
+      return left(response);
+    } catch (e) {
+      if (e is ServerException) {
+        return right(ServerFailure(e.message));
+      } else {
+        return right(ServerFailure("Unexpected error: ${e.toString()}"));
+      }
+    }
+  }
+
+  @override
   Future<Either<ResponseModel, Failure>> receiveNotificatin(
       String userId) async {
     try {

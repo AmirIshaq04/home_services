@@ -47,6 +47,7 @@ import 'package:beatask_flutter/features/professional/presentation/pages/profess
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/professional_reviews.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/profile_information.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/service_listing.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/show_notifications_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/widhdraw_payment.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_otp_verification.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
@@ -112,6 +113,7 @@ abstract class Routes {
   static const INSTANTBOOKINGSCREEN = '/instantBookingScreen';
   static const RECURRINGBOOKING = '/recurringBooking';
   static const SEEALLREVIEWS = '/seeAllReviews';
+  static const SHOWNOTIFICATIONS = '/showNotifications';
 }
 
 abstract class RouteServices {
@@ -176,6 +178,7 @@ abstract class RouteServices {
     Routes.INSTANTBOOKINGSCREEN: (context) => InstantBookingScreen(),
     Routes.RECURRINGBOOKING: (context) => RecurringBooking(),
     Routes.SEEALLREVIEWS: (context) => SeeAllReviewsScreen(),
+    Routes.SHOWNOTIFICATIONS: (context) => ShowNotificationsScreen(),
   };
 
   //  add routing animation here!!
