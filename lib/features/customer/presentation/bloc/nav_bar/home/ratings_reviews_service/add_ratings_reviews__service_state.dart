@@ -1,33 +1,33 @@
 import 'package:equatable/equatable.dart';
 
-abstract class AddRatingsServiceState extends Equatable {
+abstract class AddRatingsReviewsServiceState extends Equatable {
   @override
   List<Object?> get props => [];
 }
 
-class AddRatingsServiceInitial extends AddRatingsServiceState {}
+class AddRatingsReviewsServiceInitial extends AddRatingsReviewsServiceState {}
 
-class AddRatingsServicLoading extends AddRatingsServiceState {}
+class AddRatingsReviewsServiceLoading extends AddRatingsReviewsServiceState {}
 
-class AddRatingsServiceSuccess extends AddRatingsServiceState {
+class AddRatingsReviewsServiceSuccess extends AddRatingsReviewsServiceState {
   final String userId;
   final String serviceId;
   final double ratings;
 
-  AddRatingsServiceSuccess({
+  AddRatingsReviewsServiceSuccess({
     required this.userId,
     required this.serviceId,
     required this.ratings,
   });
 
-  AddRatingsServiceSuccess copyWith({
+  AddRatingsReviewsServiceSuccess copyWith({
     String? userId,
     String? serviceId,
     double? ratings,
     String? ratingId,
     DateTime? createdAt,
   }) {
-    return AddRatingsServiceSuccess(
+    return AddRatingsReviewsServiceSuccess(
       userId: userId ?? this.userId,
       serviceId: serviceId ?? this.serviceId,
       ratings: ratings ?? this.ratings,
@@ -42,10 +42,10 @@ class AddRatingsServiceSuccess extends AddRatingsServiceState {
       ];
 }
 
-class AddRatingsServiceFailure extends AddRatingsServiceState {
+class AddRatingsReviewsServiceFailure extends AddRatingsReviewsServiceState {
   final String error;
 
-  AddRatingsServiceFailure({required this.error});
+  AddRatingsReviewsServiceFailure({required this.error});
 
   @override
   List<Object?> get props => [error];

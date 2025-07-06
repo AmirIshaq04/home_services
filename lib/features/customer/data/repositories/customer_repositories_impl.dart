@@ -2,7 +2,7 @@ import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/error/failure.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/features/customer/data/datasources/customer_datasource.dart';
-import 'package:beatask_flutter/features/customer/data/models/add_ratings_service_model.dart';
+import 'package:beatask_flutter/features/customer/data/models/add_ratings_reviews_service_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/add_review_service_model.dart';
 import 'package:beatask_flutter/features/customer/domain/repositories/customer_repository.dart';
 import 'package:dartz/dartz.dart';
@@ -33,10 +33,11 @@ class CustomerRepositoriesImpl extends CustomerRepository {
   }
 
   @override
-  Future<Either<ResponseModel, Failure>> addServicesRatings(
-      AddRatingsServiceModel model) async {
+  Future<Either<ResponseModel, Failure>> addServicesRatingsReviews(
+      AddRatingsReviewsServiceModel model) async {
     try {
-      final response = await _customerDatasource.addServiceRatings(model);
+      final response =
+          await _customerDatasource.addServiceRatingsReviews(model);
       return Left(response);
     } on ServerException catch (e) {
       return right(ServerFailure(e.toString()));

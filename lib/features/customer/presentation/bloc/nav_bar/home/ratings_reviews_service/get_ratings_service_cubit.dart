@@ -1,6 +1,6 @@
 import 'package:beatask_flutter/features/customer/data/models/get_ratings_service_model.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_ratings_service_usecase.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_service/get_ratings_service_state.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_reviews_service/get_ratings_service_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class GetRatingsServiceCubit extends Cubit<GetRatingsServiceState> {

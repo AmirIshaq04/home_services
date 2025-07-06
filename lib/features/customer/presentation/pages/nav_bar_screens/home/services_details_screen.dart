@@ -6,8 +6,8 @@ import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit_state.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_service/add_ratings_service_cubit.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_service/add_ratings_service_state.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_reviews_service/add_ratings_reviews__service_state.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_reviews_service/add_ratings_reviews_service_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/service_details_widget.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
@@ -46,9 +46,15 @@ class ServicesDetailsScreen extends StatelessWidget {
           children: [
             ServiceDetailsWidget(
               onTapRating: () {
+                final comment = "nice";
+                final providerId = "685906991d26d5bd7157c34f";
+                final photo = "https://i.ibb.co/abc123/beat-icon.png";
+                final highlights = ["nice", "timely"];
+
                 final userId = "685906031d26d5bd7157c346";
                 final serviceId = "684fc57e18570a5c20a31e4c";
-                showRatingSheet(context, userId, serviceId);
+                showRatingSheet(context, userId, serviceId, comment, highlights,
+                    providerId, photo);
               },
               ratingCount: "4.5",
               reviewsCount: "(201)",
@@ -137,12 +143,20 @@ class ServicesDetailsScreen extends StatelessWidget {
     );
   }
 
-  void showRatingSheet(BuildContext context, String userId, String serviceId) {
+  void showRatingSheet(
+      BuildContext context,
+      String userId,
+      String serviceId,
+      String? comment,
+      List<String> highlights,
+      String providerId,
+      String photo) {
     double currentRating = 0.0;
     showDialog(
       context: context,
       builder: (context) {
-        return BlocBuilder<AddRatingsServiceCubit, AddRatingsServiceState>(
+        return BlocBuilder<AddRatingsReviewsServiceCubit,
+            AddRatingsReviewsServiceState>(
           builder: (context, state) {
             return AlertDialog(
               backgroundColor: PrimaryColors.whiteColor,
@@ -181,8 +195,12 @@ class ServicesDetailsScreen extends StatelessWidget {
                           return;
                         }
                         context
-                            .read<AddRatingsServiceCubit>()
+                            .read<AddRatingsReviewsServiceCubit>()
                             .addRatingsService(
+                                comment: comment ?? "",
+                                highlights: highlights,
+                                photo: photo,
+                                providerId: providerId,
                                 userId: userId,
                                 serviceId: serviceId,
                                 ratings: currentRating);

@@ -5,7 +5,7 @@ import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
-import 'package:beatask_flutter/features/customer/data/models/add_ratings_service_model.dart';
+import 'package:beatask_flutter/features/customer/data/models/add_ratings_reviews_service_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/add_review_service_model.dart';
 import 'package:dio/dio.dart';
 
@@ -58,10 +58,10 @@ class CustomerDatasource {
     }
   }
 
-  Future<ResponseModel> addServiceRatings(AddRatingsServiceModel model) async {
+  Future<ResponseModel> addServiceRatingsReviews(AddRatingsReviewsServiceModel model) async {
     try {
       final response = await _baseHttp.post(
-        endPointURL: ApiKeys.addServiceRatings,
+        endPointURL: ApiKeys.addRatingsReviews,
         addToCache: false,
         data: model.toJson(),
       );

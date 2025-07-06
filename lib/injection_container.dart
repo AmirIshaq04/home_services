@@ -28,7 +28,7 @@ import 'package:beatask_flutter/features/customer/data/repositories/customer_rep
 import 'package:beatask_flutter/features/customer/data/repositories/message_repository_impl.dart';
 import 'package:beatask_flutter/features/customer/domain/repositories/customer_repository.dart';
 import 'package:beatask_flutter/features/customer/domain/repositories/messages_repository.dart';
-import 'package:beatask_flutter/features/customer/domain/usecases/add_ratings_service_usecase.dart';
+import 'package:beatask_flutter/features/customer/domain/usecases/add_ratings_reviews_service_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/add_review_service_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_all_services_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_messages_usecase.dart';
@@ -38,11 +38,10 @@ import 'package:beatask_flutter/features/customer/domain/usecases/send_message.d
 import 'package:beatask_flutter/features/customer/domain/usecases/show_categories_usecase.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/customer/messages/messages_cubit.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/calendar/calendar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/get_all_services/get_all_services_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_service/add_ratings_service_cubit.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_service/get_ratings_service_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_reviews_service/add_ratings_reviews_service_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_reviews_service/get_ratings_service_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/recurring_booking/recurring_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/add_review_service_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/get_reviews_service_cubit.dart';
@@ -124,7 +123,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => SendNotificationsUsecases(sl()));
   sl.registerLazySingleton(() => ShowCategoriesUsecase(sl()));
   sl.registerLazySingleton(() => GetRatingsServiceUsecase(sl()));
-  sl.registerLazySingleton(() => AddRatingsServiceUse(sl()));
+  sl.registerLazySingleton(() => AddRatingsReviewsServiceUsecase(sl()));
   sl.registerLazySingleton(() => GetReviewsServiceUsecase(sl()));
   sl.registerLazySingleton(() => AddReviewServiceUsecase(sl()));
   sl.registerLazySingleton(() => GetAllServicesUsecase(sl()));
@@ -150,14 +149,15 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
-  sl.registerFactory(() => ShowNotificationsCubit(sl(),sl()));
+   sl.registerFactory(() => AddRatingsReviewsServiceCubit(sl()));
+  sl.registerFactory(() => ShowNotificationsCubit(sl(), sl()));
   sl.registerFactory(() => ReceiveNotificationsCubit(sl()));
   sl.registerFactory(() => SendNotificationsCubit(sl()));
   sl.registerFactory(() => ShowCategoriesCubit(sl()));
   sl.registerFactory(() => GetRatingsServiceCubit(sl()));
-  sl.registerFactory(() => AddRatingsServiceCubit(sl()));
-  sl.registerFactory(() => GetReviewsServiceCubit(sl()));
   sl.registerFactory(() => AddReviewServiceCubit(sl()));
+  sl.registerFactory(() => GetReviewsServiceCubit(sl()));
+  // sl.registerFactory(() => AddReviewServiceCubit(sl()));
   sl.registerFactory(() => RecurringBookingCubit());
   sl.registerFactory(() => GetAllServicesCubit(sl()));
   sl.registerFactory(() => GetServicesCubit(sl()));
