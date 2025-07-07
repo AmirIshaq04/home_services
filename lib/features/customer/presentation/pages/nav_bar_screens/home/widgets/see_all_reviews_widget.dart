@@ -9,14 +9,20 @@ import 'package:gap/gap.dart';
 class SeeAllReviewsWidget extends StatelessWidget {
   final String providerName;
   final String profileTitle;
-  final String ratingCount;
+  final double ratingCount;
   final String postedTime;
   final String review;
+  final String image;
+  final double initialRating;
+  final int maxRating;
   const SeeAllReviewsWidget(
       {super.key,
       required this.providerName,
       required this.profileTitle,
       required this.ratingCount,
+      required this.image,
+      required this.initialRating,
+      required this.maxRating,
       required this.postedTime,
       required this.review});
 
@@ -32,7 +38,7 @@ class SeeAllReviewsWidget extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 15,
-                  child: ImageView(Assets.images.main.reviewsImage.path),
+                  child: ImageView(image),
                 ),
                 const Gap(10),
                 Column(
@@ -77,13 +83,13 @@ class SeeAllReviewsWidget extends StatelessWidget {
                   size: 18,
                   filledIcon: Icons.star,
                   emptyIcon: Icons.star_border,
-                  onRatingChanged: (value) => debugPrint('$value'),
-                  initialRating: 3,
-                  maxRating: 5,
+                  onRatingChanged: null,
+                  initialRating: initialRating.toDouble(),
+                  maxRating: maxRating,
                 ),
                 const Gap(5),
                 Text(
-                  ratingCount,
+                  ratingCount.toString(),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontSize: 12,
                         color: PrimaryColors.selectPaymentTextColor,

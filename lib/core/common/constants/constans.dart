@@ -1,7 +1,6 @@
 import 'package:beatask_flutter/core/env/environment.dart';
 import 'package:beatask_flutter/core/env/types/staging.env.dart';
 
-import 'enums.dart';
 
 abstract class Constants {
   static const appName = "BEAT ASK";

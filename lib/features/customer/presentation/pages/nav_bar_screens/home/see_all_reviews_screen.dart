@@ -26,7 +26,7 @@ class _SeeAllReviewsScreenState extends State<SeeAllReviewsScreen> {
   @override
   void initState() {
     context.read<GetReviewsServiceCubit>().getServiceReview(
-          serviceId: "684fc57e18570a5c20a31e4c",
+          serviceId: "/684fc57e18570a5c20a31e4e",
           showLoader: true,
         );
     super.initState();
@@ -58,6 +58,7 @@ class _SeeAllReviewsScreenState extends State<SeeAllReviewsScreen> {
         listener: (context, state) {
           if (state is GetReviewServicFailure) {
             toast(state.error);
+            print(state.error);
           }
         },
         builder: (context, state) {
@@ -71,7 +72,8 @@ class _SeeAllReviewsScreenState extends State<SeeAllReviewsScreen> {
           }
           if (state is GetReviewServiceSuccess) {
             final reviews = state.reviews;
-
+            final baseUrl =
+                'https://3f47-2407-d000-f-607b-1c44-6546-767a-1f33.ngrok-free.app/uploads/';
             return Stack(
               children: [
                 Padding(
@@ -89,6 +91,7 @@ class _SeeAllReviewsScreenState extends State<SeeAllReviewsScreen> {
                         itemCount: reviews.length,
                         itemBuilder: (context, index) {
                           final review = reviews[index];
+                          print("ppp${review.photo}");
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -96,11 +99,14 @@ class _SeeAllReviewsScreenState extends State<SeeAllReviewsScreen> {
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 10.0),
                                 child: SeeAllReviewsWidget(
+                                  image: review.photo ?? '',
                                   profileTitle: "Ronnie Jason",
                                   providerName: "Beaverise User",
                                   postedTime: review.createdAt.timeAgo(),
-                                  ratingCount: "4.5",
-                                  review: review.review,
+                                  ratingCount: review.rating??1,
+                                  review: review.review??"",
+                                  initialRating: review.rating??1,
+                                  maxRating: 5,
                                 ),
                               ),
                               const Gap(20),

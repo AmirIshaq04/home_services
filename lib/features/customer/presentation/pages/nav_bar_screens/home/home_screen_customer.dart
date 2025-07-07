@@ -102,7 +102,7 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
                     ),
                     itemBuilder: (context, index) {
                       final baseUrl =
-                          'https://cdb1-2407-d000-f-a6a8-f8e6-6a49-501d-c429.ngrok-free.app/uploads/';
+                          'https://3f47-2407-d000-f-607b-1c44-6546-767a-1f33.ngrok-free.app/uploads/';
                       return ServiceCategoriesCardWidget(
                         image: '$baseUrl${category[index].image}',
                         text: category[index].name,
