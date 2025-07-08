@@ -8,6 +8,7 @@ import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubi
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/reset_password_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/customer/messages/messages_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/create_jobs/create_jobs_cubit.dart';
@@ -79,5 +80,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<ReceiveNotificationsCubit>(create: (_) => sl()),
     BlocProvider<ShowNotificationsCubit>(create: (_) => sl()),
     BlocProvider<CreateJobsCubit>(create: (_) => sl()),
+    BlocProvider<InstantBookingCubit>(create: (_) => sl()),
   ];
 }

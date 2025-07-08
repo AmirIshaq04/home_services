@@ -49,11 +49,10 @@ class BookingPaymentScreen extends StatelessWidget {
                       context
                           .read<CreatePaymentIntentCubit>()
                           .startStripePayment(
-                            amount: "202.00", // amount in cents, for $202.00
-                            userId:
-                                "685906031d26d5bd7157c346", // replace with actual userId
-                            providerId:
-                                "685906991d26d5bd7157c34f", // replace with actual providerId
+                            serviceId: "684fc57e18570a5c20a31e4e",
+                            amount: "202.00",
+                            userId: "685906031d26d5bd7157c346",
+                            providerId: "685906991d26d5bd7157c34f",
                           );
                     },
                   );

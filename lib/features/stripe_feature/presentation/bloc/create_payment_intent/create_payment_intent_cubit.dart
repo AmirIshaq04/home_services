@@ -13,23 +13,23 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
     required String amount,
     required String userId,
     required String providerId,
+    required String serviceId,
   }) async {
     try {
       emit(CreatePaymentIntentLoading());
 
-      ///  Create Payment Method
       final paymentMethod = await Stripe.instance.createPaymentMethod(
         params: PaymentMethodParams.card(
           paymentMethodData: PaymentMethodData(),
         ),
       );
 
-      ///  Call backend to create PaymentIntent with manual capture
       final model = CreatePaymentIntentModel(
         amount: amount,
         paymentMethodId: paymentMethod.id,
         providerId: providerId,
         userId: userId,
+        serviceId: serviceId,
       );
       final result = await _usecase.call(model);
 
@@ -37,16 +37,6 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
         if (response.statusCode == 200) {
           final clientSecret = response.data['clientSecret'];
           print("client secret in payment-intent$clientSecret");
-
-          ///  Confirm payment (authorize only, not capture)
-          await Stripe.instance.confirmPayment(
-            paymentIntentClientSecret: clientSecret,
-            data: PaymentMethodParams.cardFromMethodId(
-              paymentMethodData: PaymentMethodDataCardFromMethod(
-                paymentMethodId: paymentMethod.id,
-              ),
-            ),
-          );
 
           emit(CreatePaymentIntentSuccess(
             amount,

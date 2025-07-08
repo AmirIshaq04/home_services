@@ -7,6 +7,7 @@ import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/capture_payment_models.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/create_payment_intent_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/create_subscription_model.dart';
+import 'package:beatask_flutter/features/customer/data/models/instant_booking_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/stripe_account_link_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/stripe_create_account_model.dart';
 import 'package:dio/dio.dart';
@@ -14,6 +15,8 @@ import 'package:dio/dio.dart';
 class StripeDatasource {
   final BaseHttp _baseHttp;
   StripeDatasource(this._baseHttp);
+
+ 
 
   Future<ResponseModel> releasePayment(CapturePaymentModels model) async {
     try {
@@ -39,8 +42,14 @@ class StripeDatasource {
         data: decodedResponse,
       );
     } on DioException catch (e) {
-      kLog("DioException: ${e.message}");
-      throw ServerException(e.toString());
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.receiveTimeout) {
+        throw ServerException("No internet connection. Please try again.");
+      } else {
+        throw ServerException("Something went wrong: ${e.message}");
+      }
     } catch (e) {
       kLog("Unexpected Exception: $e");
       rethrow;
@@ -58,6 +67,7 @@ class StripeDatasource {
           "userId": model.userId,
           "providerId": model.providerId,
           "paymentMethodId": model.paymentMethodId,
+          "serviceId": model.serviceId,
         },
       );
       kLog("Raw API response: $response");
@@ -76,8 +86,14 @@ class StripeDatasource {
         data: decodedResponse,
       );
     } on DioException catch (e) {
-      kLog("DioException: ${e.message}");
-      throw ServerException(e.toString());
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.receiveTimeout) {
+        throw ServerException("No internet connection. Please try again.");
+      } else {
+        throw ServerException("Something went wrong: ${e.message}");
+      }
     } catch (e) {
       kLog("Unexpected Exception: $e");
       rethrow;
@@ -111,8 +127,14 @@ class StripeDatasource {
         data: decodedResponse,
       );
     } on DioException catch (e) {
-      kLog("DioException: ${e.message}");
-      throw ServerException(e.toString());
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.receiveTimeout) {
+        throw ServerException("No internet connection. Please try again.");
+      } else {
+        throw ServerException("Something went wrong: ${e.message}");
+      }
     } catch (e) {
       kLog("Unexpected Exception: $e");
       rethrow;
@@ -161,8 +183,14 @@ class StripeDatasource {
         data: decodedResponse,
       );
     } on DioException catch (e) {
-      kLog("DioException: ${e.message}");
-      throw ServerException(e.toString());
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.receiveTimeout) {
+        throw ServerException("No internet connection. Please try again.");
+      } else {
+        throw ServerException("Something went wrong: ${e.message}");
+      }
     } catch (e) {
       kLog("Unexpected Exception: $e");
       rethrow;

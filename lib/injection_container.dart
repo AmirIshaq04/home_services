@@ -35,8 +35,10 @@ import 'package:beatask_flutter/features/customer/domain/usecases/get_all_servic
 import 'package:beatask_flutter/features/customer/domain/usecases/get_messages_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_ratings_service_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_reviews_service_usecase.dart';
+import 'package:beatask_flutter/features/customer/domain/usecases/instant_booking_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/send_message.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/show_categories_usecase.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/customer/messages/messages_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/create_jobs/create_jobs_cubit.dart';
@@ -120,7 +122,8 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
-   sl.registerLazySingleton(() => CreateJobsUsecase(sl()));
+  sl.registerLazySingleton(() => InstantBookingUsecase(sl()));
+  sl.registerLazySingleton(() => CreateJobsUsecase(sl()));
   sl.registerLazySingleton(() => UnreadNotificationsUsecase(sl()));
   sl.registerLazySingleton(() => ReceiveNotificationsUsecase(sl()));
   sl.registerLazySingleton(() => SendNotificationsUsecases(sl()));
@@ -152,8 +155,9 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
-     sl.registerFactory(() => CreateJobsCubit(sl()));
-   sl.registerFactory(() => AddRatingsReviewsServiceCubit(sl()));
+  sl.registerFactory(() => InstantBookingCubit(sl()));
+  sl.registerFactory(() => CreateJobsCubit(sl()));
+  sl.registerFactory(() => AddRatingsReviewsServiceCubit(sl()));
   sl.registerFactory(() => ShowNotificationsCubit(sl(), sl()));
   sl.registerFactory(() => ReceiveNotificationsCubit(sl()));
   sl.registerFactory(() => SendNotificationsCubit(sl()));

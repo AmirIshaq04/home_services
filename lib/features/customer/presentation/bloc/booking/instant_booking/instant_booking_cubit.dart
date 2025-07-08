@@ -1,0 +1,52 @@
+import 'package:beatask_flutter/features/customer/data/models/instant_booking_model.dart';
+import 'package:beatask_flutter/features/customer/domain/usecases/instant_booking_usecase.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'package:beatask_flutter/core/services/log/log.dart';
+
+class InstantBookingCubit extends Cubit<InstantBookingState> {
+  final InstantBookingUsecase _usecase;
+  InstantBookingCubit(this._usecase) : super(InstantBookingInitial());
+
+  Future<void> createInstantBooking({
+    required String customerId,
+    required String providerId,
+    required String serviceId,
+    required String type,
+    required DateTime startDate,
+    required DateTime endDate,
+    required String amount,
+    required String stripePaymentIntentId,
+  }) async {
+    try {
+      emit(InstantBookingLoading());
+      final model = InstantBookingModel(
+          customerId: customerId,
+          providerId: providerId,
+          serviceId: serviceId,
+          type: type,
+          startDate: startDate,
+          endDate: endDate,
+          amount: amount,
+          stripePaymentIntentId: stripePaymentIntentId);
+
+      final result = await _usecase.call(model);
+
+      result.fold((response) async {
+        if (response.statusCode == 201) {
+          emit(InstantBookingSuccess(customerId, providerId, serviceId, type,
+              startDate, endDate, amount, stripePaymentIntentId));
+        } else {
+          emit(InstantBookingFailure("Failed to create PaymentIntent"));
+        }
+      }, (error) {
+        emit(InstantBookingFailure(error.message));
+        kLog("Stripe error: ${error.message}");
+      });
+    } catch (e) {
+      emit(InstantBookingFailure(e.toString()));
+      kLog("Stripe exception: $e");
+    }
+  }
+}

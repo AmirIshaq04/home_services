@@ -4,6 +4,7 @@ import 'package:beatask_flutter/features/stripe_feature/data/datasources/stripe_
 import 'package:beatask_flutter/features/stripe_feature/data/models/capture_payment_models.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/create_payment_intent_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/create_subscription_model.dart';
+import 'package:beatask_flutter/features/customer/data/models/instant_booking_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/stripe_account_link_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/stripe_create_account_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/domain/repositories/stripe_feature_repository.dart';
@@ -14,6 +15,9 @@ class StripeFeatureRepositoriesImpl extends StripeFeatureRepository {
   StripeFeatureRepositoriesImpl(this._stripeDatasource);
 
 //
+
+ 
+
   @override
   Future<Either<ResponseModel, Failure>> releasePayment(
       CapturePaymentModels model) async {
