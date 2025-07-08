@@ -1,11 +1,12 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
-import 'package:beatask_flutter/core/routes/routes_service.dart';
-import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/create_jobs/create_jobs_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/create_jobs/create_jobs_state.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
-import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notification_state.dart';
 import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notifications_cubit.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/features/widgets/snack_bar_helper.dart';
@@ -14,11 +15,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
-class SendRequestScreen extends StatelessWidget {
-  SendRequestScreen({super.key, this.selectedValue});
-  final List<String> options = ['Option 1', 'Option 2', 'Option 3'];
+class SendRequestScreen extends StatefulWidget {
+  const SendRequestScreen({super.key, this.selectedValue});
   final String? selectedValue;
 
+  @override
+  State<SendRequestScreen> createState() => _SendRequestScreenState();
+}
+
+class _SendRequestScreenState extends State<SendRequestScreen> {
+  @override
+  void initState() {
+    context.read<ShowCategoriesCubit>().showCategories();
+    super.initState();
+  }
+
+  String? _selectedCategoryId;
+  final TextEditingController descriptionController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,7 +45,7 @@ class SendRequestScreen extends StatelessWidget {
               fontSize: 16,
               color: Color(0xffB8B8B8),
             ),
-        text: "Calendar Booking",
+        text: "Service Request",
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
               fontSize: 18,
               color: Color(0xff181818),
@@ -52,9 +65,19 @@ class SendRequestScreen extends StatelessWidget {
         ),
         child: BottomAppBar(
           color: PrimaryColors.whiteColor,
-          child: BlocConsumer<SendNotificationsCubit, SendNotificationState>(
+          child: BlocConsumer<CreateJobsCubit, CreateJobsState>(
               listener: (context, state) {
-            if (state is SendNotificationFailure) {
+            if (state is CreateJobsSuccess) {
+              context.read<SendNotificationsCubit>().sendNotification(
+                    toUserId: "685906991d26d5bd7157c34f",
+                    title: "Job Created",
+                    type: "job",
+                    jobId: "job100",
+                    scheduledTime: DateTime.now(),
+                  );
+
+              SnackBarHelper.show(context, "Job created successfully");
+            } else if (state is CreateJobsFailure) {
               SnackBarHelper.show(
                 context,
                 state.error,
@@ -62,38 +85,31 @@ class SendRequestScreen extends StatelessWidget {
               );
             }
           }, builder: (context, state) {
-            // if (state is SendNotificationsLoading) {
-            //   return Center(
-            //     child: CircularProgressIndicator(
-            //       color: PrimaryColors.darkGreenColor,
-            //     ),
-            //   );
-            // }
+            final isLoading = state is CreateJobsLoading;
             return OrderStatusButton(
               onTap: () {
-                final toUserId = "685906991d26d5bd7157c34f";
-                final title = "second job";
-                final type = "job";
-                final jobId = "job100";
-                final scheduledTime = DateTime.now();
-                context.read<SendNotificationsCubit>().sendNotification(
-                    toUserId: toUserId,
-                    title: title,
-                    type: type,
-                    jobId: jobId,
-                    scheduledTime: scheduledTime);
-                //  navigationService.to(name: Routes.SENDREQUESTSUCCESS);
+                if (_selectedCategoryId == null) {
+                  SnackBarHelper.show(context, "Please select a category");
+                  return;
+                }
+                final description = descriptionController.text.trim();
+                context.read<CreateJobsCubit>().createJobs(
+                      categoryId: _selectedCategoryId!,
+                      description: description,
+                    );
               },
               height: context.height * 0.040,
               outerPadding: EdgeInsets.zero,
-              buttonColor: PrimaryColors.darkGreenColor,
-              text: "Post Now",
+              buttonColor:
+                  isLoading ? Colors.grey : PrimaryColors.darkGreenColor,
+              text: isLoading ? "Posting..." : "Post Now",
               borderRadius: AppBorderRadius.BORDER_RADIUS_27,
               textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontSize: 18,
                     color: PrimaryColors.whiteColor,
                   ),
-              borderColor: PrimaryColors.darkGreenColor,
+              borderColor:
+                  isLoading ? Colors.grey: PrimaryColors.darkGreenColor,
               padding: EdgeInsets.symmetric(horizontal: 11.0, vertical: 0),
             );
           }),
@@ -144,50 +160,61 @@ class SendRequestScreen extends StatelessWidget {
               ),
         ),
         const Gap(15),
-        DropdownButtonFormField<String>(
-          icon: Icon(
-            Icons.expand_more,
-            color: PrimaryColors.paymentFeeColor,
-          ),
-          hint: Text(
-            'Select Service Category',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: PrimaryColors.paymentFeeColor,
-                ),
-          ),
-          decoration: InputDecoration(
-            enabledBorder: OutlineInputBorder(
-              borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-              borderSide: BorderSide(
-                color: PrimaryColors.lightGray,
+        BlocBuilder<ShowCategoriesCubit, ShowCategoriesState>(
+            builder: (context, state) {
+          if (state is ShowCategoriesLoaded) {
+            final categories = state.categories;
+            return DropdownButtonFormField<String>(
+              dropdownColor: PrimaryColors.whiteColor,
+              icon: Icon(
+                Icons.expand_more,
+                color: PrimaryColors.paymentFeeColor,
               ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-              borderSide: BorderSide(
-                color: PrimaryColors.lightGray,
-              ),
-            ),
-            hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: PrimaryColors.darkBlack,
-                ),
-            border: OutlineInputBorder(),
-            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-          ),
-          value: selectedValue,
-          items: options.map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(
-                value,
+              hint: Text(
+                'Select Service Category',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: PrimaryColors.paymentFeeColor,
                     ),
               ),
+              decoration: InputDecoration(
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                  borderSide: BorderSide(
+                    color: PrimaryColors.lightGray,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                  borderSide: BorderSide(
+                    color: PrimaryColors.lightGray,
+                  ),
+                ),
+                hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: PrimaryColors.darkBlack,
+                    ),
+                border: OutlineInputBorder(),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+              ),
+              value: _selectedCategoryId,
+              items: categories.map((category) {
+                return DropdownMenuItem<String>(
+                  value: category.id,
+                  child: Text(
+                    category.name,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: PrimaryColors.paymentFeeColor,
+                        ),
+                  ),
+                );
+              }).toList(),
+              onChanged: (newValue) {
+                _selectedCategoryId = newValue;
+              },
             );
-          }).toList(),
-          onChanged: (newValue) {},
-        ),
+          }
+          return SizedBox.shrink();
+        }),
         const Gap(25),
         Text(
           "Description",
@@ -202,6 +229,8 @@ class SendRequestScreen extends StatelessWidget {
             borderRadius: AppBorderRadius.BORDER_RADIUS_8,
           ),
           child: TextField(
+            style: TextStyle(color: PrimaryColors.darkBlack),
+            controller: descriptionController,
             cursorColor: PrimaryColors.paymentFeeColor,
             cursorHeight: 18,
             maxLines: 3,

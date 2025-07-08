@@ -10,6 +10,7 @@ import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/r
 import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/customer/messages/messages_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/create_jobs/create_jobs_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/get_all_services/get_all_services_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_reviews_service/add_ratings_reviews_service_cubit.dart';
@@ -75,7 +76,8 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<GetRatingsServiceCubit>(create: (_) => sl()),
     BlocProvider<ShowCategoriesCubit>(create: (_) => sl()),
     BlocProvider<SendNotificationsCubit>(create: (_) => sl()),
-     BlocProvider<ReceiveNotificationsCubit>(create: (_) => sl()),
-       BlocProvider<ShowNotificationsCubit>(create: (_) => sl()),
+    BlocProvider<ReceiveNotificationsCubit>(create: (_) => sl()),
+    BlocProvider<ShowNotificationsCubit>(create: (_) => sl()),
+    BlocProvider<CreateJobsCubit>(create: (_) => sl()),
   ];
 }

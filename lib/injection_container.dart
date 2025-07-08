@@ -30,6 +30,7 @@ import 'package:beatask_flutter/features/customer/domain/repositories/customer_r
 import 'package:beatask_flutter/features/customer/domain/repositories/messages_repository.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/add_ratings_reviews_service_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/add_review_service_usecase.dart';
+import 'package:beatask_flutter/features/customer/domain/usecases/create_jobs_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_all_services_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_messages_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_ratings_service_usecase.dart';
@@ -38,6 +39,7 @@ import 'package:beatask_flutter/features/customer/domain/usecases/send_message.d
 import 'package:beatask_flutter/features/customer/domain/usecases/show_categories_usecase.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/order_status_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/customer/messages/messages_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/create_jobs/create_jobs_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/get_all_services/get_all_services_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_reviews_service/add_ratings_reviews_service_cubit.dart';
@@ -118,6 +120,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+   sl.registerLazySingleton(() => CreateJobsUsecase(sl()));
   sl.registerLazySingleton(() => UnreadNotificationsUsecase(sl()));
   sl.registerLazySingleton(() => ReceiveNotificationsUsecase(sl()));
   sl.registerLazySingleton(() => SendNotificationsUsecases(sl()));
@@ -149,6 +152,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+     sl.registerFactory(() => CreateJobsCubit(sl()));
    sl.registerFactory(() => AddRatingsReviewsServiceCubit(sl()));
   sl.registerFactory(() => ShowNotificationsCubit(sl(), sl()));
   sl.registerFactory(() => ReceiveNotificationsCubit(sl()));

@@ -16,7 +16,7 @@ import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:shimmer/shimmer.dart';
+
 
 class HomeScreenCustomer extends StatefulWidget {
   const HomeScreenCustomer({

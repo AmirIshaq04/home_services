@@ -4,12 +4,24 @@ import 'package:beatask_flutter/core/models/response_model.dart';
 import 'package:beatask_flutter/features/customer/data/datasources/customer_datasource.dart';
 import 'package:beatask_flutter/features/customer/data/models/add_ratings_reviews_service_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/add_review_service_model.dart';
+import 'package:beatask_flutter/features/customer/data/models/create_jobs_model.dart';
 import 'package:beatask_flutter/features/customer/domain/repositories/customer_repository.dart';
 import 'package:dartz/dartz.dart';
 
 class CustomerRepositoriesImpl extends CustomerRepository {
   final CustomerDatasource _customerDatasource;
   CustomerRepositoriesImpl(this._customerDatasource);
+
+  @override
+  Future<Either<ResponseModel, Failure>> createJobs(
+      CreateJobsModel model) async {
+    try {
+      final response = await _customerDatasource.createJobs(model);
+      return Left(response);
+    } on ServerException catch (e) {
+      return right(ServerFailure(e.toString()));
+    }
+  }
 
   @override
   Future<Either<ResponseModel, Failure>> showCategories() async {

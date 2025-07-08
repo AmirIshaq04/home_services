@@ -7,12 +7,46 @@ import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/customer/data/models/add_ratings_reviews_service_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/add_review_service_model.dart';
+import 'package:beatask_flutter/features/customer/data/models/create_jobs_model.dart';
 import 'package:dio/dio.dart';
 
 ///signature of all api events here
 class CustomerDatasource {
   final BaseHttp _baseHttp;
   CustomerDatasource(this._baseHttp);
+
+  Future<ResponseModel> createJobs(CreateJobsModel model) async {
+    try {
+      kLog("Sending job creation request with data: ${model.toJson()}");
+      final response = await _baseHttp.post(
+        endPointURL: ApiKeys.createJob,
+        addToCache: false,
+        data: model.toJson(),
+      );
+      final decodedReponse =
+          response is String ? json.decode(response) : response;
+      final dioResponse = _baseHttp.lastResponse;
+      return ResponseModel(
+        data: dioResponse?.data,
+        statusCode: dioResponse?.statusCode,
+        message: decodedReponse['message'],
+        error: decodedReponse['error'],
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.receiveTimeout) {
+        throw ServerException("No internet connection. Please try again.");
+      } else {
+        throw ServerException("Something went wrong: ${e.message}");
+      }
+    } catch (e, stackTrace) {
+      kLog("Unexpected error in createJobs: $e");
+      kLog("StackTrace:\n$stackTrace");
+      throw ServerException("Unexpected error: $e");
+    }
+  }
 
   Future<ResponseModel> showCategories() async {
     try {
@@ -58,7 +92,8 @@ class CustomerDatasource {
     }
   }
 
-  Future<ResponseModel> addServiceRatingsReviews(AddRatingsReviewsServiceModel model) async {
+  Future<ResponseModel> addServiceRatingsReviews(
+      AddRatingsReviewsServiceModel model) async {
     try {
       final response = await _baseHttp.post(
         endPointURL: ApiKeys.addRatingsReviews,
@@ -147,4 +182,6 @@ class CustomerDatasource {
       throw ServerException(e.toString());
     }
   }
+
+  //
 }
