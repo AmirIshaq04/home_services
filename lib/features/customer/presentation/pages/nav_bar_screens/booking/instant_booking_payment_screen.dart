@@ -118,7 +118,7 @@ class InstantBookingPaymentScreen extends StatelessWidget {
                 startDate: DateTime.now(),
                 endDate: DateTime.now(),
                 amount: "20",
-                stripePaymentIntentId: state.paymentMethodId, 
+               stripePaymentIntentId: state.stripePaymentIntentId, 
               );
 
           SnackBarHelper.show(context, "Your Booking has been confirmed!",

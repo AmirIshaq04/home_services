@@ -14,7 +14,7 @@
 //   final String userId;
 //   final String providerId;
 //   final String paymentethodId;
-  
+
 //   CreatePaymentIntentSuccess(
 //       this.amount, this.paymentethodId, this.providerId, this.userId);
 //   CreatePaymentIntentSuccess copyWith({
@@ -63,14 +63,10 @@ class CreatePaymentIntentSuccess extends CreatePaymentIntentState {
   final String providerId;
   final String paymentMethodId;
   final String clientSecret;
+  final String stripePaymentIntentId;
 
-  CreatePaymentIntentSuccess(
-    this.amount,
-    this.paymentMethodId,
-    this.providerId,
-    this.userId,
-    this.clientSecret,
-  );
+  CreatePaymentIntentSuccess(this.amount, this.paymentMethodId, this.providerId,
+      this.userId, this.clientSecret, this.stripePaymentIntentId);
 
   CreatePaymentIntentSuccess copyWith({
     String? amount,
@@ -78,6 +74,7 @@ class CreatePaymentIntentSuccess extends CreatePaymentIntentState {
     String? providerId,
     String? paymentMethodId,
     String? clientSecret,
+    String? stripePaymentIntentId,
   }) {
     return CreatePaymentIntentSuccess(
       amount ?? this.amount,
@@ -85,6 +82,7 @@ class CreatePaymentIntentSuccess extends CreatePaymentIntentState {
       providerId ?? this.providerId,
       userId ?? this.userId,
       clientSecret ?? this.clientSecret,
+     stripePaymentIntentId??this.stripePaymentIntentId,
     );
   }
 
@@ -95,6 +93,7 @@ class CreatePaymentIntentSuccess extends CreatePaymentIntentState {
         providerId,
         paymentMethodId,
         clientSecret,
+        stripePaymentIntentId,
       ];
 }
 
