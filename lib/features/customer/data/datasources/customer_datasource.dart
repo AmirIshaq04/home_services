@@ -38,6 +38,13 @@ class CustomerDatasource {
         data: decodedResponse,
       );
     } on DioException catch (e) {
+        kLog("DioException occurred!");
+    kLog("Status Code: ${e.response?.statusCode}");
+    kLog("Response Data: ${e.response?.data}");
+    kLog("Request Data: ${e.requestOptions.data}");
+    kLog("Request Path: ${e.requestOptions.path}");
+    kLog("Error Message: ${e.message}");
+
       if (e.type == DioExceptionType.connectionTimeout ||
           e.type == DioExceptionType.connectionError ||
           e.type == DioExceptionType.unknown ||

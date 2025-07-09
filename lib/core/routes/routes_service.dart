@@ -11,7 +11,7 @@ import 'package:beatask_flutter/features/customer/presentation/pages/background_
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_details_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_otp.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/booking_payment_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/instant_booking_payment_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/calendar_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/instant_booking_screen.dart';
@@ -79,7 +79,7 @@ abstract class Routes {
   static const HOMESCREENCUSTOMER = '/homeScreenCustomer';
   static const SEARCHSCREEN = '/searchScreen';
   static const SEARCHRESULTSSCREEN = '/searchResultsScreen';
-  static const BOOKINGPAYMENTSCREEN = '/bookingPaymentScreen';
+  static const INSTANTBOOKINGPAYMENTSCREEN = '/bookingPaymentScreen';
   static const CUSTOMERNAVBAR = '/customerNavBar';
   static const PROFESSIOANLOTPVERIFICATION = '/professionalOtpVerification';
   static const SERVICEDETAILSSCREEN = '/serviceDetailsScreen';
@@ -144,7 +144,7 @@ abstract class RouteServices {
     Routes.HOMESCREENCUSTOMER: (context) => HomeScreenCustomer(),
     Routes.SEARCHSCREEN: (context) => SearchScreen(),
     Routes.CUSTOMERNAVBAR: (context) => CustomerNavbar(),
-    Routes.BOOKINGPAYMENTSCREEN: (context) => BookingPaymentScreen(),
+    Routes.INSTANTBOOKINGPAYMENTSCREEN: (context) => InstantBookingPaymentScreen(),
     Routes.PROVIDERINFO: (context) => ProviderInfo(),
     Routes.PROFESSIOANLOTPVERIFICATION: (context) =>
         ProfessionalOtpVerification(),

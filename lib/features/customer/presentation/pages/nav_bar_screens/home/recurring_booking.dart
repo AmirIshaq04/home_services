@@ -33,7 +33,7 @@ class RecurringBooking extends StatelessWidget {
       body: CalendarScreenWidget(
         isRecurring: true,
         onTap: () {
-          navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
+         // navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
         },
       ),
     );

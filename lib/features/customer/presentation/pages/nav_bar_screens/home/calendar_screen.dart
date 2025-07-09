@@ -1,6 +1,4 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
-import 'package:beatask_flutter/core/routes/routes_service.dart';
-import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/widgets/calendar_screen_widget.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +26,7 @@ class CalendarScreen extends StatelessWidget {
       ),
       body: CalendarScreenWidget(
         onTap: () {
-          navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
+          //navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
         },
       ),
     );

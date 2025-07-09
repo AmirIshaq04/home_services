@@ -119,7 +119,7 @@ class BookingScreen extends StatelessWidget {
           subText: "Home Cleaning",
           status: "Awaiting",
           onTap: () {
-            navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
+            navigationService.to(name: Routes.INSTANTBOOKINGPAYMENTSCREEN);
           },
           statusTextColor: PrimaryColors.awaitingTextColor,
           statusButtonColor: PrimaryColors.awaitingContainerColor,
@@ -132,7 +132,7 @@ class BookingScreen extends StatelessWidget {
           subText: "Home Cleaning",
           status: "Unsuccessful",
           onTap: () {
-            navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
+            navigationService.to(name: Routes.INSTANTBOOKINGPAYMENTSCREEN);
           },
           statusTextColor: PrimaryColors.unsuccessfulTextColor,
           statusButtonColor: PrimaryColors.unsuccessfulContainerColor,

@@ -32,7 +32,7 @@ class InstantBookingScreen extends StatelessWidget {
       ),
       body: CalendarScreenWidget(
         onTap: () {
-          navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
+          navigationService.to(name: Routes.INSTANTBOOKINGPAYMENTSCREEN);
         },
       ),
     );

@@ -16,15 +16,6 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
     required String userId,
     required String providerId,
     required String serviceId,
-    required String amountForBooking,
-    required String customerId,
-    required String providerIdForBooking,
-    required String serviceIdForBooking,
-    required String type,
-   
-    required DateTime startDate,
-    required DateTime endDate,
-    required BuildContext context,
   }) async {
     try {
       emit(CreatePaymentIntentLoading());
@@ -52,16 +43,6 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
           print("client secret: $clientSecret");
           print("payment intent id: $paymentIntentId");
 
-          context.read<InstantBookingCubit>().createInstantBooking(
-                customerId: customerId,
-                providerId: providerIdForBooking,
-                serviceId: serviceIdForBooking,
-                type: type,
-                startDate: startDate,
-                endDate: endDate,
-                amount: amountForBooking,
-                stripePaymentIntentId: paymentIntentId,
-              );
           emit(CreatePaymentIntentSuccess(
             amount,
             paymentMethod.id,
