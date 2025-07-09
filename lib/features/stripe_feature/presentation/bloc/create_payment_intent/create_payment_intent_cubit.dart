@@ -1,3 +1,5 @@
+import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_cubit.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'create_payment_intent_state.dart';
@@ -14,6 +16,15 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
     required String userId,
     required String providerId,
     required String serviceId,
+    required String amountForBooking,
+    required String customerId,
+    required String providerIdForBooking,
+    required String serviceIdForBooking,
+    required String type,
+   
+    required DateTime startDate,
+    required DateTime endDate,
+    required BuildContext context,
   }) async {
     try {
       emit(CreatePaymentIntentLoading());
@@ -36,8 +47,21 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
       result.fold((response) async {
         if (response.statusCode == 200) {
           final clientSecret = response.data['clientSecret'];
-          print("client secret in payment-intent$clientSecret");
+          final paymentIntentId = response.data['paymentIntentId']; // 👈 this!
 
+          print("client secret: $clientSecret");
+          print("payment intent id: $paymentIntentId");
+
+          context.read<InstantBookingCubit>().createInstantBooking(
+                customerId: customerId,
+                providerId: providerIdForBooking,
+                serviceId: serviceIdForBooking,
+                type: type,
+                startDate: startDate,
+                endDate: endDate,
+                amount: amountForBooking,
+                stripePaymentIntentId: paymentIntentId,
+              );
           emit(CreatePaymentIntentSuccess(
             amount,
             paymentMethod.id,
