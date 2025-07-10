@@ -5,6 +5,8 @@ class InstantBookingModel {
   final String type;
   final DateTime startDate;
   final DateTime endDate;
+  final DateTime startTime;
+  final String instructions;
   final String amount;
   final String stripePaymentIntentId;
 
@@ -13,6 +15,8 @@ class InstantBookingModel {
       required this.providerId,
       required this.serviceId,
       required this.type,
+      required this.startTime,
+      required this.instructions,
       required this.startDate,
       required this.endDate,
       required this.amount,
@@ -26,6 +30,8 @@ class InstantBookingModel {
         "startDate": startDate.toIso8601String(),
         "endDate": endDate.toIso8601String(),
         "amount": amount,
+        "startTime": startTime.toIso8601String(),
+        "instructions": instructions,
         "stripePaymentIntentId": stripePaymentIntentId,
       };
 }

@@ -16,6 +16,8 @@ class InstantBookingCubit extends Cubit<InstantBookingState> {
     required String type,
     required DateTime startDate,
     required DateTime endDate,
+    required DateTime startTime,
+    required String instructions,
     required String amount,
     required String stripePaymentIntentId,
   }) async {
@@ -25,6 +27,8 @@ class InstantBookingCubit extends Cubit<InstantBookingState> {
           customerId: customerId,
           providerId: providerId,
           serviceId: serviceId,
+          startTime: startTime,
+          instructions: instructions,
           type: type,
           startDate: startDate,
           endDate: endDate,
@@ -35,8 +39,17 @@ class InstantBookingCubit extends Cubit<InstantBookingState> {
 
       result.fold((response) async {
         if (response.statusCode == 201) {
-          emit(InstantBookingSuccess(customerId, providerId, serviceId, type,
-              startDate, endDate, amount, stripePaymentIntentId));
+          emit(InstantBookingSuccess(
+              customerId,
+              providerId,
+              serviceId,
+              type,
+              amount,
+              startDate,
+              endDate,
+              startTime,
+              instructions,
+              stripePaymentIntentId));
         } else {
           emit(InstantBookingFailure("Failed to create PaymentIntent"));
         }
