@@ -14,22 +14,24 @@ import 'package:table_calendar/table_calendar.dart';
 class CalendarScreenWidget extends StatelessWidget {
   final Function() onTap;
   final bool isRecurring;
-  CalendarScreenWidget(
-      {super.key, required this.onTap, this.isRecurring = false});
+  final DateTime? selectedDay;
+  final DateTime focusDay;
+  final String? selectedTime;
+  final List<String> timeSlots;
+  final void Function(DateTime, DateTime) onDateSelected;
+  final void Function(String) onTimeSelected;
+  CalendarScreenWidget({
+    super.key,
+    required this.onTap,
+    this.isRecurring = false,
+    required this.selectedDay,
+    required this.focusDay,
+    required this.selectedTime,
+    required this.timeSlots,
+    required this.onDateSelected,
+    required this.onTimeSelected,
+  });
   final TextEditingController summaryController = TextEditingController();
-  final List<String> timeSlots = [
-    "08:00 AM",
-    "09:00 AM",
-    "10:00 AM",
-    "11:00 AM",
-    "12:00 PM",
-    "01:00 PM",
-    "02:00 PM",
-    "03:00 PM",
-    "04:00 PM",
-    "05:00 PM"
-  ];
-
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<RecurringBookingCubit>();
@@ -65,126 +67,118 @@ class CalendarScreenWidget extends StatelessWidget {
   }
 
   Widget _body(BuildContext context) {
-    return BlocBuilder<RecurringBookingCubit, RecurringBookingState>(
-      builder: (context, state) {
-        final cubit = context.read<RecurringBookingCubit>();
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Gap(10),
-            Text(
-              "Select Date",
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontSize: 20,
-                    color: PrimaryColors.selectPaymentTextColor,
-                  ),
-            ),
-            const Gap(15),
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                border: Border.all(
-                  color: PrimaryColors.lightGray,
-                ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Gap(10),
+        Text(
+          "Select Date",
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontSize: 20,
+                color: PrimaryColors.selectPaymentTextColor,
               ),
-              child: TableCalendar(
-                firstDay: DateTime.utc(2010, 10, 16),
-                lastDay: DateTime.utc(2030, 3, 14),
-                focusedDay: state.focusDay,
-                selectedDayPredicate: (day) =>
-                    isSameDay(state.selectedDayFromCalendar, day),
-                onDaySelected: (selectedDay, focusedDay) {
-                  cubit.selectDayFromCalendar(selectedDay, focusedDay);
-                  print("selected day$selectedDay");
-                  print("focus day $focusedDay");
-                },
-                headerStyle: HeaderStyle(
-                  formatButtonVisible: false,
-                  titleCentered: true,
-                  titleTextStyle: TextStyle(
-                    color: PrimaryColors.calendarDatesColor,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  leftChevronIcon: Icon(
-                    Icons.chevron_left,
-                    color: PrimaryColors.calendarDatesColor,
-                  ),
-                  rightChevronIcon: Icon(
-                    Icons.chevron_right,
-                    color: PrimaryColors.calendarDatesColor,
-                  ),
-                ),
-                calendarStyle: CalendarStyle(
-                  defaultTextStyle:
-                      TextStyle(color: PrimaryColors.calendarDatesColor),
-                  todayDecoration: BoxDecoration(
-                    color: PrimaryColors.darkGreenColor,
-                    shape: BoxShape.circle,
-                  ),
-                  selectedTextStyle: TextStyle(color: PrimaryColors.whiteColor),
-                  selectedDecoration: BoxDecoration(
-                    color: Colors.teal.withOpacity(0.3),
-                    shape: BoxShape.circle,
-                  ),
-                  outsideDaysVisible: false,
-                ),
+        ),
+        const Gap(15),
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+            border: Border.all(
+              color: PrimaryColors.lightGray,
+            ),
+          ),
+          child: TableCalendar(
+            firstDay: DateTime.utc(2010, 10, 16),
+            lastDay: DateTime.utc(2030, 3, 14),
+            focusedDay: focusDay,
+            selectedDayPredicate: (day) =>
+                isSameDay(selectedDay, day),
+            onDaySelected: onDateSelected,
+            headerStyle: HeaderStyle(
+              formatButtonVisible: false,
+              titleCentered: true,
+              titleTextStyle: TextStyle(
+                color: PrimaryColors.calendarDatesColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
+              leftChevronIcon: Icon(
+                Icons.chevron_left,
+                color: PrimaryColors.calendarDatesColor,
+              ),
+              rightChevronIcon: Icon(
+                Icons.chevron_right,
+                color: PrimaryColors.calendarDatesColor,
               ),
             ),
-            const Gap(20),
-            Text(
-              "Select Time",
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontSize: 20,
-                    color: PrimaryColors.selectPaymentTextColor,
-                  ),
+            calendarStyle: CalendarStyle(
+              defaultTextStyle:
+                  TextStyle(color: PrimaryColors.calendarDatesColor),
+              todayDecoration: BoxDecoration(
+                color: PrimaryColors.darkGreenColor,
+                shape: BoxShape.circle,
+              ),
+              selectedTextStyle: TextStyle(color: PrimaryColors.whiteColor),
+              selectedDecoration: BoxDecoration(
+                color: Colors.teal.withOpacity(0.3),
+                shape: BoxShape.circle,
+              ),
+              outsideDaysVisible: false,
             ),
-            const Gap(15),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: timeSlots.map((time) {
-                  final isSelected = state.selectedTimeFromCalendar == time;
-                  return GestureDetector(
-                    onTap: () {
-                      context.read<RecurringBookingCubit>().selectTime(time);
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 18, vertical: 8),
-                      margin: const EdgeInsets.only(right: 8),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? PrimaryColors.darkGreenColor
-                            : PrimaryColors.whiteColor,
-                        borderRadius: AppBorderRadius.BORDER_RADIUS_22,
-                        border: Border.all(
-                          color: isSelected
-                              ? PrimaryColors.darkGreenColor
-                              : PrimaryColors.lightBlack,
-                        ),
-                      ),
-                      child: Text(
-                        time,
-                        style: TextStyle(
-                          color: isSelected ? Colors.white : Colors.black,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+          ),
+        ),
+        const Gap(20),
+        Text(
+          "Select Time",
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontSize: 20,
+                color: PrimaryColors.selectPaymentTextColor,
+              ),
+        ),
+        const Gap(15),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: timeSlots.map((time) {
+                final isSelected = selectedTime == time; 
+              return GestureDetector(
+                onTap: () => onTimeSelected(time),
+                //  () {
+                //   context.read<RecurringBookingCubit>().selectTime(time);
+                // },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                  margin: const EdgeInsets.only(right: 8),
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? PrimaryColors.darkGreenColor
+                        : PrimaryColors.whiteColor,
+                    borderRadius: AppBorderRadius.BORDER_RADIUS_22,
+                    border: Border.all(
+                      color: isSelected
+                          ? PrimaryColors.darkGreenColor
+                          : PrimaryColors.lightBlack,
                     ),
-                  );
-                }).toList(),
-              ),
-            ),
-            if (isRecurring) ...[
-              const Gap(15),
-              recurringWidget(context),
-            ],
-          ],
-        ).padding(
-          EdgeInsets.symmetric(horizontal: 18.0, vertical: 10.0),
-        );
-      },
+                  ),
+                  child: Text(
+                    time,
+                    style: TextStyle(
+                      color: isSelected ? Colors.white : Colors.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+        if (isRecurring) ...[
+          const Gap(15),
+          recurringWidget(context),
+        ],
+      ],
+    ).padding(
+      EdgeInsets.symmetric(horizontal: 18.0, vertical: 10.0),
     );
   }
 
@@ -412,8 +406,10 @@ class CalendarScreenWidget extends StatelessWidget {
                           value: item,
                           child: Text(
                             item,
-                            style:
-                               Theme.of(context).textTheme.titleMedium?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
                                   fontSize: 14,
                                   color: PrimaryColors.recurringDropdownText,
                                 ),
@@ -487,8 +483,10 @@ class CalendarScreenWidget extends StatelessWidget {
                           value: item,
                           child: Text(
                             item,
-                            style:
-                                 Theme.of(context).textTheme.titleMedium?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
                                   fontSize: 14,
                                   color: PrimaryColors.recurringDropdownText,
                                 ),

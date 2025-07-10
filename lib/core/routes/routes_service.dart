@@ -144,7 +144,8 @@ abstract class RouteServices {
     Routes.HOMESCREENCUSTOMER: (context) => HomeScreenCustomer(),
     Routes.SEARCHSCREEN: (context) => SearchScreen(),
     Routes.CUSTOMERNAVBAR: (context) => CustomerNavbar(),
-    Routes.INSTANTBOOKINGPAYMENTSCREEN: (context) => InstantBookingPaymentScreen(),
+    // Routes.INSTANTBOOKINGPAYMENTSCREEN: (context) =>
+    //     InstantBookingPaymentScreen(),
     Routes.PROVIDERINFO: (context) => ProviderInfo(),
     Routes.PROFESSIOANLOTPVERIFICATION: (context) =>
         ProfessionalOtpVerification(),
@@ -188,6 +189,16 @@ abstract class RouteServices {
         if (settings.name == Routes.SEARCHRESULTSSCREEN) {
           final args = settings.arguments as Map<String, dynamic>;
           return SerachResultsScreen(selectedText: args["selectedText"]);
+        }
+        if (settings.name == Routes.INSTANTBOOKINGPAYMENTSCREEN) {
+          final args = settings.arguments as Map<String, dynamic>? ?? {};
+          final selectedDate = args['selectedDate'] as DateTime?;
+          final selectedTime = args['selectedTime'].toString();
+
+          return InstantBookingPaymentScreen(
+            selectedDate: selectedDate,
+            selectedTime: selectedTime,
+          );
         }
         if (settings.name == Routes.OTPVERIFICATION) {
           // if (settings.arguments != null) {

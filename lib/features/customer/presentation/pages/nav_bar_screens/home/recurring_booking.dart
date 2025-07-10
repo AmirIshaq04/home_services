@@ -30,12 +30,13 @@ class RecurringBooking extends StatelessWidget {
               color: Color(0xff181818),
             ),
       ),
-      body: CalendarScreenWidget(
-        isRecurring: true,
-        onTap: () {
-         // navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
-        },
-      ),
+      body:Column()
+      //  CalendarScreenWidget(
+      //   isRecurring: true,
+      //   onTap: () {
+      //    // navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
+      //   },
+      // ),
     );
   }
 }

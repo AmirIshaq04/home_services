@@ -24,11 +24,12 @@ class CalendarScreen extends StatelessWidget {
               color: Color(0xff181818),
             ),
       ),
-      body: CalendarScreenWidget(
-        onTap: () {
-          //navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
-        },
-      ),
+      body: Column(),
+      // CalendarScreenWidget(
+      //   onTap: () {
+      //     //navigationService.to(name: Routes.BOOKINGPAYMENTSCREEN);
+      //   },
+      // ),
     );
   }
 }

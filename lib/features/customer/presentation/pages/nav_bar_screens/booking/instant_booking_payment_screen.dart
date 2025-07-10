@@ -10,7 +10,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_cubit.dart';
 
 class InstantBookingPaymentScreen extends StatelessWidget {
-  const InstantBookingPaymentScreen({super.key});
+  final DateTime? selectedDate;
+  final String selectedTime;
+  const InstantBookingPaymentScreen(
+      {super.key, this.selectedDate, required this.selectedTime});
 
   @override
   Widget build(BuildContext context) {
@@ -20,18 +23,17 @@ class InstantBookingPaymentScreen extends StatelessWidget {
           SnackBarHelper.show(context, state.message,
               backgroundColor: PrimaryColors.lightGray);
         } else if (state is CreatePaymentIntentSuccess) {
-        
           context.read<InstantBookingCubit>().createInstantBooking(
                 customerId: "68402277fce24cc36309de4c",
                 providerId: "685906991d26d5bd7157c34f",
                 serviceId: "684fc57e18570a5c20a31e4e",
                 type: "calendar",
-                startTime: DateTime.now(),
+                startTime: selectedTime,
                 instructions: "from mobile",
-                startDate: DateTime.now(),
+                startDate: selectedDate??DateTime.now(),
                 endDate: DateTime.now(),
                 amount: "20",
-               stripePaymentIntentId: state.stripePaymentIntentId, 
+                stripePaymentIntentId: state.stripePaymentIntentId,
               );
 
           SnackBarHelper.show(context, "Your Booking has been confirmed!",

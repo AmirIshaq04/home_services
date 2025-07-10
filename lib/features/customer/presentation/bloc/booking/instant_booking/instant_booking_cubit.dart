@@ -7,7 +7,21 @@ import 'package:beatask_flutter/core/services/log/log.dart';
 
 class InstantBookingCubit extends Cubit<InstantBookingState> {
   final InstantBookingUsecase _usecase;
-  InstantBookingCubit(this._usecase) : super(InstantBookingInitial());
+  InstantBookingCubit(this._usecase)
+      : super(InstantBookingCalendarState(focusDay: DateTime.now()));
+      
+  void selectDayFromCalendar(DateTime selectedDay, DateTime focusedDay) {
+    final current = state as InstantBookingCalendarState;
+    emit(current.copyWith(
+      selectedDayFromCalendar: selectedDay,
+      focusDay: focusedDay,
+    ));
+  }
+
+  void selectTime(String time) {
+    final current = state as InstantBookingCalendarState;
+    emit(current.copyWith(selectedTimeFromCalendar: time));
+  }
 
   Future<void> createInstantBooking({
     required String customerId,
@@ -16,7 +30,7 @@ class InstantBookingCubit extends Cubit<InstantBookingState> {
     required String type,
     required DateTime startDate,
     required DateTime endDate,
-    required DateTime startTime,
+    required String startTime,
     required String instructions,
     required String amount,
     required String stripePaymentIntentId,

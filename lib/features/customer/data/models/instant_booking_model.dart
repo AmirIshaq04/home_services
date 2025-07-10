@@ -5,7 +5,7 @@ class InstantBookingModel {
   final String type;
   final DateTime startDate;
   final DateTime endDate;
-  final DateTime startTime;
+  final String startTime;
   final String instructions;
   final String amount;
   final String stripePaymentIntentId;
@@ -30,7 +30,7 @@ class InstantBookingModel {
         "startDate": startDate.toIso8601String(),
         "endDate": endDate.toIso8601String(),
         "amount": amount,
-        "startTime": startTime.toIso8601String(),
+        "startTime": startTime,
         "instructions": instructions,
         "stripePaymentIntentId": stripePaymentIntentId,
       };
