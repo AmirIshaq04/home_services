@@ -51,6 +51,7 @@ class InstantBookingScreen extends StatelessWidget {
           final cubit = context.read<InstantBookingCubit>();
           if (state is InstantBookingCalendarState) {
             return CalendarScreenWidget(
+              bookingType:BookingType.instant ,
               selectedTime: state.selectedTimeFromCalendar,
               timeSlots: timeSlots,
               selectedDay: state.selectedDayFromCalendar,

@@ -11,9 +11,12 @@ import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+enum BookingType { instant, calendar, recurring }
+
 class CalendarScreenWidget extends StatelessWidget {
   final Function() onTap;
   final bool isRecurring;
+  final BookingType bookingType;
   final DateTime? selectedDay;
   final DateTime focusDay;
   final String? selectedTime;
@@ -24,6 +27,7 @@ class CalendarScreenWidget extends StatelessWidget {
     super.key,
     required this.onTap,
     this.isRecurring = false,
+    required this.bookingType,
     required this.selectedDay,
     required this.focusDay,
     required this.selectedTime,
@@ -87,11 +91,24 @@ class CalendarScreenWidget extends StatelessWidget {
             ),
           ),
           child: TableCalendar(
+            enabledDayPredicate: (day) {
+              final now = DateTime.now();
+              final today = DateTime(now.year, now.month, now.day);
+              final dateOnly = DateTime(day.year, day.month, day.day);
+              switch (bookingType) {
+                case BookingType.instant:
+                  return dateOnly.isAtSameMomentAs(today);
+                case BookingType.calendar:
+                  return dateOnly.isAfter(today);
+                case BookingType.recurring:
+                  return dateOnly.isAtSameMomentAs(today) ||
+                      dateOnly.isAfter(today);
+              }
+            },
             firstDay: DateTime.utc(2010, 10, 16),
             lastDay: DateTime.utc(2030, 3, 14),
             focusedDay: focusDay,
-            selectedDayPredicate: (day) =>
-                isSameDay(selectedDay, day),
+            selectedDayPredicate: (day) => isSameDay(selectedDay, day),
             onDaySelected: onDateSelected,
             headerStyle: HeaderStyle(
               formatButtonVisible: false,
@@ -139,12 +156,9 @@ class CalendarScreenWidget extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: timeSlots.map((time) {
-                final isSelected = selectedTime == time; 
+              final isSelected = selectedTime == time;
               return GestureDetector(
                 onTap: () => onTimeSelected(time),
-                //  () {
-                //   context.read<RecurringBookingCubit>().selectTime(time);
-                // },
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 18, vertical: 8),

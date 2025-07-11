@@ -1,4 +1,5 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/booking/calendar_booking/calendar_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/payment_method_widget.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_state.dart';
@@ -7,12 +8,11 @@ import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/features/widgets/snack_bar_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_cubit.dart';
 
-class InstantBookingPaymentScreen extends StatelessWidget {
-  final DateTime? selectedDate;
+class CalendarBookingPaymentScreen extends StatelessWidget {
+  final DateTime?selectedDate;
   final String selectedTime;
-  const InstantBookingPaymentScreen(
+  const CalendarBookingPaymentScreen(
       {super.key, this.selectedDate, required this.selectedTime});
 
   @override
@@ -23,7 +23,7 @@ class InstantBookingPaymentScreen extends StatelessWidget {
           SnackBarHelper.show(context, state.message,
               backgroundColor: PrimaryColors.lightGray);
         } else if (state is CreatePaymentIntentSuccess) {
-          context.read<InstantBookingCubit>().createInstantBooking(
+          context.read<CalendarBookingCubit>().createCalendarBooking(
                 customerId: "68402277fce24cc36309de4c",
                 providerId: "685906991d26d5bd7157c34f",
                 serviceId: "684fc57e18570a5c20a31e4e",
@@ -31,7 +31,7 @@ class InstantBookingPaymentScreen extends StatelessWidget {
                 startTime: selectedTime,
                 instructions: "from mobile",
                 startDate: selectedDate??DateTime.now(),
-                endDate: DateTime.now(),
+                endDate: selectedDate??DateTime.now(),
                 amount: "20",
                 stripePaymentIntentId: state.stripePaymentIntentId,
               );
@@ -75,6 +75,7 @@ class InstantBookingPaymentScreen extends StatelessWidget {
                       return PaymentBottomSheet(
                         totalFee: "202",
                         onPayTap: () {
+
                           Navigator.pop(context);
                           context
                               .read<CreatePaymentIntentCubit>()

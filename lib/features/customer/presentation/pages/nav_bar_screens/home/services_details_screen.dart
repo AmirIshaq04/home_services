@@ -283,7 +283,7 @@ class ServicesDetailsScreen extends StatelessWidget {
               ),
               _bookingOption(
                 onTap: () {
-                  navigationService.to(name: Routes.CALENDARSCREEN);
+                  navigationService.to(name: Routes.CALENDARBOOKINGSCREEN);
                 },
                 context: context,
                 image: Assets.images.userProfile.calendar.path,

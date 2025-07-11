@@ -11,10 +11,11 @@ import 'package:beatask_flutter/features/customer/presentation/pages/background_
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_details_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_otp.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/instant_booking_payment_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/calendar_booking_payment_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/instant_booking_payment_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/calendar_screen.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/instant_booking_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/calendar_booking_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/instant_booking_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/provider_info.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/recurring_booking.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/search_screen.dart';
@@ -92,7 +93,7 @@ abstract class Routes {
   static const REVIEWSSCREEN = '/reviewsScreen';
   static const LANGUAGESSCREEN = '/languagesScreen';
   static const DEACTIVATEACCOUNT = '/deactivateAccount';
-  static const CALENDARSCREEN = '/calendarScreen';
+  static const CALENDARBOOKINGSCREEN = '/calendarBookingScreen';
   static const MESSAGE = '/message';
   static const SENDREQUESTSCREEN = '/sendRequestScreen';
   static const SENDREQUESTSUCCESS = '/sedRequestSuccess';
@@ -114,6 +115,7 @@ abstract class Routes {
   static const RECURRINGBOOKING = '/recurringBooking';
   static const SEEALLREVIEWS = '/seeAllReviews';
   static const SHOWNOTIFICATIONS = '/showNotifications';
+  static const CALENDARBOOKINGPAYMENTSCREEN = '/calendarBookingPaymentScreen';
 }
 
 abstract class RouteServices {
@@ -158,7 +160,7 @@ abstract class RouteServices {
     Routes.REVIEWSSCREEN: (context) => ReviewsScreen(),
     Routes.LANGUAGESSCREEN: (context) => LaguagesScreen(),
     Routes.DEACTIVATEACCOUNT: (context) => DeactivateAccount(),
-    Routes.CALENDARSCREEN: (context) => CalendarScreen(),
+    Routes.CALENDARBOOKINGSCREEN: (context) => CalendarBookingScreen(),
     Routes.MESSAGE: (context) => MessageScreen(),
     Routes.SENDREQUESTSCREEN: (context) => SendRequestScreen(),
     Routes.SENDREQUESTSUCCESS: (context) => SendRequestSuccess(),
@@ -200,16 +202,17 @@ abstract class RouteServices {
             selectedTime: selectedTime,
           );
         }
+        if (settings.name == Routes.CALENDARBOOKINGPAYMENTSCREEN) {
+          final args = settings.arguments as Map<String, dynamic>? ?? {};
+          final selectedDate = args['selectedDate'] as DateTime;
+          final selectedTime = args['selectedTime'].toString();
+
+          return CalendarBookingPaymentScreen(
+            selectedDate: selectedDate,
+            selectedTime: selectedTime,
+          );
+        }
         if (settings.name == Routes.OTPVERIFICATION) {
-          // if (settings.arguments != null) {
-          //   final arg = settings.arguments as Map<String, dynamic>;
-          //   kLog(arg.toString());
-          //   return OtpScreen(
-          //     user: User.fromJson(arg["user"]),
-          //     isProfessional: arg["isProfessional"],
-          //   );
-          // }
-          // In RouteServices.onGenerateRoute:
           if (settings.name == Routes.OTPVERIFICATION) {
             final args = settings.arguments as Map<String, dynamic>? ?? {};
             return OtpScreen(

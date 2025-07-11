@@ -7,6 +7,7 @@ import 'package:beatask_flutter/core/services/http/base_http.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/customer/data/models/add_ratings_reviews_service_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/add_review_service_model.dart';
+import 'package:beatask_flutter/features/customer/data/models/calendar_booking_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/create_jobs_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/instant_booking_model.dart';
 import 'package:dio/dio.dart';
@@ -16,7 +17,39 @@ class CustomerDatasource {
   final BaseHttp _baseHttp;
   CustomerDatasource(this._baseHttp);
 
-   Future<ResponseModel> createInstantBooking(InstantBookingModel model) async {
+  Future<ResponseModel> createCalendarBooking(CalendarBookingModel model) async {
+    try {
+      final response = await _baseHttp.post(
+        endPointURL: ApiKeys.calendarBooking,
+        data: model.toJson(),
+      );
+      kLog("Raw API response: $response");
+      final decodedResponse =
+          response is String ? json.decode(response) : response;
+      final dioResponse = _baseHttp.lastResponse;
+      kLog("Decoded API response: $decodedResponse");
+      return ResponseModel(
+        message: decodedResponse['message'] ?? '',
+        error: decodedResponse["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+        data: decodedResponse,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.receiveTimeout) {
+        throw ServerException("No internet connection. Please try again.");
+      } else {
+        throw ServerException("Something went wrong: ${e.message}");
+      }
+    } catch (e) {
+      kLog("Unexpected Exception: $e");
+      rethrow;
+    }
+  }
+
+  Future<ResponseModel> createInstantBooking(InstantBookingModel model) async {
     try {
       final response = await _baseHttp.post(
         endPointURL: ApiKeys.instantBooking,
@@ -38,12 +71,12 @@ class CustomerDatasource {
         data: decodedResponse,
       );
     } on DioException catch (e) {
-        kLog("DioException occurred!");
-    kLog("Status Code: ${e.response?.statusCode}");
-    kLog("Response Data: ${e.response?.data}");
-    kLog("Request Data: ${e.requestOptions.data}");
-    kLog("Request Path: ${e.requestOptions.path}");
-    kLog("Error Message: ${e.message}");
+      kLog("DioException occurred!");
+      kLog("Status Code: ${e.response?.statusCode}");
+      kLog("Response Data: ${e.response?.data}");
+      kLog("Request Data: ${e.requestOptions.data}");
+      kLog("Request Path: ${e.requestOptions.path}");
+      kLog("Error Message: ${e.message}");
 
       if (e.type == DioExceptionType.connectionTimeout ||
           e.type == DioExceptionType.connectionError ||
@@ -77,8 +110,7 @@ class CustomerDatasource {
         error: decodedReponse['error'],
       );
     } on DioException catch (e) {
-      if (
-        e.type == DioExceptionType.connectionTimeout ||
+      if (e.type == DioExceptionType.connectionTimeout ||
           e.type == DioExceptionType.connectionError ||
           e.type == DioExceptionType.unknown ||
           e.type == DioExceptionType.receiveTimeout) {
