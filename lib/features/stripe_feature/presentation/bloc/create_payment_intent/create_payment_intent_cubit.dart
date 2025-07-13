@@ -36,8 +36,7 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
       result.fold((response) async {
         if (response.statusCode == 200) {
           final clientSecret = response.data['clientSecret'];
-          final stripepaymentIntentId = response.data['paymentIntentId']; // 👈 this!
-
+          final stripepaymentIntentId = response.data['paymentIntentId']; 
           print("client secret: $clientSecret");
           print("payment intent id: $stripepaymentIntentId");
 

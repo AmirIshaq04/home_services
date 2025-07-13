@@ -5,14 +5,14 @@ abstract class CalendarBookingState extends Equatable {
   List<Object?> get props => [];
 }
 class CalendarBookingCalendarState extends CalendarBookingState {
-  final DateTime? selectedDayFromCalendar;
+  final DateTime selectedDayFromCalendar;
   final DateTime focusDay;
-  final String? selectedTimeFromCalendar;
+  final String selectedTimeFromCalendar;
 
   CalendarBookingCalendarState({
-    this.selectedDayFromCalendar,
+   required this.selectedDayFromCalendar,
     required this.focusDay,
-    this.selectedTimeFromCalendar,
+   required this.selectedTimeFromCalendar,
   });
 
   CalendarBookingCalendarState copyWith({

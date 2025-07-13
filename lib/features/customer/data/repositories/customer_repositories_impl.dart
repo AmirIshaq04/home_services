@@ -7,12 +7,24 @@ import 'package:beatask_flutter/features/customer/data/models/add_review_service
 import 'package:beatask_flutter/features/customer/data/models/calendar_booking_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/create_jobs_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/instant_booking_model.dart';
+import 'package:beatask_flutter/features/customer/data/models/recurring/recurring_booking_model.dart';
 import 'package:beatask_flutter/features/customer/domain/repositories/customer_repository.dart';
 import 'package:dartz/dartz.dart';
 
 class CustomerRepositoriesImpl extends CustomerRepository {
   final CustomerDatasource _customerDatasource;
   CustomerRepositoriesImpl(this._customerDatasource);
+
+  @override
+  Future<Either<ResponseModel, Failure>> createRecurringBooking(
+      RecurringBookingModel model) async {
+    try {
+      final response = await _customerDatasource.createRecurringBooking(model);
+      return Left(response);
+    } catch (e) {
+      return Right(ServerFailure(e.toString()));
+    }
+  }
 
   @override
   Future<Either<ResponseModel, Failure>> createCalendarBooking(

@@ -8,7 +8,13 @@ import 'package:beatask_flutter/core/services/log/log.dart';
 class CalendarBookingCubit extends Cubit<CalendarBookingState> {
   final CalendarBookingUsecase _usecase;
   CalendarBookingCubit(this._usecase)
-      : super(CalendarBookingCalendarState(focusDay: DateTime.now(),));
+      : super(CalendarBookingCalendarState(
+          selectedDayFromCalendar: DateTime.now().add(Duration(days: 1)),
+          focusDay: DateTime.now(),
+          selectedTimeFromCalendar: "08:00 AM",
+        ));
+  String? _bookingErrorMessage;
+  String? get bookingErrorMessage => _bookingErrorMessage;
 
   void selectDayFromCalendar(DateTime selectedDay, DateTime focusedDay) {
     final current = state as CalendarBookingCalendarState;
@@ -65,14 +71,28 @@ class CalendarBookingCubit extends Cubit<CalendarBookingState> {
               instructions,
               stripePaymentIntentId));
         } else {
-          emit(CalendarBookingFailure("Failed to create PaymentIntent"));
+          emit(CalendarBookingCalendarState(
+            selectedDayFromCalendar: startDate,
+            focusDay: DateTime.now(),
+            selectedTimeFromCalendar: startTime,
+          ));
+          _bookingErrorMessage = response.data['error'] ?? "Booking failed";
         }
       }, (error) {
-        emit(CalendarBookingFailure(error.message));
-        kLog("Stripe error: ${error.message}");
+        emit(CalendarBookingCalendarState(
+          selectedDayFromCalendar: startDate,
+          focusDay: DateTime.now(),
+          selectedTimeFromCalendar: startTime,
+        ));
+        _bookingErrorMessage = kLog("Stripe error: ${error.message}");
       });
     } catch (e) {
-      emit(CalendarBookingFailure(e.toString()));
+      emit(CalendarBookingCalendarState(
+        selectedDayFromCalendar: startDate,
+        focusDay: DateTime.now(),
+        selectedTimeFromCalendar: startTime,
+      ));
+
       kLog("Stripe exception: $e");
     }
   }

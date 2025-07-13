@@ -16,8 +16,9 @@ import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_scr
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/customer_navbar.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/calendar_booking_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/instant_booking_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/recurring_booking_payment_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/provider_info.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/recurring_booking.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/recurring_booking.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/search_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/see_all_reviews_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_screen.dart';
@@ -116,6 +117,7 @@ abstract class Routes {
   static const SEEALLREVIEWS = '/seeAllReviews';
   static const SHOWNOTIFICATIONS = '/showNotifications';
   static const CALENDARBOOKINGPAYMENTSCREEN = '/calendarBookingPaymentScreen';
+   static const RECURRINGBOOKINGPAYMENTSCREEN = '/recurringBookingPaymentScreen';
 }
 
 abstract class RouteServices {
@@ -208,6 +210,16 @@ abstract class RouteServices {
           final selectedTime = args['selectedTime'].toString();
 
           return CalendarBookingPaymentScreen(
+            selectedDate: selectedDate,
+            selectedTime: selectedTime,
+          );
+        }
+        if (settings.name == Routes.RECURRINGBOOKINGPAYMENTSCREEN) {
+          final args = settings.arguments as Map<String, dynamic>? ?? {};
+          final selectedDate = args['selectedDate'] as DateTime;
+          final selectedTime = args['selectedTime'].toString();
+
+          return RecurringBookingPaymentScreen(
             selectedDate: selectedDate,
             selectedTime: selectedTime,
           );

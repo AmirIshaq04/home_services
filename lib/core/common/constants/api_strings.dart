@@ -27,5 +27,6 @@ abstract class ApiKeys {
   static String get unreadNotifications => "/notifications/unread-count";
   static String get createJob => "/jobs";
   static String get instantBooking => "/bookings/create";
-   static String get calendarBooking => "/bookings/create";
+  static String get calendarBooking => "/bookings/create";
+  static String get recurringBooking => "/bookings/create";
 }

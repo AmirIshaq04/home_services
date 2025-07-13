@@ -37,6 +37,7 @@ import 'package:beatask_flutter/features/customer/domain/usecases/get_messages_u
 import 'package:beatask_flutter/features/customer/domain/usecases/get_ratings_service_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/get_reviews_service_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/instant_booking_usecase.dart';
+import 'package:beatask_flutter/features/customer/domain/usecases/recurring_booking_usecase.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/send_message.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/show_categories_usecase.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/calendar_booking/calendar_booking_cubit.dart';
@@ -48,7 +49,7 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/home_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_reviews_service/add_ratings_reviews_service_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/ratings_reviews_service/get_ratings_service_cubit.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/recurring_booking/recurring_booking_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/booking/recurring_booking/recurring_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/add_review_service_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/service_review/get_reviews_service_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_cubit.dart';
@@ -83,6 +84,7 @@ import 'package:beatask_flutter/features/stripe_feature/domain/usecases/create_s
 import 'package:beatask_flutter/features/stripe_feature/domain/usecases/release_payment_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/domain/usecases/stripe_account_link_usecase.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/account_link/account_link_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/card_validation/card_validation_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_subscription/create_subscription_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/release_payment/release_payment_cubit.dart';
@@ -124,6 +126,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+  sl.registerLazySingleton(() => RecurringBookingUsecase(sl()));
   sl.registerLazySingleton(() => CalendarBookingUsecase(sl()));
   sl.registerLazySingleton(() => InstantBookingUsecase(sl()));
   sl.registerLazySingleton(() => CreateJobsUsecase(sl()));
@@ -158,6 +161,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+  sl.registerFactory(() => CardValidationCubit());
   sl.registerFactory(() => CalendarBookingCubit(sl()));
   sl.registerFactory(() => InstantBookingCubit(sl()));
   sl.registerFactory(() => CreateJobsCubit(sl()));
@@ -170,7 +174,7 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => AddReviewServiceCubit(sl()));
   sl.registerFactory(() => GetReviewsServiceCubit(sl()));
   // sl.registerFactory(() => AddReviewServiceCubit(sl()));
-  sl.registerFactory(() => RecurringBookingCubit());
+  sl.registerFactory(() => RecurringBookingCubit(sl()));
   sl.registerFactory(() => GetAllServicesCubit(sl()));
   sl.registerFactory(() => GetServicesCubit(sl()));
   sl.registerFactory(() => DeleteAccountCubit(sl()));

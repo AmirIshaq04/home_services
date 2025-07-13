@@ -40,7 +40,7 @@ class CalendarBookingScreen extends StatelessWidget {
               fontSize: 16,
               color: Color(0xffB8B8B8),
             ),
-        text: "Instant Booking",
+        text: "Calendar Booking",
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
               fontSize: 18,
               color: Color(0xff181818),
@@ -51,7 +51,7 @@ class CalendarBookingScreen extends StatelessWidget {
           final cubit = context.read<CalendarBookingCubit>();
           if (state is CalendarBookingCalendarState) {
             return CalendarScreenWidget(
-               bookingType:BookingType.calendar,
+              bookingType: BookingType.calendar,
               selectedTime: state.selectedTimeFromCalendar,
               timeSlots: timeSlots,
               selectedDay: state.selectedDayFromCalendar,
@@ -73,11 +73,37 @@ class CalendarBookingScreen extends StatelessWidget {
                 }
               },
               onTap: () {
-                navigationService
-                    .to(name: Routes.CALENDARBOOKINGPAYMENTSCREEN, arguments: {
-                  'selectedDate': state.selectedDayFromCalendar,
-                  'selectedTime': state.selectedTimeFromCalendar,
-                });
+                final state = context.read<CalendarBookingCubit>().state;
+                if (state is CalendarBookingCalendarState) {
+                  final now = DateTime.now();
+                  final selectedDate = state.selectedDayFromCalendar;
+                  final selectedTime = state.selectedTimeFromCalendar;
+
+                  if (!selectedDate
+                      .isAfter(DateTime(now.year, now.month, now.day))) {
+                    SnackBarHelper.show(
+                      context,
+                      "Please select a valid future date.",
+                      backgroundColor: PrimaryColors.whiteColor,
+                    );
+                    return;
+                  }
+                  if (selectedTime.trim().isEmpty) {
+                    SnackBarHelper.show(
+                      context,
+                      "Please select a time slot.",
+                      backgroundColor: PrimaryColors.whiteColor,
+                    );
+                    return;
+                  }
+                  navigationService.to(
+                    name: Routes.CALENDARBOOKINGPAYMENTSCREEN,
+                    arguments: {
+                      'selectedDate': selectedDate,
+                      'selectedTime': selectedTime,
+                    },
+                  );
+                }
               },
             );
           }

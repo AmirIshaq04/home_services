@@ -1,8 +1,8 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/recurring_booking/recurring_booking_cubit.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/recurring_booking/recurring_booking_state.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/booking/recurring_booking/recurring_booking_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/booking/recurring_booking/recurring_booking_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/payment_summary.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/profile_setup_textfield.dart';
 import 'package:flutter/material.dart';
@@ -310,43 +310,47 @@ class CalendarScreenWidget extends StatelessWidget {
     final cubit = context.read<RecurringBookingCubit>();
     return BlocBuilder<RecurringBookingCubit, RecurringBookingState>(
         builder: (context, state) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Repeat booking",
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontSize: 20,
-                      color: PrimaryColors.selectPaymentTextColor,
-                    ),
-              ),
-              Transform.scale(
-                scale: 0.6,
-                child: Switch(
-                  value: state.isRecurring,
-                  onChanged: cubit.toggleReurring,
-                  activeTrackColor: PrimaryColors.darkGreenColor,
-                  inactiveTrackColor: PrimaryColors.inActiveSwitchColor,
-                  thumbColor: WidgetStateProperty.all(Colors.white),
+      if (state is RecurringBookingCalendarState) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Repeat booking",
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontSize: 20,
+                        color: PrimaryColors.selectPaymentTextColor,
+                      ),
                 ),
-              ),
-            ],
-          ),
-          if (state.isRecurring) ...[
-            const Gap(10),
-            turnRepeatingModeOn(context),
-          ]
-        ],
-      );
+                Transform.scale(
+                  scale: 0.6,
+                  child: Switch(
+                    value: state.isRecurring,
+                    onChanged: cubit.toggleRecurring,
+                    activeTrackColor: PrimaryColors.darkGreenColor,
+                    inactiveTrackColor: PrimaryColors.inActiveSwitchColor,
+                    thumbColor: WidgetStateProperty.all(Colors.white),
+                  ),
+                ),
+              ],
+            ),
+            if (state.isRecurring) ...[
+              const Gap(10),
+              turnRepeatingModeOn(context),
+            ]
+          ],
+        );
+      }
+      return SizedBox.shrink();
     });
   }
 
   Widget turnRepeatingModeOn(BuildContext context) {
     final cubit = context.read<RecurringBookingCubit>();
     final state = cubit.state;
+    final currentState = state as RecurringBookingCalendarState;
     return Container(
       decoration: BoxDecoration(
         color: PrimaryColors.whiteColor,
@@ -414,8 +418,8 @@ class CalendarScreenWidget extends StatelessWidget {
                         contentPadding:
                             EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                       ),
-                      value: state.occurrence,
-                      items: cubit.occuranceOptions.map((item) {
+                      value: state.frequency,
+                      items: cubit.frequencyOptions.map((item) {
                         return DropdownMenuItem<String>(
                           value: item,
                           child: Text(
@@ -432,7 +436,7 @@ class CalendarScreenWidget extends StatelessWidget {
                       }).toList(),
                       onChanged: (newValue) {
                         if (newValue != null) {
-                          cubit.selectOccurance(newValue);
+                          cubit.setFrequency(newValue);
                         }
                       },
                     ),
@@ -491,8 +495,8 @@ class CalendarScreenWidget extends StatelessWidget {
                         contentPadding:
                             EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                       ),
-                      value: state.selectedDay,
-                      items: cubit.weeklyDays.map((item) {
+                      value: currentState.occurances,
+                      items: cubit.occurancesOption.map((item) {
                         return DropdownMenuItem<String>(
                           value: item,
                           child: Text(
@@ -509,7 +513,7 @@ class CalendarScreenWidget extends StatelessWidget {
                       }).toList(),
                       onChanged: (newValue) {
                         if (newValue != null) {
-                          cubit.selectDay(newValue);
+                          cubit.setOccurances(newValue);
                         }
                       },
                     ),

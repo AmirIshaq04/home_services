@@ -1,7 +1,10 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/card_validation/card_validation_cubit.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/card_validation/card_validation_cubit_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:gap/gap.dart';
 
@@ -67,7 +70,9 @@ class PaymentBottomSheet extends StatelessWidget {
                     ),
                     const Gap(15),
                     CardField(
-                      onCardChanged: (card) {},
+                      onCardChanged: (card) {
+                        context.read<CardValidationCubit>().onCardChanged(card);
+                      },
                       style: const TextStyle(
                         color: Colors.black,
                         fontSize: 16,
@@ -79,23 +84,21 @@ class PaymentBottomSheet extends StatelessWidget {
                         contentPadding: EdgeInsets.zero,
                       ),
                     ),
-                    // CardFormField(
-                    //   onCardChanged: (details) {},
-                    //   style: CardFormStyle(
-                    //     placeholderColor: PrimaryColors.darkGreenColor,
-                    //     textColor: PrimaryColors.lightBlack,
-                    //   ),
-                    //   controller: CardFormEditController(),
-                    // ),
                   ],
                 ),
               ),
               const SizedBox(height: 20),
-              OrderStatusButton(
-                  onTap: onPayTap,
-                  height: context.height * 0.051,
-                  text: "Pay Now",
-                  buttonColor: PrimaryColors.darkGreenColor)
+              BlocBuilder<CardValidationCubit, CardValidationCubitState>(
+                  builder: (context, state) {
+                final isCardValid = state is CardValid;
+                return OrderStatusButton(
+                    onTap: isCardValid ? onPayTap : null,
+                    height: context.height * 0.051,
+                    text: "Pay Now",
+                    buttonColor: isCardValid
+                        ? PrimaryColors.darkGreenColor
+                        : PrimaryColors.disableButtonColor);
+              })
             ],
           ),
         ),
