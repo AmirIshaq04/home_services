@@ -79,25 +79,25 @@ class RecurringBooking extends StatelessWidget {
                   final selectedDate = state.selectedDayFromCalendar;
                   final selectedTime = state.selectedTimeFromCalendar;
 
-                  // if (state.isRecurring) {
-                  //   if (state.occurrence == null || state.occurrence!.isEmpty) {
-                  //     SnackBarHelper.show(
-                  //       context,
-                  //       "Please select recurrence type (Weekly/Monthly).",
-                  //       backgroundColor: PrimaryColors.whiteColor,
-                  //     );
-                  //     return;
-                  //   }
-                  //   // if (state.recurringWeekday == null ||
-                  //   //     state.recurringWeekday!.isEmpty) {
-                  //   //   SnackBarHelper.show(
-                  //   //     context,
-                  //   //     "Please select a weekday for recurrence.",
-                  //   //     backgroundColor: PrimaryColors.whiteColor,
-                  //   //   );
-                  //   //   return;
-                  //   // }
-                  // }
+                  if (state.isRecurring) {
+                    if (state.frequency == null || state.frequency!.isEmpty) {
+                      SnackBarHelper.show(
+                        context,
+                        "Please select recurrence type (Weekly/Monthly).",
+                        backgroundColor: PrimaryColors.whiteColor,
+                      );
+                      return;
+                    }
+                    if (state.weekdays == null ||
+                        state.weekdays!.isEmpty) {
+                      SnackBarHelper.show(
+                        context,
+                        "Please select a weekday for recurrence.",
+                        backgroundColor: PrimaryColors.whiteColor,
+                      );
+                      return;
+                    }
+                  }
 
                   navigationService.to(
                     name: Routes.RECURRINGBOOKINGPAYMENTSCREEN,

@@ -13,8 +13,8 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
           selectedDayFromCalendar: DateTime.now().add(Duration(days: 1)),
           focusDay: DateTime.now(),
           selectedTimeFromCalendar: "08:00 AM",
-          endDate: DateTime.now().add(Duration(days: 1)),
-          selectedDay: DateTime.now().add(Duration(days: 1)),
+          endDate: DateTime.now(),
+          selectedDay: DateTime.now(),
         ));
 
   final ScrollController scrollController = ScrollController();
@@ -22,7 +22,7 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
   String? _bookingErrorMessage;
   String? get bookingErrorMessage => _bookingErrorMessage;
   int selectedOccurance = 2;
-  final List<String> occurancesOption = const [
+  final List<String> weekDays = const [
     'Monday',
     'Tuesday',
     'Wednesday',
@@ -31,7 +31,6 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
     'Saturday',
     'Sunday',
   ];
-
 
   void scrollToTop() {
     scrollController.animateTo(
@@ -45,6 +44,11 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
   Future<void> close() {
     scrollController.dispose();
     return super.close();
+  }
+
+  void setCount(int count) {
+    final currentState = state as RecurringBookingCalendarState;
+    emit(currentState.copyWith(count: count));
   }
 
   void selectDayFromCalendar(
@@ -84,9 +88,9 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
     emit(currentState.copyWith(frequency: frequency));
   }
 
-  void setOccurances( String count) {
+  void setWeekDays(List<String> days) {
     final currentState = state as RecurringBookingCalendarState;
-    emit(currentState.copyWith(occurances: count));
+    emit(currentState.copyWith(weekdays: days));
   }
 
   void setEndDate(DateTime endDate) {
@@ -112,13 +116,16 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
       final currentState = state as RecurringBookingCalendarState;
 
       emit(RecurringBookingLoading());
-      final recurringDetails =
-          (currentState.occurances != null && currentState.frequency != null)
-              ? RecurringDetailsModel(
-                  occurances: currentState.occurances!,
-                  frequency: currentState.frequency!,
-                )
-              : null;
+      final recurringDetails = (currentState.frequency != null &&
+              currentState.weekdays != null )
+          ? RecurringDetailsModel(
+              frequency: currentState.frequency!.toLowerCase(),
+              days: currentState.weekdays!
+                  .map((day) => day.toLowerCase())
+                  .toList(),
+              occurances: 4,
+            )
+          : null;
       final model = RecurringBookingModel(
         customerId: customerId,
         providerId: providerId,
@@ -132,7 +139,7 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
         stripePaymentIntentId: stripePaymentIntentId,
         recurringDetails: recurringDetails,
       );
-      print("[DEBUG] recurringDetails: ${recurringDetails}");
+      kLog("[DEBUG] recurringDetails: $recurringDetails");
       final result = await _bookingUsecase.call(model);
 
       result.fold((response) async {

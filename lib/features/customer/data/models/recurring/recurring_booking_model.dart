@@ -39,8 +39,9 @@ class RecurringBookingModel {
       endDate: DateTime.parse(json['endDate']),
       amount: json['amount'],
       stripePaymentIntentId: json['stripePaymentIntentId'],
-      recurringDetails:
-          RecurringDetailsModel.fromJson(json['recurringDetails']),
+      recurringDetails: json['recurringDetails'] != null
+          ? RecurringDetailsModel.fromJson(json['recurringDetails'])
+          : null,
     );
   }
 

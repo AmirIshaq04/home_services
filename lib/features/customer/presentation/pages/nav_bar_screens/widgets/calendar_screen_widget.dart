@@ -3,8 +3,10 @@ import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/recurring_booking/recurring_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/recurring_booking/recurring_booking_state.dart';
+import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/payment_summary.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/profile_setup_textfield.dart';
+import 'package:beatask_flutter/features/widgets/mutli_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -443,6 +445,83 @@ class CalendarScreenWidget extends StatelessWidget {
                   ),
                 ],
               ),
+              // Column(
+              //   crossAxisAlignment: CrossAxisAlignment.start,
+              //   children: [
+              //     Text(
+              //       'Every',
+              //       style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              //             fontSize: 12,
+              //             color: PrimaryColors.recurringDropdownText,
+              //           ),
+              //     ),
+              //     const Gap(5),
+              //     SizedBox(
+              //       height: context.height * 0.065,
+              //       width: context.width * 0.38,
+              //       child: DropdownButtonFormField<String>(
+              //         dropdownColor: PrimaryColors.whiteColor,
+              //         focusColor: PrimaryColors.whiteColor,
+              //         icon: Icon(
+              //           Icons.expand_more,
+              //           color: PrimaryColors.paymentFeeColor,
+              //         ),
+              //         hint: Text(
+              //           'Select day',
+              //           style:
+              //               Theme.of(context).textTheme.titleMedium?.copyWith(
+              //                     fontSize: 14,
+              //                     color: PrimaryColors.recurringDropdownText,
+              //                   ),
+              //         ),
+              //         decoration: InputDecoration(
+              //           filled: true,
+              //           fillColor: PrimaryColors.whiteColor,
+              //           enabledBorder: OutlineInputBorder(
+              //             borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+              //             borderSide: BorderSide(
+              //               color: PrimaryColors.lightGray,
+              //             ),
+              //           ),
+              //           focusedBorder: OutlineInputBorder(
+              //             borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+              //             borderSide: BorderSide(
+              //               color: PrimaryColors.lightGray,
+              //             ),
+              //           ),
+              //           hintStyle:
+              //               Theme.of(context).textTheme.bodySmall?.copyWith(
+              //                     color: PrimaryColors.darkBlack,
+              //                   ),
+              //           border: OutlineInputBorder(),
+              //           contentPadding:
+              //               EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+              //         ),
+              //         value: currentState.weekdays,
+              //         items: cubit.weekDays.map((item) {
+              //           return DropdownMenuItem<String>(
+              //             value: item,
+              //             child: Text(
+              //               item,
+              //               style: Theme.of(context)
+              //                   .textTheme
+              //                   .titleMedium
+              //                   ?.copyWith(
+              //                     fontSize: 14,
+              //                     color: PrimaryColors.recurringDropdownText,
+              //                   ),
+              //             ),
+              //           );
+              //         }).toList(),
+              //         onChanged: (newValue) {
+              //           if (newValue != null) {
+              //             cubit.setWeekDays(newValue);
+              //           }
+              //         },
+              //       ),
+              //     ),
+              //   ],
+              // ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -457,65 +536,109 @@ class CalendarScreenWidget extends StatelessWidget {
                   SizedBox(
                     height: context.height * 0.065,
                     width: context.width * 0.38,
-                    child: DropdownButtonFormField<String>(
-                      dropdownColor: PrimaryColors.whiteColor,
-                      focusColor: PrimaryColors.whiteColor,
-                      icon: Icon(
-                        Icons.expand_more,
-                        color: PrimaryColors.paymentFeeColor,
-                      ),
-                      hint: Text(
-                        'Select day',
-                        style:
-                            Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontSize: 14,
-                                  color: PrimaryColors.recurringDropdownText,
-                                ),
-                      ),
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: PrimaryColors.whiteColor,
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                          borderSide: BorderSide(
-                            color: PrimaryColors.lightGray,
+                    child: GestureDetector(
+                      onTap: () {
+                        showModalBottomSheet(
+                          backgroundColor: PrimaryColors.lightGray,
+                          context: context,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.vertical(top: Radius.circular(16)),
                           ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                          borderSide: BorderSide(
-                            color: PrimaryColors.lightGray,
-                          ),
-                        ),
-                        hintStyle:
-                            Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: PrimaryColors.darkBlack,
-                                ),
-                        border: OutlineInputBorder(),
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-                      ),
-                      value: currentState.occurances,
-                      items: cubit.occurancesOption.map((item) {
-                        return DropdownMenuItem<String>(
-                          value: item,
-                          child: Text(
-                            item,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(
-                                  fontSize: 14,
-                                  color: PrimaryColors.recurringDropdownText,
-                                ),
-                          ),
+                          builder: (context) {
+                            final selected =
+                                List<String>.from(currentState.weekdays ?? []);
+                            return StatefulBuilder(
+                              builder: (context, setState) {
+                                return SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const SizedBox(height: 16),
+                                      Text('Select Days',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color:
+                                                      PrimaryColors.fullBlack)),
+                                      Divider(color: PrimaryColors.fullBlack),
+                                      ...cubit.weekDays.map((day) {
+                                        final isChecked =
+                                            selected.contains(day);
+                                        return CheckboxListTile(
+                                          title: Text(
+                                            day,
+                                            style: TextStyle(
+                                                color: PrimaryColors.fullBlack),
+                                          ),
+                                          value: isChecked,
+                                          onChanged: (val) {
+                                            setState(() {
+                                              if (val == true) {
+                                                selected.add(day);
+                                              } else {
+                                                selected.remove(day);
+                                              }
+                                            });
+                                          },
+                                        );
+                                      }),
+                                      Gap(10),
+                                      OrderStatusButton(
+                                        height: context.height * 0.051,
+                                        text: "Send",
+                                        buttonColor:
+                                            PrimaryColors.darkGreenColor,
+                                        onTap: () {
+                                          cubit.setWeekDays(selected);
+                                          Navigator.pop(context);
+                                        },
+                                      ),
+                                      const SizedBox(height: 16),
+                                    ],
+                                  ),
+                                );
+                              },
+                            );
+                          },
                         );
-                      }).toList(),
-                      onChanged: (newValue) {
-                        if (newValue != null) {
-                          cubit.setOccurances(newValue);
-                        }
                       },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 14),
+                        decoration: BoxDecoration(
+                          color: PrimaryColors.whiteColor,
+                          borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                          border: Border.all(color: PrimaryColors.lightGray),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                currentState.weekdays?.isNotEmpty == true
+                                    ? currentState.weekdays!.join(', ')
+                                    : 'Select day',
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(
+                                      fontSize: 14,
+                                      color:
+                                          PrimaryColors.recurringDropdownText,
+                                    ),
+                              ),
+                            ),
+                            Icon(
+                              Icons.expand_more,
+                              color: PrimaryColors.paymentFeeColor,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ],

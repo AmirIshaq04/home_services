@@ -9,40 +9,42 @@ abstract class RecurringBookingState extends Equatable {
 class RecurringBookingCalendarState extends RecurringBookingState {
   final String? frequency;
   final bool isRecurring;
-  final String? occurances;
+  final List<String>? weekdays;
   final DateTime endDate;
   final DateTime selectedDay;
   final DateTime selectedDayFromCalendar;
   final DateTime focusDay;
   final String selectedTimeFromCalendar;
   final RecurringDetailsModel? recurringDetails;
-  RecurringBookingCalendarState({
-    this.frequency,
-    this.isRecurring = false,
-    this.occurances,
-    required this.selectedDayFromCalendar,
-    required this.endDate,
-    required this.selectedDay,
-    required this.focusDay,
-    required this.selectedTimeFromCalendar,
-    this.recurringDetails,
-  });
+  final int? count;
+  RecurringBookingCalendarState(
+      {this.frequency,
+      this.isRecurring = false,
+      this.weekdays,
+      required this.selectedDayFromCalendar,
+      required this.endDate,
+      required this.selectedDay,
+      required this.focusDay,
+      required this.selectedTimeFromCalendar,
+      this.recurringDetails,
+      this.count});
 
   RecurringBookingCalendarState copyWith({
     final String? frequency,
     bool? isRecurring,
-    final String? occurances,
+    final List<String>? weekdays,
     DateTime? selectedDayFromCalendar,
     DateTime? endDate,
     DateTime? selectedDay,
     DateTime? focusDay,
     String? selectedTimeFromCalendar,
     RecurringDetailsModel? recurringDetails,
+    int?count,
   }) {
     return RecurringBookingCalendarState(
       frequency: frequency ?? this.frequency,
       isRecurring: isRecurring ?? this.isRecurring,
-      occurances: occurances ?? this.occurances,
+      weekdays: weekdays ?? this.weekdays,
       selectedDayFromCalendar:
           selectedDayFromCalendar ?? this.selectedDayFromCalendar,
       endDate: endDate ?? this.endDate,
@@ -51,6 +53,7 @@ class RecurringBookingCalendarState extends RecurringBookingState {
       selectedTimeFromCalendar:
           selectedTimeFromCalendar ?? this.selectedTimeFromCalendar,
       recurringDetails: recurringDetails ?? this.recurringDetails,
+      count: count??this.count,
     );
   }
 
@@ -63,8 +66,9 @@ class RecurringBookingCalendarState extends RecurringBookingState {
         endDate,
         selectedDay,
         isRecurring,
-        occurances,
-        recurringDetails
+        weekdays,
+        recurringDetails,
+        count,
       ];
 }
 
