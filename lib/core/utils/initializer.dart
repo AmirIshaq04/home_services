@@ -14,7 +14,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
-
+import 'package:firebase_core/firebase_core.dart'; 
 class Initializer {
   static const initializerTag = 'Initialization';
 
@@ -51,7 +51,8 @@ class Initializer {
       await _initStorage();
       _initScreenPreference();
       WidgetsBinding.instance.addObserver(Handler());
-      await NotificationsHelper.initialize();
+        await Firebase.initializeApp();
+      await NotificationsHelper.initialize(userId: "685906991d26d5bd7157c34f");
       await _requestNotificationPermission();
     } catch (err) {
       rethrow;

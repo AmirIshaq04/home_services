@@ -37,10 +37,10 @@ class ReceiveNotificationsCubit extends Cubit<ReceiveNotificationsState> {
               message: message,
             );
           } else {
-            await NotificationsHelper.showNotifications(
-              title: notification.title,
-              body: message,
-            );
+            // await NotificationsHelper.showNotifications(
+            //   title: notification.title,
+            //   body: message,
+            // );
           }
         } catch (e) {
           emit(const ReceiveNotificationsError("Failed to parse notification"));

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "653084367811",
+    "project_id": "beatask-797c0",
+    "storage_bucket": "beatask-797c0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:653084367811:android:2a541f9b2f7d9c2517fb76",
+        "android_client_info": {
+          "package_name": "com.example.beatask_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1XGBV-vWTM8l05P3BxyApVyLbWrUrl2g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

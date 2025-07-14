@@ -9,6 +9,20 @@ import 'package:dartz/dartz.dart';
 class NotificationsRepositoriesImpl extends NotificationsRepository {
   final NotificationHttpDatasource _datasource;
   NotificationsRepositoriesImpl(this._datasource);
+   @override
+  Future<Either<ResponseModel, Failure>> sendNotificatin(
+      SendNotificationsModel model) async {
+    try {
+      final response = await _datasource.sendNotification(model);
+      return left(response);
+    } catch (e) {
+      if (e is ServerException) {
+        return right(ServerFailure(e.message));
+      } else {
+        return right(ServerFailure("Unexpected error: ${e.toString()}"));
+      }
+    }
+  }
 
   @override
   Future<Either<ResponseModel, Failure>> unreadNotificatins(
@@ -40,18 +54,5 @@ class NotificationsRepositoriesImpl extends NotificationsRepository {
     }
   }
 
-  @override
-  Future<Either<ResponseModel, Failure>> sendNotificatin(
-      SendNotificationsModel model) async {
-    try {
-      final response = await _datasource.sendNotification(model);
-      return left(response);
-    } catch (e) {
-      if (e is ServerException) {
-        return right(ServerFailure(e.message));
-      } else {
-        return right(ServerFailure("Unexpected error: ${e.toString()}"));
-      }
-    }
-  }
+ 
 }
