@@ -5,11 +5,16 @@ plugins {
 }
 apply plugin: 'com.google.gms.google-services'
 
-android {
-    namespace = "com.example.beatask_flutter"
-    compileSdk = 35
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
 
-    ndkVersion = "25.1.8937393"
+android {
+    namespace = "com.beatask.homeservice"
+    compileSdkVersion 35
+    ndkVersion "27.2.12479018"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -21,21 +26,31 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.beatask_flutter"
+        applicationId = "com.beatask.homeservice"
         minSdk = 21
-        targetSdk = 33
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 34
+        versionCode = 4
+        versionName = "1.0.3"
+    }
+
+    signingConfigs {
+        release {
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile file(keystoreProperties['storeFile'])
+            storePassword keystoreProperties['storePassword']
+        }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.debug
+            signingConfig signingConfigs.release
             shrinkResources false
             minifyEnabled false
         }
     }
 }
+
 
 flutter {
     source = "../.."
@@ -45,4 +60,5 @@ dependencies {
     implementation platform('com.google.firebase:firebase-bom:33.1.0')
     implementation 'com.google.firebase:firebase-messaging'         
     implementation 'com.google.android.material:material:1.9.0' 
+    implementation 'com.android.billingclient:billing:6.1.0'
 }

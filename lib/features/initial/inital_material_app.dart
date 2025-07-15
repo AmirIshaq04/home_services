@@ -3,9 +3,9 @@ import 'package:beatask_flutter/core/common/constants/constans.dart';
 import 'package:beatask_flutter/core/common/theme/theme.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/send_request_screen.dart';
 import 'package:beatask_flutter/features/initial/inital_page.dart';
 import 'package:beatask_flutter/features/initial/providers.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/subscription_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,9 +35,10 @@ class InitialMaterialApp extends StatelessWidget {
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
         home: 
+        SubscriptionScreen(),
         //SendRequestScreen(),
         
-         SplashScreen(),
+       //SplashScreen(),
         builder: (context, widget) {
           final mediaQuery = MediaQuery.of(context);
           const maxTextScaleFactor = 0.98;

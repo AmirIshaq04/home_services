@@ -1,4 +1,4 @@
-package com.example.beatask_flutter
+package com.beatask.homeservice
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

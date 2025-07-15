@@ -11,7 +11,7 @@ class MessagesSocketsDataSource {
 
   MessagesSocketsDataSource(this._baseHttp) {
     socket = IO.io(
-      "https://b9ff-2407-d000-f-ee51-dc77-8097-4e13-f6e7.ngrok-free.app",
+      "https://5d1bbcc24f86.ngrok-free.app",
       <String, dynamic>{
         "transports": ["websocket"],
         "autoConnect": false,

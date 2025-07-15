@@ -6,7 +6,6 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/booking/recu
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/payment_summary.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/profile_setup_textfield.dart';
-import 'package:beatask_flutter/features/widgets/mutli_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';

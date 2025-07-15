@@ -8,13 +8,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import '../services/log/log.dart';
 import 'lifecycle_handler.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:firebase_core/firebase_core.dart'; 
+import 'package:firebase_core/firebase_core.dart';
+
 class Initializer {
   static const initializerTag = 'Initialization';
 
@@ -26,7 +28,8 @@ class Initializer {
     runZonedGuarded(() async {
       WidgetsFlutterBinding.ensureInitialized();
       await EasyLocalization.ensureInitialized();
-      await dotenv.load(); 
+      await dotenv.load();
+      await InAppPurchase.instance.isAvailable();
       Stripe.publishableKey = dotenv.env['STRIPE_PUBLISHABLE_KEY'] ?? '';
       await Stripe.instance.applySettings();
       FlutterError.onError = (details) {
@@ -35,9 +38,9 @@ class Initializer {
             logStatus: LogStatus.ERROR, tag: initializerTag);
       };
       await _initServices();
-   final userId = "685906991d26d5bd7157c34f";
-    sl<NotificationsDatasource>().connect(userId: userId);
-    sl<ReceiveNotificationsCubit>().startListening(); 
+      final userId = "685906991d26d5bd7157c34f";
+      sl<NotificationsDatasource>().connect(userId: userId);
+      sl<ReceiveNotificationsCubit>().startListening();
       runApp();
     }, (error, stack) {
       kLog('runZonedGuarded: ${error.toString()}',
@@ -51,7 +54,7 @@ class Initializer {
       await _initStorage();
       _initScreenPreference();
       WidgetsBinding.instance.addObserver(Handler());
-        await Firebase.initializeApp();
+      await Firebase.initializeApp();
       await NotificationsHelper.initialize(userId: "685906991d26d5bd7157c34f");
       await _requestNotificationPermission();
     } catch (err) {

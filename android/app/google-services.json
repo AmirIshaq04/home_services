@@ -7,12 +7,17 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:653084367811:android:2a541f9b2f7d9c2517fb76",
+        "mobilesdk_app_id": "1:653084367811:android:ab7a76f593e6427217fb76",
         "android_client_info": {
-          "package_name": "com.example.beatask_flutter"
+          "package_name": "com.beatask.homeservice"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "653084367811-qfptffmendr9im74kik7h4b95af98esc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyD1XGBV-vWTM8l05P3BxyApVyLbWrUrl2g"
@@ -20,7 +25,55 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "653084367811-qfptffmendr9im74kik7h4b95af98esc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "653084367811-2s4h80kkohocfpb518s0fbl1oc7faoq2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.beataskFlutter"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:653084367811:android:2a541f9b2f7d9c2517fb76",
+        "android_client_info": {
+          "package_name": "com.example.beatask_flutter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "653084367811-qfptffmendr9im74kik7h4b95af98esc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1XGBV-vWTM8l05P3BxyApVyLbWrUrl2g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "653084367811-qfptffmendr9im74kik7h4b95af98esc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "653084367811-2s4h80kkohocfpb518s0fbl1oc7faoq2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.beataskFlutter"
+              }
+            }
+          ]
         }
       }
     }

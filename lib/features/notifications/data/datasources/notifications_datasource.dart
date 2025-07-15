@@ -40,9 +40,9 @@ class NotificationsDatasource {
       }
     });
 
-    socket.onDisconnect((_) => print('Socket disconnected'));
-    socket.onError((err) => print('Socket error: $err'));
-    socket.onConnectError((err) => print('Connect error: $err'));
+    // socket.onDisconnect((_) => print('Socket disconnected'));
+    // socket.onError((err) => print('Socket error: $err'));
+    // socket.onConnectError((err) => print('Connect error: $err'));
 
     socket.onConnectError((err) {});
 
