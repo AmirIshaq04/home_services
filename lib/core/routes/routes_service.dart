@@ -54,6 +54,8 @@ import 'package:beatask_flutter/features/professional/presentation/pages/profess
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_otp_verification.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_registeration_success.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/upload_documents.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/pages/provider/provider_stripe_verification.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/pages/provider/stripe_verification_success.dart';
 import 'package:flutter/material.dart';
 
 import '../../features/customer/presentation/pages/nav_bar_screens/home/reviews_screen.dart';
@@ -117,7 +119,9 @@ abstract class Routes {
   static const SEEALLREVIEWS = '/seeAllReviews';
   static const SHOWNOTIFICATIONS = '/showNotifications';
   static const CALENDARBOOKINGPAYMENTSCREEN = '/calendarBookingPaymentScreen';
-   static const RECURRINGBOOKINGPAYMENTSCREEN = '/recurringBookingPaymentScreen';
+  static const RECURRINGBOOKINGPAYMENTSCREEN = '/recurringBookingPaymentScreen';
+  static const PROVIDERSTRIPEVERIFICATION = '/providerStripeVerification';
+  static const STRIPEVERIFICATIONSUCCESS = '/stripeVerificationSuccess';
 }
 
 abstract class RouteServices {
@@ -184,6 +188,9 @@ abstract class RouteServices {
     Routes.RECURRINGBOOKING: (context) => RecurringBooking(),
     Routes.SEEALLREVIEWS: (context) => SeeAllReviewsScreen(),
     Routes.SHOWNOTIFICATIONS: (context) => ShowNotificationsScreen(),
+    Routes.PROVIDERSTRIPEVERIFICATION: (context) =>
+        ProviderStripeVerification(),
+        Routes.STRIPEVERIFICATIONSUCCESS: (context) => StripeVerificationSuccess(),
   };
 
   //  add routing animation here!!

@@ -6,6 +6,7 @@ import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/initial/inital_page.dart';
 import 'package:beatask_flutter/features/initial/providers.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/subscription_screen.dart';
+import 'package:beatask_flutter/features/stripe_feature/presentation/pages/provider/provider_stripe_verification.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,11 +35,11 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home: 
-        SubscriptionScreen(),
+        home: ProviderStripeVerification(),
+        //SplashScreen(),
+        //SubscriptionScreen(),
         //SendRequestScreen(),
-        
-       //SplashScreen(),
+
         builder: (context, widget) {
           final mediaQuery = MediaQuery.of(context);
           const maxTextScaleFactor = 0.98;

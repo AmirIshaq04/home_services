@@ -37,6 +37,10 @@ class $AssetsImagesMainGen {
   /// File path: assets/images/main/apple.svg
   String get apple => 'assets/images/main/apple.svg';
 
+  /// File path: assets/images/main/beat_header.png
+  AssetGenImage get beatHeader =>
+      const AssetGenImage('assets/images/main/beat_header.png');
+
   /// File path: assets/images/main/beat_icon.png
   AssetGenImage get beatIcon =>
       const AssetGenImage('assets/images/main/beat_icon.png');
@@ -99,6 +103,7 @@ class $AssetsImagesMainGen {
   /// List of all assets
   List<dynamic> get values => [
     apple,
+    beatHeader,
     beatIcon,
     beatLogo,
     beataskTextWhite,
@@ -153,9 +158,17 @@ class $AssetsImagesProfessionalGen {
   AssetGenImage get cardlessWithdrawal =>
       const AssetGenImage('assets/images/professional/cardless-withdrawal.png');
 
+  /// File path: assets/images/professional/check_stripe.png
+  AssetGenImage get checkStripe =>
+      const AssetGenImage('assets/images/professional/check_stripe.png');
+
   /// File path: assets/images/professional/city.png
   AssetGenImage get city =>
       const AssetGenImage('assets/images/professional/city.png');
+
+  /// File path: assets/images/professional/cloud.png
+  AssetGenImage get cloud =>
+      const AssetGenImage('assets/images/professional/cloud.png');
 
   /// File path: assets/images/professional/down_tr.png
   AssetGenImage get downTr =>
@@ -202,6 +215,10 @@ class $AssetsImagesProfessionalGen {
   AssetGenImage get stripe =>
       const AssetGenImage('assets/images/professional/stripe.png');
 
+  /// File path: assets/images/professional/stripe_text.png
+  AssetGenImage get stripeText =>
+      const AssetGenImage('assets/images/professional/stripe_text.png');
+
   /// File path: assets/images/professional/up_tr.png
   AssetGenImage get upTr =>
       const AssetGenImage('assets/images/professional/up_tr.png');
@@ -215,7 +232,9 @@ class $AssetsImagesProfessionalGen {
     arrowDownRight,
     becomingRich,
     cardlessWithdrawal,
+    checkStripe,
     city,
+    cloud,
     downTr,
     image1,
     image2,
@@ -226,6 +245,7 @@ class $AssetsImagesProfessionalGen {
     professionalProfileP,
     providersImage,
     stripe,
+    stripeText,
     upTr,
     upload,
   ];
@@ -482,7 +502,11 @@ class $AssetsImagesProfessionalHomeGen {
 class Assets {
   const Assets._();
 
+  static const String aEnv = '.env';
   static const $AssetsImagesGen images = $AssetsImagesGen();
+
+  /// List of all assets
+  static List<String> get values => [aEnv];
 }
 
 class AssetGenImage {

@@ -10,10 +10,18 @@ class SuccessWidget extends StatelessWidget {
   final String text;
   final String haederText;
   final String? buttonText;
+  final String? image;
+  final double? height;
+  final double? width;
+  final TextStyle? headerTextStyle;
   final VoidCallback? onTap;
   const SuccessWidget(
       {super.key,
+      this.height,
+      this.width,
       required this.text,
+      this.headerTextStyle,
+      this.image,
       required this.haederText,
       this.onTap,
       this.buttonText});
@@ -28,15 +36,16 @@ class SuccessWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ImageView(
-                  Assets.images.userProfile.otpSuccessP.path,
-                  height: context.height * 0.3,
-                  width: context.width * 0.5,
+                  image ?? Assets.images.userProfile.otpSuccessP.path,
+                  height: height ?? context.height * 0.3,
+                  width: width ?? context.width * 0.5,
                 ),
                 const Gap(30),
                 Text(
                   haederText,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontSize: 36, color: PrimaryColors.darkGreenColor),
+                  style: headerTextStyle ??
+                      Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontSize: 36, color: PrimaryColors.darkGreenColor),
                 ),
                 const Gap(10),
                 Text(

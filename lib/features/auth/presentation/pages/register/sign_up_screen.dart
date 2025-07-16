@@ -1,3 +1,4 @@
+import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
@@ -30,8 +31,9 @@ class SignUpScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const Gap(20),
               _header(context),
-              const Gap(30),
+              const Gap(100),
               _body(context),
               const Gap(10),
               //  _footer(context),
@@ -44,11 +46,29 @@ class SignUpScreen extends StatelessWidget {
 
   Widget _header(BuildContext context) {
     return SizedBox(
-      width: double.infinity,
-      height: context.height * 0.32,
-      child: ImageView(
-        Assets.images.main.logoSignUp.path,
-        fit: BoxFit.cover,
+      height: context.height * 0.06,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          ImageView(
+            Assets.images.main.beatHeader.path,
+            height: context.height * 0.06,
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 12.0),
+              child: GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: Icon(
+                  Icons.chevron_left,
+                  size: 30,
+                  color: PrimaryColors.lightBlack,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -148,51 +168,50 @@ class SignUpScreen extends StatelessWidget {
             ),
           ],
         ),
-
-        // const Gap(30),
-        // RichText(
-        //   text: TextSpan(
-        //     children: [
-        //       TextSpan(
-        //         text:
-        //             "By continuing to use Beatask, you agree with the Beatask's ",
-        //         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        //               fontSize: 14,
-        //               color: Color(0xff5A5A5A),
-        //             ),
-        //       ),
-        //       TextSpan(
-        //         text: "Terms ",
-        //         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        //               fontSize: 14,
-        //               color: Colors.black,
-        //               decoration: TextDecoration.underline,
-        //               decorationThickness: 1,
-        //               decorationColor: Colors.black,
-        //               decorationStyle: TextDecorationStyle.solid,
-        //             ),
-        //       ),
-        //       TextSpan(
-        //         text: "and ",
-        //         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        //               fontSize: 14,
-        //               color: Color(0xff5A5A5A),
-        //             ),
-        //       ),
-        //       TextSpan(
-        //         text: "Privacy Notice.",
-        //         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        //               fontSize: 14,
-        //               color: Colors.black,
-        //               decoration: TextDecoration.underline,
-        //               decorationThickness: 1,
-        //               decorationColor: Colors.black,
-        //               decorationStyle: TextDecorationStyle.solid,
-        //             ),
-        //       ),
-        //     ],
-        //   ),
-        // ),
+        const Gap(30),
+        RichText(
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text:
+                    "By continuing to use Beatask, you agree with the Beatask's ",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: Color(0xff5A5A5A),
+                    ),
+              ),
+              TextSpan(
+                text: "Terms ",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: PrimaryColors.darkPurple,
+                      decoration: TextDecoration.underline,
+                      decorationThickness: 1,
+                      decorationColor: PrimaryColors.darkPurple,
+                      decorationStyle: TextDecorationStyle.solid,
+                    ),
+              ),
+              TextSpan(
+                text: "and ",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: Color(0xff5A5A5A),
+                    ),
+              ),
+              TextSpan(
+                text: "Privacy Notice.",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 14,
+                      color: PrimaryColors.darkPurple,
+                      decoration: TextDecoration.underline,
+                      decorationThickness: 1,
+                      decorationColor: PrimaryColors.darkPurple,
+                      decorationStyle: TextDecorationStyle.solid,
+                    ),
+              ),
+            ],
+          ),
+        ),
         const Gap(35),
         Column(
           children: [
@@ -204,7 +223,9 @@ class SignUpScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontSize: 15,
                     ),
-                onTap: () {},
+                onTap: () {
+                 
+                },
                 borderRadius: 31,
               );
             }),

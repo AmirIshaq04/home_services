@@ -27,17 +27,14 @@ class LoginScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _header(context),
-              const Gap(30),
-              _body(context),
-              // const Gap(15),
-              // _footer(context),
-            ],
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Gap(50),
+            _header(context),
+            const Gap(150),
+            _body(context),
+          ],
         ),
       ),
     );
@@ -45,11 +42,29 @@ class LoginScreen extends StatelessWidget {
 
   Widget _header(BuildContext context) {
     return SizedBox(
-      width: double.infinity,
-      height: context.height * 0.32,
-      child: ImageView(
-        Assets.images.userProfile.loginHeader.path,
-        fit: BoxFit.cover,
+      height: context.height * 0.06,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          ImageView(
+            Assets.images.main.beatHeader.path,
+            height: context.height * 0.06,
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 12.0),
+              child: GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: Icon(
+                  Icons.chevron_left,
+                  size: 30,
+                  color: PrimaryColors.lightBlack,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -205,96 +220,96 @@ class LoginScreen extends StatelessWidget {
     });
   }
 
-  Widget _footer(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Divider(
-                color: Color(0xffB8B8B8),
-                thickness: 1,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Text("Or",
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontSize: 14,
-                        color: Color(0xffB8B8B8),
-                      )),
-            ),
-            Expanded(
-              child: Divider(
-                color: Color(0xffB8B8B8),
-                thickness: 1,
-              ),
-            ),
-          ],
-        ),
-        const Gap(15),
-        ButtonWidget(
-          label: "Continue as a Guest",
-          color: Color(0xff053138),
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontSize: 15,
-              ),
-          borderRadius: 31,
-          onTap: () {},
-        ),
-        const Gap(20),
-        Row(
-          children: [
-            Expanded(
-              child: SocialSigninWidget(
-                onTap: () {
-                  context.read<GoogleLoginCubit>().googleSignIn();
-                },
-                text: "Google",
-                image: Assets.images.main.google,
-              ),
-            ),
-            const Gap(10),
-            Expanded(
-              child: SocialSigninWidget(
-                onTap: () {
-                
-                },
-                text: "Apple",
-                image: Assets.images.main.apple,
-              ),
-            ),
-          ],
-        ),
-        const Gap(30),
-        RichText(
-          text: TextSpan(
-            children: [
-              TextSpan(
-                text: "Don’t have an account? ",
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontSize: 14,
-                      color: Color(0xff1E1E1E),
-                    ),
-              ),
-              TextSpan(
-                text: "Sign Up",
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontSize: 14,
-                      color: Color(0xff12CCB7),
-                    ),
-                recognizer: TapGestureRecognizer()
-                  ..onTap = () {
-                    navigationService.to(name: Routes.ONBOARDING);
-                  },
-              ),
-            ],
-          ),
-        ),
-        const Gap(10),
-      ],
-    ).padding(
-      EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-    );
-  }
+  // Widget _footer(BuildContext context) {
+  //   return Column(
+  //     children: [
+  //       Row(
+  //         children: [
+  //           Expanded(
+  //             child: Divider(
+  //               color: Color(0xffB8B8B8),
+  //               thickness: 1,
+  //             ),
+  //           ),
+  //           Padding(
+  //             padding: const EdgeInsets.symmetric(horizontal: 8),
+  //             child: Text("Or",
+  //                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
+  //                       fontSize: 14,
+  //                       color: Color(0xffB8B8B8),
+  //                     )),
+  //           ),
+  //           Expanded(
+  //             child: Divider(
+  //               color: Color(0xffB8B8B8),
+  //               thickness: 1,
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //       const Gap(15),
+  //       ButtonWidget(
+  //         label: "Continue as a Guest",
+  //         color: Color(0xff053138),
+  //         style: Theme.of(context).textTheme.titleMedium?.copyWith(
+  //               fontSize: 15,
+  //             ),
+  //         borderRadius: 31,
+  //         onTap: () {},
+  //       ),
+  //       const Gap(20),
+  //       Row(
+  //         children: [
+  //           Expanded(
+  //             child: SocialSigninWidget(
+  //               onTap: () {
+  //                 context.read<GoogleLoginCubit>().googleSignIn();
+  //               },
+  //               text: "Google",
+  //               image: Assets.images.main.google,
+  //             ),
+  //           ),
+  //           const Gap(10),
+  //           Expanded(
+  //             child: SocialSigninWidget(
+  //               onTap: () {
+
+  //               },
+  //               text: "Apple",
+  //               image: Assets.images.main.apple,
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //       const Gap(30),
+  //       RichText(
+  //         text: TextSpan(
+  //           children: [
+  //             TextSpan(
+  //               text: "Don’t have an account? ",
+  //               style: Theme.of(context).textTheme.bodySmall?.copyWith(
+  //                     fontSize: 14,
+  //                     color: Color(0xff1E1E1E),
+  //                   ),
+  //             ),
+  //             TextSpan(
+  //               text: "Sign Up",
+  //               style: Theme.of(context).textTheme.bodySmall?.copyWith(
+  //                     fontSize: 14,
+  //                     color: Color(0xff12CCB7),
+  //                   ),
+  //               recognizer: TapGestureRecognizer()
+  //                 ..onTap = () {
+  //                   navigationService.to(name: Routes.ONBOARDING);
+  //                 },
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //       const Gap(10),
+  //     ],
+  //   ).padding(
+  //     EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+  //   );
+  // }
 }
