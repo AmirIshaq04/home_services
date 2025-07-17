@@ -18,19 +18,20 @@ class ResetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        resizeToAvoidBottomInset: false,
-        backgroundColor: Colors.white,
-        body: Column(
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Column(
           children: [
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const Gap(20),
                     _header(context),
-                    const Gap(30),
+                    const Gap(180),
                     _body(context),
                   ],
                 ),
@@ -48,6 +49,7 @@ class ResetPasswordScreen extends StatelessWidget {
                     confirmedPasswordController.text.trim();
                 context.read<ResetPasswordCubit>().resetYourPassword(
                     password: password, confirmPassword: confirmedPassword);
+                    
               },
               borderRadius: 31,
             ).padding(
@@ -60,14 +62,11 @@ class ResetPasswordScreen extends StatelessWidget {
   }
 
   Widget _header(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: context.height * 0.32,
-      child: ImageView(
-        Assets.images.main.forgotPasswordHeader.path,
-        fit: BoxFit.cover,
-      ),
-    );
+    return ImageView(
+      Assets.images.main.beatHeader.path,
+      height: context.height * 0.06,
+      fit: BoxFit.cover,
+    ).center();
   }
 
   Widget _body(BuildContext context) {

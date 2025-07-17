@@ -52,6 +52,10 @@ class $AssetsImagesMainGen {
   AssetGenImage get beataskTextWhite =>
       const AssetGenImage('assets/images/main/beatask_text_white.png');
 
+  /// File path: assets/images/main/check.png
+  AssetGenImage get check =>
+      const AssetGenImage('assets/images/main/check.png');
+
   /// File path: assets/images/main/forgot_password_header.png
   AssetGenImage get forgotPasswordHeader =>
       const AssetGenImage('assets/images/main/forgot_password_header.png');
@@ -107,6 +111,7 @@ class $AssetsImagesMainGen {
     beatIcon,
     beatLogo,
     beataskTextWhite,
+    check,
     forgotPasswordHeader,
     google,
     logoSignUp,

@@ -2,6 +2,7 @@ import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/account_type/account_type.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/forgot_password.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/password_updated.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/reset_password_screen.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_screen.dart';
@@ -122,6 +123,7 @@ abstract class Routes {
   static const RECURRINGBOOKINGPAYMENTSCREEN = '/recurringBookingPaymentScreen';
   static const PROVIDERSTRIPEVERIFICATION = '/providerStripeVerification';
   static const STRIPEVERIFICATIONSUCCESS = '/stripeVerificationSuccess';
+  static const PASSWORDUPDATED = '/passwordUpdated';
 }
 
 abstract class RouteServices {
@@ -190,7 +192,8 @@ abstract class RouteServices {
     Routes.SHOWNOTIFICATIONS: (context) => ShowNotificationsScreen(),
     Routes.PROVIDERSTRIPEVERIFICATION: (context) =>
         ProviderStripeVerification(),
-        Routes.STRIPEVERIFICATIONSUCCESS: (context) => StripeVerificationSuccess(),
+    Routes.STRIPEVERIFICATIONSUCCESS: (context) => StripeVerificationSuccess(),
+    Routes.PASSWORDUPDATED: (context) => PasswordUpdated(),
   };
 
   //  add routing animation here!!

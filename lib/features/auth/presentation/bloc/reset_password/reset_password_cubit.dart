@@ -43,7 +43,7 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
         progress?.dismiss();
         if (response.statusCode == 200) {
           toast(response.message.toString());
-          navigationService.replaceAll(name: Routes.LOGINSCREEN);
+          navigationService.replaceAll(name: Routes.PASSWORDUPDATED);
         } else {
           progress?.dismiss();
 

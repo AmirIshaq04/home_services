@@ -3,6 +3,9 @@ import 'package:beatask_flutter/core/common/constants/constans.dart';
 import 'package:beatask_flutter/core/common/theme/theme.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/forgot_password.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/password_updated.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/forgot_password/reset_password_screen.dart';
 import 'package:beatask_flutter/features/initial/inital_page.dart';
 import 'package:beatask_flutter/features/initial/providers.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/subscription_screen.dart';
@@ -35,7 +38,11 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home: ProviderStripeVerification(),
+        home: 
+        PasswordUpdated(),
+        //ResetPasswordScreen(),
+         //ForgotPassword(),
+        //ProviderStripeVerification(),
         //SplashScreen(),
         //SubscriptionScreen(),
         //SendRequestScreen(),
