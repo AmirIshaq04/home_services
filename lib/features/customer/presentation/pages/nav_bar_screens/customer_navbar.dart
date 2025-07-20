@@ -4,7 +4,7 @@ import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/booking/booking_screen.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/categories_services/home_screen_customer.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/message/chat_lists_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/customer_profile.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';

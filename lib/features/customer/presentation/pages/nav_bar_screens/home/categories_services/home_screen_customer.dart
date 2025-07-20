@@ -17,7 +17,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
-
 class HomeScreenCustomer extends StatefulWidget {
   const HomeScreenCustomer({
     super.key,
@@ -72,7 +71,12 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
               hintText: "Serach for services",
             ),
             const Gap(30),
-            ServicesWidget(text: "Service Categories"),
+            ServicesWidget(
+              text: "Service Categories",
+              onTap: () {
+                navigationService.to(name: Routes.SEEALLCATEGORIES);
+              },
+            ),
             const Gap(15),
             BlocConsumer<ShowCategoriesCubit, ShowCategoriesState>(
               listener: (context, state) {},
@@ -88,8 +92,6 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
                   final category = state.categories.length > 6
                       ? state.categories.sublist(0, 6)
                       : state.categories;
-
-                  // final category = category[index];
                   return GridView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
@@ -102,7 +104,7 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
                     ),
                     itemBuilder: (context, index) {
                       final baseUrl =
-                          'https://3f47-2407-d000-f-607b-1c44-6546-767a-1f33.ngrok-free.app/uploads/';
+                          'https://8dcdd893253b.ngrok-free.app/uploads/';
                       return ServiceCategoriesCardWidget(
                         image: '$baseUrl${category[index].image}',
                         text: category[index].name,
@@ -110,7 +112,11 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
                     },
                   );
                 }
-                return SizedBox.shrink();
+                return CustomerHomeCategoryShimmar(
+                  crossAxisCount: 3,
+                  childAspectRatio: 0.8,
+                  itemCount: 6,
+                );
               },
             ),
           ],
@@ -120,7 +126,12 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
         const Gap(20),
         Column(
           children: [
-            ServicesWidget(text: "Home Improvement").padding(
+            ServicesWidget(
+              text: "Home Improvement",
+              onTap: () {
+                navigationService.to(name: Routes.SEEALLSERVICE);
+              },
+            ).padding(
               EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
             ),
             const Gap(15),
@@ -150,7 +161,10 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ],
         ),
         const Gap(20),
-        ServicesWidget(text: "Top Rated Experts").padding(
+        ServicesWidget(
+          text: "Top Rated Experts",
+          onTap: () {},
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -177,7 +191,12 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "Cleaning").padding(
+        ServicesWidget(
+          text: "Cleaning",
+          onTap: () {
+            navigationService.to(name: Routes.SEEALLSERVICE);
+          },
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -204,7 +223,12 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "Top Rated Experts").padding(
+        ServicesWidget(
+          text: "Top Rated Experts",
+          onTap: () {
+            navigationService.to(name: Routes.SEEALLSERVICE);
+          },
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -231,7 +255,12 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "IT & Design").padding(
+        ServicesWidget(
+          text: "IT & Design",
+          onTap: () {
+            navigationService.to(name: Routes.SEEALLSERVICE);
+          },
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -259,7 +288,10 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "Top Rated Experts").padding(
+        ServicesWidget(
+          text: "Top Rated Experts",
+          onTap: () {},
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -286,7 +318,12 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "Plumbing").padding(
+        ServicesWidget(
+          text: "Plumbing",
+          onTap: () {
+            navigationService.to(name: Routes.SEEALLSERVICE);
+          },
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -313,7 +350,10 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "Top Rated Experts").padding(
+        ServicesWidget(
+          text: "Top Rated Experts",
+          onTap: () {},
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -340,7 +380,12 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "Pet care").padding(
+        ServicesWidget(
+          text: "Pet care",
+          onTap: () {
+            navigationService.to(name: Routes.SEEALLSERVICE);
+          },
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -368,7 +413,10 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "Top Rated Experts").padding(
+        ServicesWidget(
+          text: "Top Rated Experts",
+          onTap: () {},
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -395,7 +443,12 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "Wellness").padding(
+        ServicesWidget(
+          text: "Wellness",
+          onTap: () {
+            navigationService.to(name: Routes.SEEALLSERVICE);
+          },
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),
@@ -422,7 +475,12 @@ class _HomeScreenCustomerState extends State<HomeScreenCustomer> {
           ),
         ),
         const Gap(20),
-        ServicesWidget(text: "Top Rated Experts").padding(
+        ServicesWidget(
+          text: "Top Rated Experts",
+          onTap: () {
+            navigationService.to(name: Routes.SEEALLSERVICE);
+          },
+        ).padding(
           EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
         ),
         const Gap(15),

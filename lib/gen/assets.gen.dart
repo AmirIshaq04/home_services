@@ -492,16 +492,117 @@ class $AssetsImagesUserProfileGen {
 class $AssetsImagesProfessionalHomeGen {
   const $AssetsImagesProfessionalHomeGen();
 
+  /// File path: assets/images/professional/home/cleaning_cover.png
+  AssetGenImage get cleaningCover =>
+      const AssetGenImage('assets/images/professional/home/cleaning_cover.png');
+
   /// File path: assets/images/professional/home/done.png
   AssetGenImage get done =>
       const AssetGenImage('assets/images/professional/home/done.png');
+
+  /// File path: assets/images/professional/home/gardening_cover.png
+  AssetGenImage get gardeningCover => const AssetGenImage(
+    'assets/images/professional/home/gardening_cover.png',
+  );
+
+  /// File path: assets/images/professional/home/home_care_cover.png
+  AssetGenImage get homeCareCover => const AssetGenImage(
+    'assets/images/professional/home/home_care_cover.png',
+  );
+
+  /// File path: assets/images/professional/home/painting_cover.png
+  AssetGenImage get paintingCover =>
+      const AssetGenImage('assets/images/professional/home/painting_cover.png');
+
+  /// File path: assets/images/professional/home/see_all_cat_business.png
+  AssetGenImage get seeAllCatBusiness => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_business.png',
+  );
+
+  /// File path: assets/images/professional/home/see_all_cat_cleaning.png
+  AssetGenImage get seeAllCatCleaning => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_cleaning.png',
+  );
+
+  /// File path: assets/images/professional/home/see_all_cat_events.png
+  AssetGenImage get seeAllCatEvents => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_events.png',
+  );
+
+  /// File path: assets/images/professional/home/see_all_cat_home_improvement.png
+  AssetGenImage get seeAllCatHomeImprovement => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_home_improvement.png',
+  );
+
+  /// File path: assets/images/professional/home/see_all_cat_it.png
+  AssetGenImage get seeAllCatIt =>
+      const AssetGenImage('assets/images/professional/home/see_all_cat_it.png');
+
+  /// File path: assets/images/professional/home/see_all_cat_legal.png
+  AssetGenImage get seeAllCatLegal => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_legal.png',
+  );
+
+  /// File path: assets/images/professional/home/see_all_cat_lessons.png
+  AssetGenImage get seeAllCatLessons => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_lessons.png',
+  );
+
+  /// File path: assets/images/professional/home/see_all_cat_personal.png
+  AssetGenImage get seeAllCatPersonal => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_personal.png',
+  );
+
+  /// File path: assets/images/professional/home/see_all_cat_pets.png
+  AssetGenImage get seeAllCatPets => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_pets.png',
+  );
+
+  /// File path: assets/images/professional/home/see_all_cat_plumbing.png
+  AssetGenImage get seeAllCatPlumbing => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_plumbing.png',
+  );
+
+  /// File path: assets/images/professional/home/see_all_cat_wellness.png
+  AssetGenImage get seeAllCatWellness => const AssetGenImage(
+    'assets/images/professional/home/see_all_cat_wellness.png',
+  );
+
+  /// File path: assets/images/professional/home/software_development_cover.png
+  AssetGenImage get softwareDevelopmentCover => const AssetGenImage(
+    'assets/images/professional/home/software_development_cover.png',
+  );
 
   /// File path: assets/images/professional/home/subs.png
   AssetGenImage get subs =>
       const AssetGenImage('assets/images/professional/home/subs.png');
 
+  /// File path: assets/images/professional/home/troubleshot.png
+  AssetGenImage get troubleshot =>
+      const AssetGenImage('assets/images/professional/home/troubleshot.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [done, subs];
+  List<AssetGenImage> get values => [
+    cleaningCover,
+    done,
+    gardeningCover,
+    homeCareCover,
+    paintingCover,
+    seeAllCatBusiness,
+    seeAllCatCleaning,
+    seeAllCatEvents,
+    seeAllCatHomeImprovement,
+    seeAllCatIt,
+    seeAllCatLegal,
+    seeAllCatLessons,
+    seeAllCatPersonal,
+    seeAllCatPets,
+    seeAllCatPlumbing,
+    seeAllCatWellness,
+    softwareDevelopmentCover,
+    subs,
+    troubleshot,
+  ];
 }
 
 class Assets {

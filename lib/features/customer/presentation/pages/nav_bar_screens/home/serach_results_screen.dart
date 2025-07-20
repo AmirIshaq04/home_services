@@ -11,7 +11,7 @@ import 'package:gap/gap.dart';
 
 class SerachResultsScreen extends StatefulWidget {
   final String selectedText;
-  SerachResultsScreen({super.key, required this.selectedText});
+ const  SerachResultsScreen({super.key, required this.selectedText});
 
   @override
   State<SerachResultsScreen> createState() => _SerachResultsScreenState();
@@ -351,7 +351,7 @@ class _SerachResultsScreenState extends State<SerachResultsScreen> {
                           child: Container(
                             color: PrimaryColors.whiteColor,
                             child: Column(
-                              mainAxisSize: MainAxisSize.min, // Add this line
+                              mainAxisSize: MainAxisSize.min, 
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
@@ -438,7 +438,7 @@ class _SerachResultsScreenState extends State<SerachResultsScreen> {
                                 left: 5,
                                 right: 5,
                                 top: 7,
-                                bottom: 5, // Add bottom padding
+                                bottom: 5,
                               ),
                             ),
                           ),

@@ -4,7 +4,8 @@ import 'package:gap/gap.dart';
 
 class ServicesWidget extends StatelessWidget {
   final String text;
-  const ServicesWidget({super.key, required this.text});
+  final Function()? onTap;
+  const ServicesWidget({super.key, required this.text, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -24,12 +25,15 @@ class ServicesWidget extends StatelessWidget {
         ),
         Row(
           children: [
-            Text(
-              "See All",
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: PrimaryColors.darkGreenColor,
-                    fontSize: 12,
-                  ),
+            InkWell(
+              onTap: onTap,
+              child: Text(
+                "See All",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: PrimaryColors.darkGreenColor,
+                      fontSize: 12,
+                    ),
+              ),
             ),
             const Gap(5),
             Icon(

@@ -18,6 +18,8 @@ import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_scr
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/calendar_booking_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/instant_booking_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/recurring_booking_payment_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/categories_services/see_all_categories.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/categories_services/see_all_services.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/provider_info.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/recurring_booking.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/search_screen.dart';
@@ -35,7 +37,7 @@ import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_scr
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/profile_setup.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/profile/saved_providers.dart';
 import 'package:beatask_flutter/features/onboarding/presentation/pages/onboarding/onboarding_screen.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/home_screen_customer.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/categories_services/home_screen_customer.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/send_quote_bid.dart';
@@ -124,6 +126,8 @@ abstract class Routes {
   static const PROVIDERSTRIPEVERIFICATION = '/providerStripeVerification';
   static const STRIPEVERIFICATIONSUCCESS = '/stripeVerificationSuccess';
   static const PASSWORDUPDATED = '/passwordUpdated';
+  static const SEEALLCATEGORIES = '/seeAllCategories';
+  static const SEEALLSERVICE = '/seeAllService';
 }
 
 abstract class RouteServices {
@@ -194,6 +198,8 @@ abstract class RouteServices {
         ProviderStripeVerification(),
     Routes.STRIPEVERIFICATIONSUCCESS: (context) => StripeVerificationSuccess(),
     Routes.PASSWORDUPDATED: (context) => PasswordUpdated(),
+    Routes.SEEALLCATEGORIES: (context) => SeeAllCategories(),
+    Routes.SEEALLSERVICE: (context) => SeeAllServices(),
   };
 
   //  add routing animation here!!
