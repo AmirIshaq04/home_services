@@ -27,6 +27,7 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/quote_navbar
 import 'package:beatask_flutter/features/notifications/presentation/bloc/receive/receive_notifications_cubit.dart';
 import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notifications_cubit.dart';
 import 'package:beatask_flutter/features/notifications/presentation/bloc/show/show_notifications_cubit.dart';
+import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/bids/bids_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/add_service_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/get_services/get_services_cubit.dart';
@@ -85,5 +86,6 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<InstantBookingCubit>(create: (_) => sl()),
     BlocProvider<CalendarBookingCubit>(create: (_) => sl()),
     BlocProvider<CardValidationCubit>(create: (_) => sl()),
+      BlocProvider<BidsCubit>(create: (_) => sl()),
   ];
 }

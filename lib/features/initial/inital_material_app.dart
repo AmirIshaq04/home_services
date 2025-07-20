@@ -10,6 +10,7 @@ import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_scr
 import 'package:beatask_flutter/features/initial/inital_page.dart';
 import 'package:beatask_flutter/features/initial/providers.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/subscription_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_navbar.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/pages/provider/provider_stripe_verification.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ class InitialMaterialApp extends StatelessWidget {
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
         home: 
-        CustomerNavbar(),
+        ProfessionalNavbar(),
        // PasswordUpdated(),
         //ResetPasswordScreen(),
          //ForgotPassword(),

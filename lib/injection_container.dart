@@ -70,6 +70,7 @@ import 'package:beatask_flutter/features/professional/data/repositories/professi
 import 'package:beatask_flutter/features/professional/domain/repositories/professional_repository.dart';
 import 'package:beatask_flutter/features/professional/domain/usecases/add_service_usecase.dart';
 import 'package:beatask_flutter/features/professional/domain/usecases/get_services_usecase.dart';
+import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/bids/bids_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/add_service_cubit.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/get_services/get_services_cubit.dart';
@@ -161,6 +162,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+  sl.registerFactory(() => BidsCubit());
   sl.registerFactory(() => CardValidationCubit());
   sl.registerFactory(() => CalendarBookingCubit(sl()));
   sl.registerFactory(() => InstantBookingCubit(sl()));
