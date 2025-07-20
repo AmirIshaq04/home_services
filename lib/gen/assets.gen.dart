@@ -34,6 +34,10 @@ class $AssetsImagesGen {
 class $AssetsImagesMainGen {
   const $AssetsImagesMainGen();
 
+  /// File path: assets/images/main/add_plus.png
+  AssetGenImage get addPlus =>
+      const AssetGenImage('assets/images/main/add_plus.png');
+
   /// File path: assets/images/main/apple.svg
   String get apple => 'assets/images/main/apple.svg';
 
@@ -106,6 +110,7 @@ class $AssetsImagesMainGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    addPlus,
     apple,
     beatHeader,
     beatIcon,
