@@ -1,129 +1,123 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
+import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
+import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-class SubscrptionCard extends StatelessWidget {
-  final String topText;
-  final String monthText;
-  final String subsFee;
-  final String oldFee;
-  final String bottomText;
-  final Function() onTap;
-  final Color selectedColor;
+class SubscriptionCard extends StatelessWidget {
+  final String title;
+  final String price;
+  final String duration;
+  final List<String> features;
+  final bool isSelected;
+  final bool isOffer;
+  final String? originalPrice;
 
-  final Color selectedColorContainer;
-
-  const SubscrptionCard(
-      {super.key,
-      required this.topText,
-      required this.monthText,
-      required this.onTap,
-      required this.subsFee,
-      required this.selectedColorContainer,
-      required this.selectedColor,
-      required this.oldFee,
-      required this.bottomText});
+  const SubscriptionCard({
+    super.key,
+    required this.title,
+    required this.price,
+    required this.duration,
+    required this.features,
+    this.isSelected = false,
+    this.isOffer = false,
+    this.originalPrice,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: AppBorderRadius.BORDER_RADIUS_12,
-          color: PrimaryColors.whiteColor,
-          border: Border.all(
-            color: selectedColor,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              width: context.width,
-              decoration: BoxDecoration(
-                color: selectedColorContainer,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(8),
-                  bottomRight: Radius.circular(8),
-                ),
-              ),
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2.0),
+    return Container(
+      padding:
+          EdgeInsets.only(left: 15.0, right: 20.0, top: 20.0, bottom: 30.0),
+      margin: EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: PrimaryColors.whiteColor,
+        border: Border.all(
+            color:
+                isSelected ? PrimaryColors.lightGray : PrimaryColors.lightGray),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(title,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontSize: 16,
+                      color: PrimaryColors.deactivateAccountColor)),
+              if (isOffer)
+                Container(
+                  margin: EdgeInsets.only(left: 14.0),
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                      color: PrimaryColors.deactivateColor,
+                      borderRadius: AppBorderRadius.BORDER_RADIUS_12),
                   child: Text(
-                    topText,
+                    "Limited time Offer",
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontSize: 10,
-                        ),
+                        fontSize: 10, color: PrimaryColors.whiteColor),
                   ),
                 ),
-              ),
-            ),
-            const Gap(20),
-            Text(
-              monthText,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontSize: 21,
-                    color: PrimaryColors.darkBlack,
-                  ),
-            ),
-            Text(
-              "Months",
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 14,
-                    color: PrimaryColors.introductoryText,
-                  ),
-            ),
-            const Gap(10),
-            RichText(
-              text: TextSpan(
-                children: [
-                  TextSpan(
-                    text: "\$ ",
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 16,
-                          color: PrimaryColors.deactivateAccountColor,
-                        ),
-                  ),
-                  TextSpan(
-                    text: subsFee,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontSize: 28,
-                          color: PrimaryColors.introductoryText,
-                        ),
-                  ),
-                ],
-              ),
-            ),
-            Text(
-              oldFee,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontSize: 21,
-                    color: PrimaryColors.introductoryText,
-                    decoration: TextDecoration.lineThrough,
-                    decorationColor: PrimaryColors.introductoryText,
-                    decorationThickness: 1.5,
-                  ),
-            ),
-            const Gap(15),
-            Text(
-              textAlign: TextAlign.center,
-              bottomText,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontSize: 10,
-                    color: PrimaryColors.introductoryText,
-                  ),
-            ),
-            const Gap(10),
-          ],
-        ).padding(
-          EdgeInsets.symmetric(
-            horizontal: 10.0,
+            ],
           ),
-        ),
+          SizedBox(height: 4),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                duration,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontSize: 14, color: PrimaryColors.servicesHomeColor),
+              ),
+              Text(
+                "\$ $price",
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontSize: 24, color: PrimaryColors.darkGreenColor),
+              ),
+              if (originalPrice != null)
+                Text(
+                  "\$ $originalPrice",
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: PrimaryColors.lightBlack,
+                    decoration: TextDecoration.lineThrough,
+                    decorationColor: PrimaryColors.lightBlack,
+                  ),
+                ),
+            ],
+          ),
+          const Gap(5),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: List.generate(features.length, (index) {
+              return Padding(
+                padding: EdgeInsets.only(
+                    bottom: index != features.length - 1 ? 8 : 0),
+                child: Row(
+                  children: [
+                    ImageView(
+                      Assets.images.professional.coins.path,
+                      height: context.height * 0.03,
+                    ),
+                    SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        features[index],
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: PrimaryColors.deactivateAccountColor,
+                              fontSize: 14,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ),
+        ],
       ),
     );
   }

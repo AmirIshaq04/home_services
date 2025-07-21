@@ -180,6 +180,10 @@ class $AssetsImagesProfessionalGen {
   AssetGenImage get cloud =>
       const AssetGenImage('assets/images/professional/cloud.png');
 
+  /// File path: assets/images/professional/coins.png
+  AssetGenImage get coins =>
+      const AssetGenImage('assets/images/professional/coins.png');
+
   /// File path: assets/images/professional/down_tr.png
   AssetGenImage get downTr =>
       const AssetGenImage('assets/images/professional/down_tr.png');
@@ -217,6 +221,10 @@ class $AssetsImagesProfessionalGen {
     'assets/images/professional/professional_profile_p.png',
   );
 
+  /// File path: assets/images/professional/progress.png
+  AssetGenImage get progress =>
+      const AssetGenImage('assets/images/professional/progress.png');
+
   /// File path: assets/images/professional/providers_image.png
   AssetGenImage get providersImage =>
       const AssetGenImage('assets/images/professional/providers_image.png');
@@ -228,6 +236,10 @@ class $AssetsImagesProfessionalGen {
   /// File path: assets/images/professional/stripe_text.png
   AssetGenImage get stripeText =>
       const AssetGenImage('assets/images/professional/stripe_text.png');
+
+  /// File path: assets/images/professional/unlock.png
+  AssetGenImage get unlock =>
+      const AssetGenImage('assets/images/professional/unlock.png');
 
   /// File path: assets/images/professional/up_tr.png
   AssetGenImage get upTr =>
@@ -245,6 +257,7 @@ class $AssetsImagesProfessionalGen {
     checkStripe,
     city,
     cloud,
+    coins,
     downTr,
     image1,
     image2,
@@ -253,9 +266,11 @@ class $AssetsImagesProfessionalGen {
     image5,
     image6,
     professionalProfileP,
+    progress,
     providersImage,
     stripe,
     stripeText,
+    unlock,
     upTr,
     upload,
   ];

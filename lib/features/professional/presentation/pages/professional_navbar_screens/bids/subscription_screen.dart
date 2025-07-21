@@ -236,7 +236,10 @@
 
 import 'dart:async';
 
+import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
@@ -335,130 +338,207 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _body(context),
-              const Gap(20),
-              OrderStatusButton(
-                outerPadding: EdgeInsets.zero,
-                onTap: () {
-                  final cubit = context.read<CreateSubscriptionCubit>();
-                  final state = cubit.state;
-
-                  if (state is CreateSubscriptionSuccess) {
-                    final selectedType = state.selected;
-                    if (selectedType == null) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                            content: Text('Please select a subscription plan')),
-                      );
-                      return;
-                    }
-
-                    final productId =
-                        selectedType == SelectedSubscriptionType.premium
-                            ? 'com.beatask.premium_month'
-                            : 'com.beatask.intro_two_months';
-
-                    _buyProduct(productId);
-                  }
-                },
-                borderColor: PrimaryColors.lightGray,
-                height: context.height * 0.06,
-                textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 16, color: PrimaryColors.darkGreenColor),
-                buttonColor: PrimaryColors.lightGreenColor,
-                text: "Subscribe Now",
-              ),
-              const Gap(10),
+              _planOptionsWidget(context),
             ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 21.0, vertical: 10),
+          child: OrderStatusButton(
+            outerPadding: EdgeInsets.zero,
+            onTap: () {
+              // final cubit = context.read<CreateSubscriptionCubit>();
+              // final state = cubit.state;
+
+              // if (state is CreateSubscriptionSuccess) {
+              //   final selectedType = state.selected;
+              //   if (selectedType == null) {
+              //     ScaffoldMessenger.of(context).showSnackBar(
+              //       const SnackBar(
+              //           content: Text('Please select a subscription plan')),
+              //     );
+              //     return;
+              //   }
+
+              //   final productId =
+              //       selectedType == SelectedSubscriptionType.premium
+              //           ? 'com.beatask.premium_month'
+              //           : 'com.beatask.intro_two_months';
+
+              //   _buyProduct(productId);
+              // }
+              navigationService.to(name: Routes.SENDQUOTE);
+            },
+            borderColor: PrimaryColors.lightGray,
+            height: context.height * 0.06,
+            textStyle: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(fontSize: 16, color: PrimaryColors.darkGreenColor),
+            buttonColor: PrimaryColors.lightGreenColor,
+            text: "Subscribe Now",
           ),
         ),
       ),
     );
   }
 
-  Widget _body(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        const Gap(5),
-        ImageView(
-          Assets.images.professional.home.subs.path,
-          height: context.height * 0.15,
-        ),
-        Text(
-          "Get Quotes Credits",
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontSize: 21, color: PrimaryColors.darkBlack),
-        ),
-        const Gap(10),
-        Text(
-          textAlign: TextAlign.center,
-          "Before you can access the bid section, you have to subscribe to a package in order to send quotes to clients.",
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              fontSize: 11, color: PrimaryColors.darkBlack, height: 1.5),
-        ),
-        const Gap(30),
-        BlocBuilder<CreateSubscriptionCubit, CreateSubscriptionState>(
-          builder: (context, state) {
-            final selectedType =
-                state is CreateSubscriptionSuccess ? state.selected : null;
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: SubscrptionCard(
-                    onTap: () {
-                      context
-                          .read<CreateSubscriptionCubit>()
-                          .selectedType(SelectedSubscriptionType.introductory);
-                    },
-                    selectedColorContainer:
-                        selectedType == SelectedSubscriptionType.introductory
-                            ? PrimaryColors.darkGreenColor
-                            : PrimaryColors.introductoryText,
-                    selectedColor:
-                        selectedType == SelectedSubscriptionType.introductory
-                            ? PrimaryColors.darkGreenColor
-                            : PrimaryColors.introductoryText,
-                    topText: "Introductory",
-                    monthText: "2",
-                    subsFee: "29.99",
-                    oldFee: "35.99",
-                    bottomText:
-                        "You are able to send unlimited quotes for two months at a discounted rate.",
+  Widget _planOptionsWidget(BuildContext context) {
+    return BlocBuilder<CreateSubscriptionCubit, CreateSubscriptionState>(
+      builder: (context, state) {
+        if (state is CreateSubscriptionSuccess) {
+          return Column(
+            children: [
+              const Gap(5),
+              ImageView(
+                Assets.images.professional.home.subs.path,
+                height: context.height * 0.15,
+              ),
+              Text(
+                "Get Quotes Credits",
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontSize: 21, color: PrimaryColors.darkBlack),
+              ),
+              const Gap(20),
+              Container(
+                height: context.height * 0.070,
+                decoration: BoxDecoration(
+                  color: PrimaryColors.whiteColor,
+                  border: Border.all(
+                    color: PrimaryColors.lightGray,
                   ),
+                  borderRadius: AppBorderRadius.BORDER_RADIUS_22,
                 ),
-                const Gap(10),
-                Expanded(
-                  child: SubscrptionCard(
-                    selectedColor:
-                        selectedType == SelectedSubscriptionType.premium
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: OrderStatusButton(
+                        onTap: () {
+                          context
+                              .read<CreateSubscriptionCubit>()
+                              .selectedType(SelectedSubscriptionType.basic);
+                        },
+                        textStyle:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontSize: 13,
+                                  color: state.selected ==
+                                          SelectedSubscriptionType.basic
+                                      ? PrimaryColors.whiteColor
+                                      : PrimaryColors.servicesHomeColor,
+                                ),
+                        height: context.height * 0.045,
+                        buttonColor:
+                            state.selected == SelectedSubscriptionType.basic
+                                ? PrimaryColors.darkGreenColor
+                                : PrimaryColors.whiteColor,
+                        text: "Basic",
+                      ),
+                    ),
+                    Expanded(
+                      child: OrderStatusButton(
+                        onTap: () {
+                          context.read<CreateSubscriptionCubit>().selectedType(
+                              SelectedSubscriptionType.introductory);
+                        },
+                        height: context.height * 0.045,
+                        textStyle:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontSize: 13,
+                                  color: state.selected ==
+                                          SelectedSubscriptionType.introductory
+                                      ? PrimaryColors.whiteColor
+                                      : PrimaryColors.servicesHomeColor,
+                                ),
+                        buttonColor: state.selected ==
+                                SelectedSubscriptionType.introductory
                             ? PrimaryColors.darkGreenColor
-                            : PrimaryColors.introductoryText,
-                    selectedColorContainer:
-                        selectedType == SelectedSubscriptionType.premium
-                            ? PrimaryColors.darkGreenColor
-                            : PrimaryColors.introductoryText,
-                    onTap: () {
-                      context
-                          .read<CreateSubscriptionCubit>()
-                          .selectedType(SelectedSubscriptionType.premium);
-                    },
-                    topText: "Premium",
-                    monthText: "1",
-                    subsFee: "49.99",
-                    oldFee: "54.99",
-                    bottomText:
-                        "You can send unlimited quotes, priority listings, advanced analytics such as being able to see when your quote was opened, reasons for rejection (consumer behaviour) early access to leads, priority support.",
-                  ),
+                            : PrimaryColors.whiteColor,
+                        text: "Introductory",
+                      ),
+                    ),
+                    Expanded(
+                      child: OrderStatusButton(
+                        onTap: () {
+                          context
+                              .read<CreateSubscriptionCubit>()
+                              .selectedType(SelectedSubscriptionType.premium);
+                        },
+                        height: context.height * 0.045,
+                        textStyle:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontSize: 13,
+                                  color: state.selected ==
+                                          SelectedSubscriptionType.premium
+                                      ? PrimaryColors.whiteColor
+                                      : PrimaryColors.servicesHomeColor,
+                                ),
+                        buttonColor:
+                            state.selected == SelectedSubscriptionType.premium
+                                ? PrimaryColors.darkGreenColor
+                                : PrimaryColors.whiteColor,
+                        text: "Premium",
+                      ),
+                    ),
+                  ],
+                ).padding(
+                  EdgeInsets.symmetric(vertical: 5.0),
                 ),
-              ],
-            );
-          },
-        ),
-      ],
+              ),
+              const Gap(15),
+              if (state.selected == SelectedSubscriptionType.basic)
+                SubscriptionCard(
+                  title: "Basic Plan",
+                  price: "0.00",
+                  duration: "Forever",
+                  features: [
+                    "Five quotes per month",
+                    "Access all service categories",
+                    "No payment required",
+                  ],
+                  isSelected: true,
+                ),
+              if (state.selected == SelectedSubscriptionType.introductory)
+                SubscriptionCard(
+                  title: "Introductory Plan",
+                  price: "29.99",
+                  originalPrice: "54.99",
+                  duration: "Valid for 2 months",
+                  isOffer: true,
+                  features: [
+                    "Enjoy unlimited quotes.",
+                    "Enjoy Premium access with a 45% discount",
+                    "Get priority listing in searches",
+                    "See when your quote is opened",
+                    "Early access to job posts",
+                    "Access to analytics & support",
+                  ],
+                  isSelected: true,
+                ),
+              if (state.selected == SelectedSubscriptionType.premium)
+                SubscriptionCard(
+                  title: "Premium Plan",
+                  price: "59.99",
+                  duration: "Valid for 1 month",
+                  features: [
+                    "Enjoy unlimited quotes.",
+                    "Ideal for active professionals.",
+                    "Cancel anytime.",
+                    "Get priority listing in searches.",
+                    "See when your quote is opened.",
+                    "Early access to job posts.",
+                    "Access to analytics & support.",
+                  ],
+                  isSelected: true,
+                ),
+            ],
+          );
+        }
+        return SizedBox.shrink();
+      },
     );
   }
 }

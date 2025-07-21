@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-enum SelectedSubscriptionType { introductory, premium }
+enum SelectedSubscriptionType {basic, introductory, premium }
 
 abstract class CreateSubscriptionState extends Equatable {
   @override
@@ -12,7 +12,7 @@ class CreateSubscriptionInitial extends CreateSubscriptionState {}
 class CreateSubscriptionLoading extends CreateSubscriptionState {}
 
 class CreateSubscriptionSuccess extends CreateSubscriptionState {
-  final SelectedSubscriptionType? selected;
+  final SelectedSubscriptionType selected;
   final String userId;
   final String plan;
   final String paymentMethodId;
@@ -33,7 +33,7 @@ class CreateSubscriptionSuccess extends CreateSubscriptionState {
   }
 
   @override
-  List<Object?> get props => [userId, plan, paymentMethodId];
+  List<Object?> get props => [userId, plan, paymentMethodId,selected];
 }
 
 class CreateSubscriptionFailure extends CreateSubscriptionState {

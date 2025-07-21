@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class PrimaryColors {
+  static Color get viewQuoteDivider => Color(0x33FB8A00);
+  static Color get statusAccepted => Color(0xff4A924E);
   static Color get darkGreenColor => Color(0xff12CCB7);
   static Color get disableButtonColor => Color.fromARGB(255, 146, 241, 230);
   static Color get greyBlackColor => Color(0xff2A2A2A);
@@ -47,7 +49,7 @@ class PrimaryColors {
   static Color get paymentWalletTodayEarning => Color(0xffFAFAFA);
   static Color get disconnect => Color(0xff030303);
   static Color get inActiveSwitchColor => Color(0xFFABABAB);
-   static Color get recurringDropdownText => Color(0xFF313144);
+  static Color get recurringDropdownText => Color(0xFF313144);
 
   //
   static Color get primary => const Color(0xFFFF0F7B);

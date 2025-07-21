@@ -1,5 +1,6 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:flutter/material.dart';
 
 class ProfileSetupTextfield extends StatelessWidget {
@@ -36,7 +37,7 @@ class ProfileSetupTextfield extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: backgroundColor ?? Colors.transparent,
-      // height: height ?? context.height * 0.065,
+      height: height ?? context.height * 0.065,
       child: TextField(
         keyboardType: textInputType,
         onChanged: onChanged,
