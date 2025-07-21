@@ -156,6 +156,10 @@ class $AssetsImagesMessagesGen {
 class $AssetsImagesProfessionalGen {
   const $AssetsImagesProfessionalGen();
 
+  /// File path: assets/images/professional/analytics.png
+  AssetGenImage get analytics =>
+      const AssetGenImage('assets/images/professional/analytics.png');
+
   /// File path: assets/images/professional/arrow-down-right.png
   AssetGenImage get arrowDownRight =>
       const AssetGenImage('assets/images/professional/arrow-down-right.png');
@@ -229,6 +233,10 @@ class $AssetsImagesProfessionalGen {
   AssetGenImage get providersImage =>
       const AssetGenImage('assets/images/professional/providers_image.png');
 
+  /// File path: assets/images/professional/quotetip.png
+  AssetGenImage get quotetip =>
+      const AssetGenImage('assets/images/professional/quotetip.png');
+
   /// File path: assets/images/professional/stripe.png
   AssetGenImage get stripe =>
       const AssetGenImage('assets/images/professional/stripe.png');
@@ -251,6 +259,7 @@ class $AssetsImagesProfessionalGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+    analytics,
     arrowDownRight,
     becomingRich,
     cardlessWithdrawal,
@@ -268,6 +277,7 @@ class $AssetsImagesProfessionalGen {
     professionalProfileP,
     progress,
     providersImage,
+    quotetip,
     stripe,
     stripeText,
     unlock,

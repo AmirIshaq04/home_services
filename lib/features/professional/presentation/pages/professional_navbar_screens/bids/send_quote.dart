@@ -19,7 +19,7 @@ class SendQuote extends StatelessWidget {
           backgrounColor: PrimaryColors.whiteColor,
           leadingIcon: Icons.chevron_left,
           onTap: () {
-            //navigationService.to(name: Routes.ONBOARDING);
+            Navigator.pop(context);
           },
           leadingIconColor: const Color(0xffB8B8B8),
           leadingText: "Back",

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class PrimaryColors {
+  static Color get lightPurple => Color(0xff637381);
+  static Color get graphPercentage => Color(0xff212B36);
   static Color get viewQuoteDivider => Color(0x33FB8A00);
   static Color get statusAccepted => Color(0xff4A924E);
   static Color get darkGreenColor => Color(0xff12CCB7);

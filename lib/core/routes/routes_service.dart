@@ -40,6 +40,7 @@ import 'package:beatask_flutter/features/onboarding/presentation/pages/onboardin
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/categories_services/home_screen_customer.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_background_check.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_details_screen.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/quote_analytics_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/send_quote.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/send_quote_bid.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/subscription_screen.dart';
@@ -130,6 +131,7 @@ abstract class Routes {
   static const SEEALLCATEGORIES = '/seeAllCategories';
   static const SEEALLSERVICE = '/seeAllService';
   static const SENDQUOTE = '/sendQuote';
+  static const QUOTEANALYTICSSCREEN = '/quoteAnalyticsScreen';
 }
 
 abstract class RouteServices {
@@ -202,7 +204,8 @@ abstract class RouteServices {
     Routes.PASSWORDUPDATED: (context) => PasswordUpdated(),
     Routes.SEEALLCATEGORIES: (context) => SeeAllCategories(),
     Routes.SEEALLSERVICE: (context) => SeeAllServices(),
-      Routes.SENDQUOTE: (context) => SendQuote(),
+    Routes.SENDQUOTE: (context) => SendQuote(),
+    Routes.QUOTEANALYTICSSCREEN: (context) => QuoteAnalyticsScreen(),
   };
 
   //  add routing animation here!!

@@ -1,5 +1,7 @@
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -135,18 +137,23 @@ class ViewQuoteStatus extends StatelessWidget {
                       color: PrimaryColors.deactivateAccountColor,
                     ),
               ),
-              Container(
-                decoration: BoxDecoration(
-                  color: PrimaryColors.lightGreenColor,
-                  border: Border.all(color: PrimaryColors.lightGray),
-                  shape: BoxShape.circle,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(5.0),
-                  child: Icon(
-                    CupertinoIcons.chevron_right,
-                    size: 15,
-                    color: PrimaryColors.servicesHomeColor,
+              GestureDetector(
+                onTap: () {
+                  navigationService.to(name: Routes.QUOTEANALYTICSSCREEN);
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: PrimaryColors.lightGreenColor,
+                    border: Border.all(color: PrimaryColors.lightGray),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(5.0),
+                    child: Icon(
+                      CupertinoIcons.chevron_right,
+                      size: 15,
+                      color: PrimaryColors.servicesHomeColor,
+                    ),
                   ),
                 ),
               )
