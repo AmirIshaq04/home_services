@@ -1,5 +1,4 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
-import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/features/widgets/custom_booking_card.dart';
 import 'package:beatask_flutter/features/widgets/home_profile_header.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +20,7 @@ class ProfessionalBooking extends StatelessWidget {
               children: [
                 const Gap(20),
                 HomeProfileHeader(
-                  icon: Icons.settings,
+                  icon: Icons.notifications_none_outlined,
                 ),
                 const Gap(10),
                 Divider(

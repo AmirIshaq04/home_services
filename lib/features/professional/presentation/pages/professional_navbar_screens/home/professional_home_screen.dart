@@ -21,7 +21,7 @@ class ProfessionalHomeScreen extends StatelessWidget {
             children: [
               const Gap(20),
               HomeProfileHeader(
-                icon: Icons.settings,
+                icon: Icons.notifications_none_outlined,
               ).padding(
                 EdgeInsets.symmetric(vertical: 0, horizontal: 15.0),
               ),
