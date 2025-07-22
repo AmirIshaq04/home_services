@@ -25,10 +25,12 @@ class UnloackOverlayWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ImageView(
-                    Assets.images.professional.unlock.path,
-                    height: context.height * 0.2,
-                  ).center(),
+                  Center(
+                    child: ImageView(
+                      Assets.images.professional.unlock.path,
+                      height: context.height * 0.2,
+                    ),
+                  ),
                   const Gap(8),
                   Text(
                     'Unlock Performance Dashboard',

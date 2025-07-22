@@ -59,10 +59,12 @@ class DeleteAccountProfessioanl extends StatelessWidget {
           return Column(
             children: [
               const Gap(20),
-              ImageView(
-                Assets.images.userProfile.askingQuestion.path,
-                height: context.height * 0.3,
-              ).center(),
+              Center(
+                child: ImageView(
+                  Assets.images.userProfile.askingQuestion.path,
+                  height: context.height * 0.3,
+                ),
+              ),
               const Gap(30),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

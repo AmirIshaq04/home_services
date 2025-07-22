@@ -44,7 +44,7 @@ class SendQuote extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                       builder: (context) => QuoteStatusScreen(
-                        isSubscribed: true,
+                        isSubscribed: false,
                       ),
                     ),
                   );
