@@ -12,6 +12,7 @@ class TileWidget extends StatelessWidget {
   final IconData? iconData;
   final Color? chevronColor;
   final String? image;
+  final bool showChevronAndDivider;
   final Widget? trailingWidget;
   final Function() onTap;
   const TileWidget(
@@ -22,13 +23,17 @@ class TileWidget extends StatelessWidget {
       this.trailingWidget,
       this.iconData,
       this.imageColor,
+        this.showChevronAndDivider = true,
       this.textColor,
       required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 21.0, vertical: 0),
+      padding: EdgeInsets.symmetric(
+        horizontal: 10.0,
+        vertical: 5,
+      ),
       child: Column(
         children: [
           GestureDetector(
@@ -40,7 +45,7 @@ class TileWidget extends StatelessWidget {
                       ? Icon(
                           iconData,
                           size: context.height * 0.025,
-                          color: PrimaryColors.favoriteColor,
+                          color: PrimaryColors.servicesHomeColor,
                         )
                       : ImageView(
                           image ?? "",
@@ -57,19 +62,21 @@ class TileWidget extends StatelessWidget {
                           ),
                     ),
                   ),
-                  Icon(
-                    Icons.chevron_right,
-                    size: 18,
-                    color: chevronColor ?? PrimaryColors.fullBlack,
-                  ),
+                 if (showChevronAndDivider)
+  Icon(
+    Icons.chevron_right,
+    size: 18,
+    color: chevronColor ?? PrimaryColors.fullBlack,
+  ),
                 ],
               ),
             ),
           ),
           const Gap(10),
-          Divider(
-            color: PrimaryColors.lightGray,
-          )
+        if (showChevronAndDivider)
+  Divider(
+    color: PrimaryColors.lightGray,
+  ),
         ],
       ),
     );

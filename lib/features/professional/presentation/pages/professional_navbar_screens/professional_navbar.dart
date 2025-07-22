@@ -10,6 +10,7 @@ import 'package:beatask_flutter/features/professional/presentation/bloc/professi
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/bids/bid_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/home/professional_home_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_booking/professional_booking.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/account_screen_professional.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/professional_profile.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -21,10 +22,12 @@ class ProfessionalNavbar extends StatelessWidget {
 
   final List<Widget> professionaScreens = [
     ProfessionalHomeScreen(),
+
     ProfessionalBooking(),
     ChatListsScreen(),
     BidScreen(),
-    ProfessionalProfile(),
+    AccountScreenProfessional(),
+    //ProfessionalProfile(),
   ];
 
   @override
@@ -48,10 +51,6 @@ class ProfessionalNavbar extends StatelessWidget {
             height: context.height * 0.09,
             shadowColor: PrimaryColors.lightGray,
             color: PrimaryColors.whiteColor,
-            // bottomNavigationBar: BottomAppBar(
-            //   height: context.height * 0.09,
-            //   shadowColor: PrimaryColors.lightGray,
-            //   color: PrimaryColors.whiteColor,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -74,18 +73,12 @@ class ProfessionalNavbar extends StatelessWidget {
                     context: context,
                     image: Assets.images.userProfile.messageNavIcon,
                     text: "Messages"),
-                // _buildNavBarItmes(
-                //     index: 3,
-                //     selectedIndex: state.selectedIndex,
-                //     context: context,
-                //     image: Assets.images.userProfile.briefcase,
-                //     text: "Bid"),
                 _buildNavBarItmes(
                     index: 4,
                     selectedIndex: state.selectedIndex,
                     context: context,
                     image: Assets.images.userProfile.profileNavIcon,
-                    text: "Profile"),
+                    text: "Account"),
               ],
             ),
           ),

@@ -6,8 +6,8 @@ import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-class ProfessionalReviews extends StatelessWidget {
-  const ProfessionalReviews({super.key});
+class ReviewsProfessional extends StatelessWidget {
+  const ReviewsProfessional({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -35,10 +35,12 @@ class ProfessionalReviews extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          ImageView(
-            Assets.images.userProfile.noReviews.path,
-            height: context.height * 0.3,
-          ).center(),
+          Center(
+            child: ImageView(
+              Assets.images.userProfile.noReviews.path,
+              height: context.height * 0.3,
+            ),
+          ),
           const Gap(20),
           Text(
             "No Reviews Yet",

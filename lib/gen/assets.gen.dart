@@ -237,6 +237,11 @@ class $AssetsImagesProfessionalGen {
   AssetGenImage get quotetip =>
       const AssetGenImage('assets/images/professional/quotetip.png');
 
+  /// File path: assets/images/professional/service_listing_image.png
+  AssetGenImage get serviceListingImage => const AssetGenImage(
+    'assets/images/professional/service_listing_image.png',
+  );
+
   /// File path: assets/images/professional/stripe.png
   AssetGenImage get stripe =>
       const AssetGenImage('assets/images/professional/stripe.png');
@@ -256,6 +261,10 @@ class $AssetsImagesProfessionalGen {
   /// File path: assets/images/professional/upload.png
   AssetGenImage get upload =>
       const AssetGenImage('assets/images/professional/upload.png');
+
+  /// File path: assets/images/professional/wallet.png
+  AssetGenImage get wallet =>
+      const AssetGenImage('assets/images/professional/wallet.png');
 
   /// List of all assets
   List<AssetGenImage> get values => [
@@ -278,11 +287,13 @@ class $AssetsImagesProfessionalGen {
     progress,
     providersImage,
     quotetip,
+    serviceListingImage,
     stripe,
     stripeText,
     unlock,
     upTr,
     upload,
+    wallet,
   ];
 }
 
@@ -540,6 +551,11 @@ class $AssetsImagesProfessionalHomeGen {
     'assets/images/professional/home/home_care_cover.png',
   );
 
+  /// File path: assets/images/professional/home/home_pending_task.png
+  AssetGenImage get homePendingTask => const AssetGenImage(
+    'assets/images/professional/home/home_pending_task.png',
+  );
+
   /// File path: assets/images/professional/home/painting_cover.png
   AssetGenImage get paintingCover =>
       const AssetGenImage('assets/images/professional/home/painting_cover.png');
@@ -617,6 +633,7 @@ class $AssetsImagesProfessionalHomeGen {
     done,
     gardeningCover,
     homeCareCover,
+    homePendingTask,
     paintingCover,
     seeAllCatBusiness,
     seeAllCatCleaning,

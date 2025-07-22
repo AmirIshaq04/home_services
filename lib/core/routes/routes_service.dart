@@ -47,13 +47,14 @@ import 'package:beatask_flutter/features/professional/presentation/pages/profess
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_navbar.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/accounts.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/add_accounts.dart';
-import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/deactivate_professional.dart';
-import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/delete_account_professioanl.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/new_service.dart';
-import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/payment_management.dart';
-import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/professional_reviews.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/profile_information.dart';
-import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/service_listing.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/reviews_professional.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/settings/deactivate_professional.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/settings/delete_account_professioanl.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/settings/payment_management.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/settings/service_listing.dart';
+import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/settings/settings_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/show_notifications_screen.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_navbar_screens/professional_profile/widhdraw_payment.dart';
 import 'package:beatask_flutter/features/professional/presentation/pages/professional_otp_verification.dart';
@@ -132,6 +133,7 @@ abstract class Routes {
   static const SEEALLSERVICE = '/seeAllService';
   static const SENDQUOTE = '/sendQuote';
   static const QUOTEANALYTICSSCREEN = '/quoteAnalyticsScreen';
+  static const SETTINGSSCREEN = '/settingsScreen';
 }
 
 abstract class RouteServices {
@@ -185,7 +187,7 @@ abstract class RouteServices {
     Routes.PROFILEINFORMATION: (context) => ProfileInformation(),
     Routes.SERVICELISTING: (context) => ServiceListing(),
     Routes.NEWSERVICE: (context) => NewService(),
-    Routes.PROFESSIONALREVIEWS: (context) => ProfessionalReviews(),
+    Routes.PROFESSIONALREVIEWS: (context) => ReviewsProfessional(),
     Routes.DEACTIVATEPROFESSIONAL: (context) => DeactivateProfessional(),
     Routes.PAYMENTMANAGEMENT: (context) => PaymentManagement(),
     Routes.ADDACCOUNTS: (context) => AddAccounts(),
@@ -205,6 +207,7 @@ abstract class RouteServices {
     Routes.SEEALLCATEGORIES: (context) => SeeAllCategories(),
     Routes.SEEALLSERVICE: (context) => SeeAllServices(),
     Routes.SENDQUOTE: (context) => SendQuote(),
+    Routes.SETTINGSSCREEN: (context) => SettingsScreen(),
     Routes.QUOTEANALYTICSSCREEN: (context) => QuoteAnalyticsScreen(),
   };
 

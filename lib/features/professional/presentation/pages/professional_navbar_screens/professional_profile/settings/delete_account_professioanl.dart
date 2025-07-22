@@ -4,7 +4,6 @@ import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
-import 'package:beatask_flutter/features/auth/presentation/bloc/deactivate_account/deactivate_account_state.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/delete_account/delete_account_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/delete_account/delete_account_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/profile_setup_textfield.dart';

@@ -45,10 +45,14 @@ class ProfessionalHomeScreen extends StatelessWidget {
                         fontSize: 18, color: PrimaryColors.darkBlack),
                   ),
                   Gap(20),
-                  ImageView(
-                    Assets.images.professional.home.done.path,
+                  Image.asset(
+                    "assets/images/professional/home/done.png",
                     height: context.height * 0.2,
                   ).center(),
+                  // ImageView(
+                  //   Assets.images.professional.home.done.path,
+                  //   height: context.height * 0.2,
+                  // ).center(),
                   Gap(20),
                   Text(
                     "No pending tasks Yet",
