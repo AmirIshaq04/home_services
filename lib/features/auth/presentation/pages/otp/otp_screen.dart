@@ -10,13 +10,13 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class OtpScreen extends StatelessWidget {
-  final bool isProfessional;
+  final bool isProvider;
   final User user;
-  const OtpScreen({super.key, this.isProfessional = false, required this.user});
+  const OtpScreen({super.key, this.isProvider = false, required this.user});
 
   @override
   Widget build(BuildContext context) {
-    debugPrint('OTP Screen - isProfessional: $isProfessional');
+    debugPrint('OTP Screen - isProfessional: $isProvider');
     debugPrint('OTP Screen - User: ${user.toJson()}');
     return Scaffold(
       backgroundColor: Colors.white,
@@ -57,7 +57,7 @@ class OtpScreen extends StatelessWidget {
               ),
               const Gap(20),
               OtpForm(
-                isProfessional: isProfessional,
+                isProvider: isProvider,
                 email: user.email!,
               ),
             ],

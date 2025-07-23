@@ -1,9 +1,13 @@
+import 'dart:convert';
+
 import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/services/storage/storage.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/verify_otp_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit_state.dart';
 import 'package:flutter/widgets.dart';
@@ -20,7 +24,7 @@ class OtpCubit extends Cubit<OtpCubitState> {
   }
 
   verifyOTP({
-    required bool isProfessional,
+    required bool isProvider,
     required String email,
     required String otp,
   }) async {
@@ -41,17 +45,23 @@ class OtpCubit extends Cubit<OtpCubitState> {
 
           if (response.statusCode == 200) {
             toast("Otp has been verified");
-            if (response.data != null) {
-              StorageService.saveValue(StorageKeys.user, response.data);
+            if (response.data != null && response.data['user'] != null) {
+              final userMap = response.data['user'];
+              final user = User.fromJson(userMap);
+              StorageService.saveValue(
+                  StorageKeys.user, jsonEncode(user.toJson()));
+              debugPrint('Saved user data: ${response.data}');
               debugPrint('Saved user data: ${response.data}');
             }
-            Future.delayed(Duration.zero, () {
-              print("in futur${response.data}");
-              _navigateAfterVerification(
-                isProfessional: isProfessional,
-                userData: response.data,
-              );
-            });
+          kLog(jsonEncode(response.data)); 
+            navigationService.to(name: Routes.OTPSUCCESS);
+            // Future.delayed(Duration.zero, () {
+            //   print("in futur${response.data}");
+            //   _navigateAfterVerification(
+            //     isProfessional: isProfessional,
+            //     userData: response.data,
+            //   );
+            // });
           } else {
             emit(state.copyWith(errorMessage: response.message));
             toast(response.message ?? 'OTP verification failed');
@@ -59,6 +69,7 @@ class OtpCubit extends Cubit<OtpCubitState> {
         },
         (error) {
           progress?.dismiss();
+          kLog(error.message);
           emit(state.copyWith(
             isLoading: false,
             errorMessage: error.message,
@@ -68,6 +79,7 @@ class OtpCubit extends Cubit<OtpCubitState> {
       );
     } catch (e) {
       progress?.dismiss();
+      kLog(e.toString());
       emit(state.copyWith(
         isLoading: false,
         errorMessage: e.toString(),
@@ -76,25 +88,25 @@ class OtpCubit extends Cubit<OtpCubitState> {
     }
   }
 
-  void _navigateAfterVerification({
-    required bool isProfessional,
-    dynamic userData,
-  }) {
-    debugPrint('Navigating with: isProfessional=$isProfessional');
-    debugPrint('User data: $userData');
+  // void _navigateAfterVerification({
+  //   required bool isProvider,
+  //   dynamic userData,
+  // }) {
+  //   debugPrint('Navigating with: isProfessional=$isProvider');
+  //   debugPrint('User data: $userData');
 
-    final accountType = userData?['accountType'] ??
-        (isProfessional ? 'professional' : 'customer');
-    if (accountType == 'professional') {
-      navigationService.replaceAll(
-        name: Routes.UPLOADDOCUMENTS,
-        arguments: {'user': userData},
-      );
-    } else {
-      navigationService.replaceAll(
-        name: Routes.BACKGROUNDCHECK,
-        arguments: {'user': userData},
-      );
-    }
-  }
+  //   final accountType =
+  //       userData?['accountType'] ?? (isProvider ? 'provider' : 'customer');
+  //   if (accountType == 'provider') {
+  //     navigationService.replaceAll(
+  //       name: Routes.UPLOADDOCUMENTS,
+  //       arguments: {'user': userData},
+  //     );
+  //   } else {
+  //     navigationService.replaceAll(
+  //       name: Routes.UPLOADDOCUMENTS,
+  //       arguments: {'user': userData},
+  //     );
+  //   }
+  // }
 }

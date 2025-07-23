@@ -10,10 +10,10 @@ import 'package:gap/gap.dart';
 import 'package:pinput/pinput.dart';
 
 class OtpForm extends StatefulWidget {
-  final bool isProfessional;
+  final bool isProvider;
   final String email;
 
-  const OtpForm({super.key, required this.isProfessional, required this.email});
+  const OtpForm({super.key, required this.isProvider, required this.email});
 
   @override
   State<OtpForm> createState() => _OtpFormState();
@@ -66,7 +66,7 @@ class _OtpFormState extends State<OtpForm> {
                   context.read<OtpCubit>().verifyOTP(
                         email: widget.email,
                         otp: otp,
-                        isProfessional: widget.isProfessional,
+                        isProvider: widget.isProvider,
                       );
                 },
               ),

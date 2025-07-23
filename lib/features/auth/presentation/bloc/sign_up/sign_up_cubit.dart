@@ -1,6 +1,8 @@
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/sign_up_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_state.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/sign_up/sign_up_state.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,7 +14,7 @@ class SignUpCubit extends Cubit<SignUpState> {
   SignUpCubit(this._usecase) : super(SignUpStateInitial());
 
   signUp({
-    required String accountType,
+    required SelectedAccountType accountType,
     required String email,
     required String password,
   }) async {
@@ -38,7 +40,16 @@ class SignUpCubit extends Cubit<SignUpState> {
           if (response.statusCode == 201) {
             emit(SignUpStateSuccess(
                 email: email, password: password, accountType: accountType));
-            navigationService.to(name: Routes.OTPVERIFICATION);
+            navigationService.to(name: Routes.OTPVERIFICATION, arguments: {
+              'user': User(
+                email: email,
+                accountType: accountType == SelectedAccountType.provider
+                    ? 'provider'
+                    : 'customer',
+              ).toJson(),
+              'isProvider': accountType == SelectedAccountType.provider,
+            });
+            print("Selected account type in cubit is: $accountType");
           } else {
             final message = response.data['message'] ??
                 'Something went wrong, Please try again';

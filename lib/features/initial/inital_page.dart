@@ -200,6 +200,7 @@ import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'dart:convert';    
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -216,29 +217,59 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
 
+    // Future.delayed(const Duration(seconds: 1), () {
+    //   setState(() {
+    //     showText = true;
+    //   });
+    // });
+
+    // Timer(const Duration(seconds: 3), () async {
+    //   final userData = await StorageService.getValue(StorageKeys.user);
+    //   if (userData != null) {
+    //     final userModel =
+    //         UserModel.fromJson(Map<String, dynamic>.from(userData));
+    //     final accoutType = userModel.accountType;
+    //     if (accoutType == "customer") {
+    //      //navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+    //       navigationService.to(name: Routes.CUSTOMERNAVBAR);
+    //     } else {
+    //       navigationService.to(name: Routes.CUSTOMERNAVBAR);
+    //      //navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+    //     }
+    //   } else {
+    //     navigationService.to(name: Routes.ONBOARDING);
+    //   }
+    // });
+    
+
     Future.delayed(const Duration(seconds: 1), () {
-      setState(() {
-        showText = true;
-      });
+      if (mounted) setState(() => showText = true);
     });
 
-    Timer(const Duration(seconds: 3), () async {
-      final userData = await StorageService.getValue(StorageKeys.user);
-      if (userData != null) {
-        final userModel =
-            UserModel.fromJson(Map<String, dynamic>.from(userData));
-        final accoutType = userModel.accountType;
-        if (accoutType == "customer") {
-         //navigationService.to(name: Routes.PROFESSIONALNAVBAR);
-          navigationService.to(name: Routes.CUSTOMERNAVBAR);
+ 
+    Timer(const Duration(seconds: 3), _checkAuthAndNavigate);
+  }
+
+  Future<void> _checkAuthAndNavigate() async {
+    try {
+
+      final stored = StorageService.getValue<String>(StorageKeys.user);
+      if (stored != null) {
+        final userMap = jsonDecode(stored) as Map<String, dynamic>;
+        final user    = User.fromJson(userMap);
+
+        if (user.accountType == 'customer') {
+          navigationService.replaceAll(name: Routes.CUSTOMERNAVBAR);
         } else {
-          navigationService.to(name: Routes.CUSTOMERNAVBAR);
-         //navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+          navigationService.replaceAll(name: Routes.PROFESSIONALNAVBAR);
         }
       } else {
-        navigationService.to(name: Routes.ONBOARDING);
+        navigationService.replaceAll(name: Routes.ONBOARDING);
       }
-    });
+    } catch (e, stack) {
+      debugPrint('Splash error: $e\n$stack');
+      navigationService.replaceAll(name: Routes.ONBOARDING);
+    }
   }
 
   @override

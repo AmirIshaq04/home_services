@@ -239,11 +239,10 @@ class SignUpScreen extends StatelessWidget {
               },
               builder: (context, state) {
                 final bool isLoading = state is SignUpStateLoading;
-
                 return ButtonWidget(
                   height: 50,
                   label: "Next",
-                  isLoading: isLoading, 
+                  isLoading: isLoading,
                   color: const Color(0xff12CCB7),
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontSize: 15,
@@ -257,7 +256,7 @@ class SignUpScreen extends StatelessWidget {
                         r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$&*~%^(),.?":{}|<>]).{8,}$');
 
                     final accountType =
-                        context.read<AccountTypeCubit>().state.selected.name;
+                        context.read<AccountTypeCubit>().state.selected;
 
                     if (email.isEmpty ||
                         password.isEmpty ||

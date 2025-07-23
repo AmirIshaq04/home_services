@@ -8,8 +8,21 @@ import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-class OtpSuccess extends StatelessWidget {
+class OtpSuccess extends StatefulWidget {
   const OtpSuccess({super.key});
+
+  @override
+  State<OtpSuccess> createState() => _OtpSuccessState();
+}
+
+class _OtpSuccessState extends State<OtpSuccess> {
+  @override
+  void initState() {
+    Future.delayed(Duration(seconds: 2), () {
+      navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

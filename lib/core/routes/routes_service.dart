@@ -254,7 +254,7 @@ abstract class RouteServices {
             final args = settings.arguments as Map<String, dynamic>? ?? {};
             return OtpScreen(
               user: User.fromJson(args["user"] ?? {}),
-              isProfessional: args["isProfessional"] ?? false,
+              isProvider: args["isProvider"] ?? false,
             );
           }
         }

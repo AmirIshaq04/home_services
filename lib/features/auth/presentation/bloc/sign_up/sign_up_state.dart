@@ -1,3 +1,4 @@
+import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_state.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class SignUpState extends Equatable {
@@ -12,13 +13,13 @@ class SignUpStateLoading extends SignUpState {}
 class SignUpStateSuccess extends SignUpState {
   final String email;
   final String password;
-  final String accountType;
+  final SelectedAccountType accountType;
 
   SignUpStateSuccess(
       {required this.email, required this.password, required this.accountType});
 
   SignUpStateSuccess copyWith(
-      {String? email, String? password, String? accountType}) {
+      {String? email, String? password, SelectedAccountType? accountType}) {
     return SignUpStateSuccess(
         email: email ?? this.email,
         password: password ?? this.password,

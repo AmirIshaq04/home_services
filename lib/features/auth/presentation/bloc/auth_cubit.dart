@@ -1,7 +1,3 @@
-
-
-import 'dart:io';
-
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
@@ -18,9 +14,9 @@ import 'package:image_picker/image_picker.dart';
 class AuthCubit extends Cubit<AuthCubitState> {
   final RegisterUsecase _registerUsecase;
 
-
-  AuthCubit(this._registerUsecase,)
-      : super(const AuthCubitState());
+  AuthCubit(
+    this._registerUsecase,
+  ) : super(const AuthCubitState());
 
   void validateFormFields({
     required String email,
@@ -100,7 +96,6 @@ class AuthCubit extends Cubit<AuthCubitState> {
     );
   }
 
-
   Future<void> register({
     required String email,
     required String password,
@@ -152,7 +147,7 @@ class AuthCubit extends Cubit<AuthCubitState> {
                 name: firstName,
                 email: email,
                 accountType: accountType == SelectedAccountType.provider
-                    ? 'professional'
+                    ? 'provider'
                     : 'customer',
               ).toJson(),
               'isProfessional': accountType == SelectedAccountType.provider,
