@@ -49,16 +49,27 @@ class _OtpFormState extends State<OtpForm> {
           },
         ),
         const Gap(120),
-        BlocBuilder<OtpCubit, OtpCubitState>(
+        BlocBuilder<OtpCubit, OtpState>(
           builder: (context, state) {
+            bool isOtpValid = false;
+            bool isLoading = false;
+
+            if (state is OtpStateSuccess) {
+              isOtpValid = state.isOtpValid;
+            } else if (state is OtpStateLoading) {
+              isLoading = true;
+              isOtpValid = true;
+            }
+
             return AbsorbPointer(
-              absorbing: !state.isOtpValid,
+              absorbing: !isOtpValid || isLoading,
               child: ButtonWidget(
                 borderRadius: 31,
-                color: state.isOtpValid
+                color: isOtpValid
                     ? PrimaryColors.darkGreenColor
                     : PrimaryColors.disableButtonColor,
                 label: "Verify",
+                isLoading: isLoading,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontSize: 18,
                     ),

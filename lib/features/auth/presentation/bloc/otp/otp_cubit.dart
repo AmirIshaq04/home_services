@@ -12,15 +12,20 @@ import 'package:beatask_flutter/features/auth/domain/usecase/verify_otp_usecase.
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit_state.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 
-class OtpCubit extends Cubit<OtpCubitState> {
+class OtpCubit extends Cubit<OtpState> {
   final VerifyOtpUsecases _verifyOtpUsecases;
-  OtpCubit(this._verifyOtpUsecases) : super(const OtpCubitState());
+  OtpCubit(this._verifyOtpUsecases) : super(OtpStateSuccess());
 
   void onOtpChanged(String otp) {
     final isValid = otp.length == 6;
-    emit(state.copyWith(isOtpValid: isValid));
+
+    if (state is OtpStateSuccess) {
+      final current = state as OtpStateSuccess;
+      emit(current.copyWith(isOtpValid: isValid));
+    } else {
+      emit(OtpStateSuccess(isOtpValid: isValid));
+    }
   }
 
   verifyOTP({
@@ -28,23 +33,19 @@ class OtpCubit extends Cubit<OtpCubitState> {
     required String email,
     required String otp,
   }) async {
-    if (!state.isOtpValid) return;
+    if (state is! OtpStateSuccess) return;
 
-    emit(state.copyWith(isLoading: true));
-    final progress = ProgressHUD.of(navigationService.context);
-    progress?.show();
+    final current = state as OtpStateSuccess;
+    if (!current.isOtpValid) return;
 
     try {
+      emit(OtpStateLoading());
       final OtpRequestModel model = OtpRequestModel(email: email, otp: otp);
       final result = await _verifyOtpUsecases.call(model);
 
       result.fold(
         (response) {
-          progress?.dismiss();
-          emit(state.copyWith(isLoading: false));
-
           if (response.statusCode == 200) {
-            toast("Otp has been verified");
             if (response.data != null && response.data['user'] != null) {
               final userMap = response.data['user'];
               final user = User.fromJson(userMap);
@@ -53,7 +54,7 @@ class OtpCubit extends Cubit<OtpCubitState> {
               debugPrint('Saved user data: ${response.data}');
               debugPrint('Saved user data: ${response.data}');
             }
-          kLog(jsonEncode(response.data)); 
+            kLog(jsonEncode(response.data));
             navigationService.to(name: Routes.OTPSUCCESS);
             // Future.delayed(Duration.zero, () {
             //   print("in futur${response.data}");
@@ -63,28 +64,19 @@ class OtpCubit extends Cubit<OtpCubitState> {
             //   );
             // });
           } else {
-            emit(state.copyWith(errorMessage: response.message));
+            final message = response.data['message'];
+            emit(OtpStateFailure(error: message ?? "Something went wrong"));
             toast(response.message ?? 'OTP verification failed');
           }
         },
         (error) {
-          progress?.dismiss();
+          emit(OtpStateFailure(error: error.message));
           kLog(error.message);
-          emit(state.copyWith(
-            isLoading: false,
-            errorMessage: error.message,
-          ));
-          toast(error.message);
         },
       );
     } catch (e) {
-      progress?.dismiss();
       kLog(e.toString());
-      emit(state.copyWith(
-        isLoading: false,
-        errorMessage: e.toString(),
-      ));
-      toast('An error occurred: ${e.toString()}');
+      emit(OtpStateFailure(error: e.toString()));
     }
   }
 
