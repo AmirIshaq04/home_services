@@ -1,9 +1,10 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
-import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
-import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
-import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit_state.dart';
+import 'package:beatask_flutter/core/utils/utils.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/google_login/google_login_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/sign_up/sign_up_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/sign_up/sign_up_state.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/widgets/social_signin_widget.dart';
 import 'package:beatask_flutter/features/widgets/password_textfield.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import 'package:beatask_flutter/features/widgets/button.dart';
 import 'package:beatask_flutter/features/widgets/textfield_widget.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:gap/gap.dart';
 
 class SignUpScreen extends StatelessWidget {
@@ -124,7 +126,15 @@ class SignUpScreen extends StatelessWidget {
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return "Please Enter password";
+                    return "Please enter password";
+                  }
+                  if (value.length < 8) {
+                    return "Password must be at least 8 characters";
+                  }
+                  if (!RegExp(
+                          r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$&*~%^(),.?":{}|<>]).{8,}$')
+                      .hasMatch(value)) {
+                    return "Password must contain a special character";
                   }
                   return null;
                 },
@@ -158,7 +168,10 @@ class SignUpScreen extends StatelessWidget {
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return "Please Enter password";
+                    return "Please enter confirm password";
+                  }
+                  if (value != passwordController.text) {
+                    return "Passwords do not match";
                   }
                   return null;
                 },
@@ -215,20 +228,75 @@ class SignUpScreen extends StatelessWidget {
         const Gap(35),
         Column(
           children: [
-            BlocBuilder<AuthCubit, AuthCubitState>(builder: (context, state) {
-              return ButtonWidget(
-                height: 50,
-                label: "Next",
-                color: Color(0xff12CCB7),
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontSize: 15,
-                    ),
-                onTap: () {
-                 
-                },
-                borderRadius: 31,
-              );
-            }),
+            BlocConsumer<SignUpCubit, SignUpState>(
+              listener: (context, state) {
+                if (state is SignUpStateFailure) {
+                  toast(state.error);
+                }
+                if (state is SignUpStateSuccess) {
+                  toast("A verification code has been sent to your email");
+                }
+              },
+              builder: (context, state) {
+                final bool isLoading = state is SignUpStateLoading;
+
+                return ButtonWidget(
+                  height: 50,
+                  label: "Next",
+                  isLoading: isLoading, 
+                  color: const Color(0xff12CCB7),
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontSize: 15,
+                      ),
+                  onTap: () {
+                    final email = emailController.text.trim();
+                    final password = passwordController.text.trim();
+                    final confirmPassword =
+                        confirmedPasswordController.text.trim();
+                    final passwordRegex = RegExp(
+                        r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$&*~%^(),.?":{}|<>]).{8,}$');
+
+                    final accountType =
+                        context.read<AccountTypeCubit>().state.selected.name;
+
+                    if (email.isEmpty ||
+                        password.isEmpty ||
+                        confirmPassword.isEmpty) {
+                      toast("Please fill all fields");
+                      return;
+                    }
+
+                    if (!email.contains("@")) {
+                      toast("Please enter a valid email address");
+                      return;
+                    }
+
+                    if (password.length < 8) {
+                      toast("Password must be at least 8 characters long");
+                      return;
+                    }
+
+                    if (!passwordRegex.hasMatch(password)) {
+                      toast(
+                          "Password must be 8+ chars, with upper, lower, digit & special char");
+                      return;
+                    }
+
+                    if (password != confirmPassword) {
+                      toast("Passwords do not match");
+                      return;
+                    }
+
+                    context.read<SignUpCubit>().signUp(
+                          accountType: accountType,
+                          email: email,
+                          password: password,
+                        );
+                  },
+                  borderRadius: 31,
+                );
+              },
+            ),
             const Gap(15),
             Row(
               children: [
@@ -272,28 +340,6 @@ class SignUpScreen extends StatelessWidget {
                 },
                 text: "Google",
                 image: Assets.images.main.google),
-
-            // const Gap(25),
-            // RichText(
-            //   text: TextSpan(
-            //     children: [
-            //       TextSpan(
-            //         text: "Already have an account? ",
-            //         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            //               fontSize: 14,
-            //               color: Color(0xff1E1E1E),
-            //             ),
-            //       ),
-            //       TextSpan(
-            //         text: "Login",
-            //         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            //               fontSize: 14,
-            //               color: Color(0xff12CCB7),
-            //             ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
           ],
         ),
         const Gap(10),
@@ -302,68 +348,4 @@ class SignUpScreen extends StatelessWidget {
       EdgeInsets.symmetric(horizontal: 20, vertical: 0),
     );
   }
-
-  // Widget _footer(BuildContext context) {
-  //   return Column(
-  //     children: [
-  //       Row(
-  //         children: [
-  //           Expanded(
-  //             child: Divider(
-  //               color: Color(0xffB8B8B8),
-  //               thickness: 1,
-  //             ),
-  //           ),
-  //           Padding(
-  //             padding: const EdgeInsets.symmetric(horizontal: 8),
-  //             child: Text("Or",
-  //                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-  //                       fontSize: 14,
-  //                       color: Color(0xffB8B8B8),
-  //                     )),
-  //           ),
-  //           Expanded(
-  //             child: Divider(
-  //               color: Color(0xffB8B8B8),
-  //               thickness: 1,
-  //             ),
-  //           ),
-  //         ],
-  //       ),
-  //       const Gap(10),
-  //       ButtonWidget(
-  //         label: "Continue as a Guest",
-  //         color: Color(0xff053138),
-  //         style: Theme.of(context).textTheme.titleMedium?.copyWith(
-  //               fontSize: 15,
-  //             ),
-  //         borderRadius: 31,
-  //         onTap: () {},
-  //       ),
-  //       const Gap(15),
-  //       RichText(
-  //         text: TextSpan(
-  //           children: [
-  //             TextSpan(
-  //               text: "Don’t have an account? ",
-  //               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-  //                     fontSize: 14,
-  //                     color: Color(0xff1E1E1E),
-  //                   ),
-  //             ),
-  //             TextSpan(
-  //               text: "Sign Up",
-  //               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-  //                     fontSize: 14,
-  //                     color: Color(0xff12CCB7),
-  //                   ),
-  //             )
-  //           ],
-  //         ),
-  //       ),
-  //     ],
-  //   ).padding(
-  //     EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-  //   );
-  // }
 }

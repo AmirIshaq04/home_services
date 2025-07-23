@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-enum SelectedAccountType { customer, professional }
+enum SelectedAccountType { customer, provider }
 
 class AccountTypeState extends Equatable {
   final SelectedAccountType selected;

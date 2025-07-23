@@ -7,6 +7,7 @@ import 'package:beatask_flutter/features/auth/presentation/bloc/google_login/goo
 import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/reset_password_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/sign_up/sign_up_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/calendar_booking/calendar_booking_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_cubit.dart';
@@ -86,6 +87,7 @@ List<BlocProvider> getAllProviders() {
     BlocProvider<InstantBookingCubit>(create: (_) => sl()),
     BlocProvider<CalendarBookingCubit>(create: (_) => sl()),
     BlocProvider<CardValidationCubit>(create: (_) => sl()),
-      BlocProvider<BidsCubit>(create: (_) => sl()),
+    BlocProvider<BidsCubit>(create: (_) => sl()),
+    BlocProvider<SignUpCubit>(create: (_) => sl()),
   ];
 }

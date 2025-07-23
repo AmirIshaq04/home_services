@@ -140,18 +140,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   navigationService.to(name: Routes.REGISTER);
                   //navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
                 },
-                imageColor: state.selected == SelectedAccountType.professional
+                imageColor: state.selected == SelectedAccountType.provider
                     ? PrimaryColors.whiteColor
                     : PrimaryColors.darkGreenColor,
-                selected: state.selected == SelectedAccountType.professional,
-                type: SelectedAccountType.professional,
+                selected: state.selected == SelectedAccountType.provider,
+                type: SelectedAccountType.provider,
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: state.selected == SelectedAccountType.professional
+                    color: state.selected == SelectedAccountType.provider
                         ? Colors.transparent
                         : PrimaryColors.lightGray,
                   ),
-                  color: state.selected == SelectedAccountType.professional
+                  color: state.selected == SelectedAccountType.provider
                       ? PrimaryColors.darkGreenColor
                       : PrimaryColors.whiteColor,
                   borderRadius: AppBorderRadius.BORDER_RADIUS_26,

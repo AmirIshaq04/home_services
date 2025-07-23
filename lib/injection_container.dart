@@ -10,6 +10,7 @@ import 'package:beatask_flutter/features/auth/domain/usecase/google_signin_useca
 import 'package:beatask_flutter/features/auth/domain/usecase/login_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/register_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/reset_password_usecase.dart';
+import 'package:beatask_flutter/features/auth/domain/usecase/signup_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/upload_documents_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/verify_otp_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
@@ -21,6 +22,7 @@ import 'package:beatask_flutter/features/auth/presentation/bloc/google_login/goo
 import 'package:beatask_flutter/features/auth/presentation/bloc/login/login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/otp/otp_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/reset_password_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/sign_up/sign_up_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/upload_documents_bloc/upload_documents_cubit.dart';
 import 'package:beatask_flutter/features/customer/data/datasources/chat_message_data_sorce.dart';
 import 'package:beatask_flutter/features/customer/data/datasources/customer_datasource.dart';
@@ -127,6 +129,7 @@ Future<void> initializeDependencies() async {
       () => StripeFeatureRepositoriesImpl(sl()));
 
   //use case
+  sl.registerLazySingleton(() => SignupUsecase(sl()));
   sl.registerLazySingleton(() => RecurringBookingUsecase(sl()));
   sl.registerLazySingleton(() => CalendarBookingUsecase(sl()));
   sl.registerLazySingleton(() => InstantBookingUsecase(sl()));
@@ -162,6 +165,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => GetMessagesUsecase(sl()));
 
   // //bloc
+  sl.registerFactory(() => SignUpCubit(sl()));
   sl.registerFactory(() => BidsCubit());
   sl.registerFactory(() => CardValidationCubit());
   sl.registerFactory(() => CalendarBookingCubit(sl()));

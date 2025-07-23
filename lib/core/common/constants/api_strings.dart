@@ -29,4 +29,5 @@ abstract class ApiKeys {
   static String get instantBooking => "/bookings/create";
   static String get calendarBooking => "/bookings/create";
   static String get recurringBooking => "/bookings/create";
+  static String get signUp => "/auth/signup";
 }

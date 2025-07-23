@@ -7,6 +7,7 @@ import 'package:beatask_flutter/features/auth/data/models/request/google_auth_re
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/reset_password_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/sign_up_request_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
@@ -30,4 +31,5 @@ abstract class AuthRepository {
       String token, DeactivateAccountRequestModel model);
   Future<Either<ResponseModel, Failure>> deleteAccount(
       String token, DeleteAccountRequestModel model);
+  Future<Either<ResponseModel, Failure>> signUp(SignUpRequestModel model);
 }

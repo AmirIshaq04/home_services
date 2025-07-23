@@ -151,11 +151,11 @@ class AuthCubit extends Cubit<AuthCubitState> {
               'user': User(
                 name: firstName,
                 email: email,
-                accountType: accountType == SelectedAccountType.professional
+                accountType: accountType == SelectedAccountType.provider
                     ? 'professional'
                     : 'customer',
               ).toJson(),
-              'isProfessional': accountType == SelectedAccountType.professional,
+              'isProfessional': accountType == SelectedAccountType.provider,
             });
             print("Selected account type in cubit is: $accountType");
           } else {

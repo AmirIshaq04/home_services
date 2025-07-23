@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:beatask_flutter/core/common/constants/api_strings.dart';
 import 'package:beatask_flutter/core/error/exception.dart';
 import 'package:beatask_flutter/core/models/response_model.dart';
@@ -10,15 +9,48 @@ import 'package:beatask_flutter/features/auth/data/models/request/delete_account
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/sign_up_request_model.dart';
 import 'package:dio/dio.dart';
 
 class AuthDatasource {
   final BaseHttp _baseHttp;
   AuthDatasource(this._baseHttp);
 
+  Future<ResponseModel> signupCall(SignUpRequestModel model) async {
+    try {
+      var response = await _baseHttp.post(
+        endPointURL: ApiKeys.signUp,
+        addToCache: false,
+        header: {
+          "x-client-device": "mobile",
+          "x-client-ip": "mobile",
+        },
+        data: model.toJson(),
+      );
+
+      final dioResponse = _baseHttp.lastResponse;
+      return ResponseModel(
+        message: response["message"]?.toString(),
+        error: response["error"]?.toString(),
+        statusCode: dioResponse?.statusCode,
+        data: dioResponse?.data,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.receiveTimeout) {
+
+        throw ServerException("No internet connection. Please try again.");
+        
+      } else {
+        throw ServerException("Something went wrong: ${e.message}");
+      }
+    }
+  }
+
   Future<ResponseModel> deleteAccount(
       String token, DeleteAccountRequestModel model) async {
- 
     try {
       var response = await _baseHttp.delete(
           endPointURL: ApiKeys.deleteAccount,
@@ -28,7 +60,7 @@ class AuthDatasource {
             'Content-type': 'application/json',
           });
       var dioResponse = _baseHttp.lastResponse;
-    
+
       return ResponseModel(
         statusCode: dioResponse?.statusCode,
         message: response["message"]?.toString() ?? "No Message",

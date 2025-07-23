@@ -35,7 +35,7 @@ class ResgisterRequestModel {
       case SelectedAccountType.customer:
         accountTypeString = 'customer';
         break;
-      case SelectedAccountType.professional:
+      case SelectedAccountType.provider:
         accountTypeString = 'professional';
         break;
     }
