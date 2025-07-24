@@ -1,7 +1,6 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/features/widgets/button.dart';
-import 'package:beatask_flutter/features/widgets/password_textfield.dart';
 import 'package:beatask_flutter/features/widgets/textfield_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';

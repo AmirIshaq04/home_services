@@ -74,8 +74,7 @@ class _DeepLinkHandlerState extends State<DeepLinkHandler> {
   // }
   void _handleDeepLink(Uri uri) async {
     debugPrint('[_handleDeepLink] URI: $uri');
-    debugPrint(
-        ' Scheme: ${uri.scheme}, Host: ${uri.host}, Path: ${uri.path}');
+    debugPrint(' Scheme: ${uri.scheme}, Host: ${uri.host}, Path: ${uri.path}');
 
     if (uri.pathSegments.length == 2 &&
         uri.pathSegments[0] == 'reset-password') {
@@ -89,16 +88,15 @@ class _DeepLinkHandlerState extends State<DeepLinkHandler> {
           );
         });
       }
-    }
-    else if (uri.scheme == 'https' && uri.path == '/success') {
+    } else if (uri.scheme == 'https' && uri.path == '/success') {
       debugPrint('Stripe onboarding success via HTTPS!');
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+        navigationService.to(name: Routes.STRIPEVERIFICATIONSUCCESS);
       });
     } else if (uri.scheme == 'https' && uri.path == '/reauth') {
       debugPrint('Stripe onboarding reauth/failure via HTTPS');
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+        navigationService.to(name: Routes.PROVIDERSTRIPEVERIFICATION);
       });
     } else {
       debugPrint('Deep link did not match any known pattern.');

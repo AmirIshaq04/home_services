@@ -63,29 +63,29 @@ class _ProfessionalProfileState extends State<ProfessionalProfile> {
                   TileWidget(
                     text: "Get Paid",
                     onTap: () async {
-                      final userId = "68402277fce24cc36309de4c";
+                      // final userId = "68402277fce24cc36309de4c";
 
-                      progress?.showWithText("Redirecting to stripe");
+                      // progress?.showWithText("Redirecting to stripe");
 
-                      await context
-                          .read<StripeFeatureCubit>()
-                          .createStripeAccount(userId: userId);
+                      // await context
+                      //     .read<StripeFeatureCubit>()
+                      //     .createStripeAccount(userId: userId);
 
-                      final url = await context
-                          .read<AccountLinkCubit>()
-                          .accountLink(userId: userId);
+                      // final url = await context
+                      //     .read<AccountLinkCubit>()
+                      //     .accountLink(userId: userId);
 
-                      progress?.dismiss();
+                      // progress?.dismiss();
 
-                      debugPrint("Stripe Onboarding URL returned: $url");
+                      // debugPrint("Stripe Onboarding URL returned: $url");
 
-                      if (url != null) {
-                        await context
-                            .read<AccountLinkCubit>()
-                            .openStripeOnboarding(context, url);
-                      } else {
-                        kLog("URL is null. Something went wrong.");
-                      }
+                      // if (url != null) {
+                      //   await context
+                      //       .read<AccountLinkCubit>()
+                      //       .openStripeOnboarding(context, url);
+                      // } else {
+                      //   kLog("URL is null. Something went wrong.");
+                      // }
                     },
                     image: Assets.images.userProfile.payment,
                   ),

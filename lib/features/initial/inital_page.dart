@@ -200,7 +200,7 @@ import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
-import 'dart:convert';    
+import 'dart:convert';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -240,23 +240,20 @@ class _SplashScreenState extends State<SplashScreen>
     //     navigationService.to(name: Routes.ONBOARDING);
     //   }
     // });
-    
 
     Future.delayed(const Duration(seconds: 1), () {
       if (mounted) setState(() => showText = true);
     });
 
- 
     Timer(const Duration(seconds: 3), _checkAuthAndNavigate);
   }
 
   Future<void> _checkAuthAndNavigate() async {
     try {
-
       final stored = StorageService.getValue<String>(StorageKeys.user);
       if (stored != null) {
         final userMap = jsonDecode(stored) as Map<String, dynamic>;
-        final user    = User.fromJson(userMap);
+        final user = User.fromJson(userMap);
 
         if (user.accountType == 'customer') {
           navigationService.replaceAll(name: Routes.CUSTOMERNAVBAR);

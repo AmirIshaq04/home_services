@@ -1,12 +1,28 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-class StripeVerificationSuccess extends StatelessWidget {
+class StripeVerificationSuccess extends StatefulWidget {
   const StripeVerificationSuccess({super.key});
+
+  @override
+  State<StripeVerificationSuccess> createState() =>
+      _StripeVerificationSuccessState();
+}
+
+class _StripeVerificationSuccessState extends State<StripeVerificationSuccess> {
+  @override
+  void initState() {
+    Future.delayed(Duration(seconds: 2), () {
+      navigationService.to(name: Routes.PROFESSIONALNAVBAR);
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -21,24 +21,44 @@
       </intent-filter>
 
       <intent-filter android:autoVerify="true">
-  <action android:name="android.intent.action.VIEW" />
-  <category android:name="android.intent.category.DEFAULT" />
-  <category android:name="android.intent.category.BROWSABLE" />
-  <data
-    android:scheme="https"
-    android:host="2a16-223-123-11-170.ngrok-free.app"
-    android:pathPrefix="/success" />
-</intent-filter>
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.DEFAULT" />
+      <category android:name="android.intent.category.BROWSABLE" />
+    <data
+      android:scheme="https"
+      android:host="912432b0072f.ngrok-free.app"
+      android:pathPrefix="/success" />
+    </intent-filter>
 
-      <intent-filter android:autoVerify="true">
+   <intent-filter android:autoVerify="true">
+     <action android:name="android.intent.action.VIEW" />
+     <category android:name="android.intent.category.DEFAULT" />
+     <category android:name="android.intent.category.BROWSABLE" />
+    <data
+        android:scheme="http"
+        android:host="912432b0072f.ngrok-free.app"
+        android:pathPrefix="/success" />
+   </intent-filter>
+
+   <intent-filter android:autoVerify="true">
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
         <data
           android:scheme="https"
-          android:host="5077-2407-d000-f-d531-e15b-313c-921c-db17.ngrok-free.app"
+          android:host="912432b0072f.ngrok-free.app"
           android:pathPrefix="/reset-password" />
-      </intent-filter>
+   </intent-filter>
+
+      <intent-filter android:autoVerify="true">
+       <action android:name="android.intent.action.VIEW" />
+       <category android:name="android.intent.category.DEFAULT" />
+       <category android:name="android.intent.category.BROWSABLE" />
+    <data
+       android:scheme="https"
+       android:host="912432b0072f.ngrok-free.app"
+       android:pathPrefix="/reauth" />
+  </intent-filter>
     </activity>
 
     <meta-data
