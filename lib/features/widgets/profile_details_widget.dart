@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class ProfileDetailsWidget extends StatelessWidget {
-  final GlobalKey<FormState> formKey; // <-- add this
+  final GlobalKey<FormState> formKey;
   final Function() onTap;
   final TextEditingController firstNameController;
   final TextEditingController secondNameController;
@@ -90,28 +90,28 @@ class ProfileDetailsWidget extends StatelessWidget {
               ),
             ],
           ),
-          const Gap(20),
-          Row(
-            children: [
-              Icon(Icons.email_outlined,
-                  size: 20, color: PrimaryColors.greyBlackColor),
-              SizedBox(width: 12),
-              Expanded(
-                child: TextFieldWidget(
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) {
-                    if (value == null || !value.contains("@")) {
-                      return "Please Enter valid email address";
-                    }
-                    return null;
-                  },
-                  controller: emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  hint: "Email Address",
-                ),
-              ),
-            ],
-          ),
+          // const Gap(20),
+          // Row(
+          //   children: [
+          //     Icon(Icons.email_outlined,
+          //         size: 20, color: PrimaryColors.greyBlackColor),
+          //     SizedBox(width: 12),
+          //     Expanded(
+          //       child: TextFieldWidget(
+          //         autovalidateMode: AutovalidateMode.onUserInteraction,
+          //         validator: (value) {
+          //           if (value == null || !value.contains("@")) {
+          //             return "Please Enter valid email address";
+          //           }
+          //           return null;
+          //         },
+          //         controller: emailController,
+          //         keyboardType: TextInputType.emailAddress,
+          //         hint: "Email Address",
+          //       ),
+          //     ),
+          //   ],
+          // ),
           const Gap(20),
           Row(
             children: [
@@ -137,41 +137,41 @@ class ProfileDetailsWidget extends StatelessWidget {
               ),
             ],
           ),
-          const Gap(20),
-          Row(
-            children: [
-              Icon(Icons.lock_open_outlined,
-                  size: 20, color: PrimaryColors.greyBlackColor),
-              SizedBox(width: 12),
-              Expanded(
-                  child: PasswordTextField(
-                autovalidateMode: AutovalidateMode.onUserInteraction,
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return "Password is required";
-                  }
-                  if (value.length < 8) {
-                    return "Password must be at least 8 characters";
-                  }
-                  if (!RegExp(r'^(?=.*?[!@#$%^&*(),.?":{}|<>])')
-                      .hasMatch(value)) {
-                    return "Password must contain at least one special character";
-                  }
-                  return null;
-                },
-                hint: 'Enter your password',
-                controller: passwordController,
-              )),
-            ],
-          ),
-          const Gap(10),
-          Text(
-            "Atleast 8 Characters with combination Special Characters.",
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Color(0xffB8B8B8),
-                  fontSize: 10,
-                ),
-          ),
+          // const Gap(20),
+          // Row(
+          //   children: [
+          //     Icon(Icons.lock_open_outlined,
+          //         size: 20, color: PrimaryColors.greyBlackColor),
+          //     SizedBox(width: 12),
+          //     Expanded(
+          //         child: PasswordTextField(
+          //       autovalidateMode: AutovalidateMode.onUserInteraction,
+          //       validator: (value) {
+          //         if (value == null || value.trim().isEmpty) {
+          //           return "Password is required";
+          //         }
+          //         if (value.length < 8) {
+          //           return "Password must be at least 8 characters";
+          //         }
+          //         if (!RegExp(r'^(?=.*?[!@#$%^&*(),.?":{}|<>])')
+          //             .hasMatch(value)) {
+          //           return "Password must contain at least one special character";
+          //         }
+          //         return null;
+          //       },
+          //       hint: 'Enter your password',
+          //       controller: passwordController,
+          //     )),
+          //   ],
+          // ),
+          // const Gap(10),
+          // Text(
+          //   "Atleast 8 Characters with combination Special Characters.",
+          //   style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          //         color: Color(0xffB8B8B8),
+          //         fontSize: 10,
+          //       ),
+          // ),
           const Gap(20),
           Row(
             children: [
@@ -312,7 +312,7 @@ class ProfileDetailsWidget extends StatelessWidget {
           const Gap(30),
           ButtonWidget(
             borderRadius: 31,
-            color:buttonColor,
+            color: buttonColor,
             label: "Next",
             onTap: onTap,
           ),

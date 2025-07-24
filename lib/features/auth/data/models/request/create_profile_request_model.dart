@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_state.dart';
 
-class ResgisterRequestModel {
+class CreateProfileRequestModel {
+  final String userId;
   final String firstName;
   final String lastName;
   final String phone;
@@ -11,14 +11,9 @@ class ResgisterRequestModel {
   final bool agreedToTerms;
   final bool twoFactorAuth;
   final XFile? profileImage;
-  final SelectedAccountType accountType;
-  final String email;
-  final String password;
 
-  ResgisterRequestModel({
-    required this.email,
-    required this.password,
-    required this.accountType,
+  CreateProfileRequestModel({
+    required this.userId,
     required this.agreedToTerms,
     required this.description,
     required this.firstName,
@@ -30,17 +25,8 @@ class ResgisterRequestModel {
   });
 
   Future<FormData> toFormData() async {
-    String accountTypeString;
-    switch (accountType) {
-      case SelectedAccountType.customer:
-        accountTypeString = 'customer';
-        break;
-      case SelectedAccountType.provider:
-        accountTypeString = 'professional';
-        break;
-    }
-
     return FormData.fromMap({
+      "userId": userId,
       "firstName": firstName,
       "lastName": lastName,
       "phone": phone,
@@ -48,9 +34,6 @@ class ResgisterRequestModel {
       "description": description,
       "agreedToTerms": agreedToTerms.toString(),
       "twoFactorAuth": twoFactorAuth.toString(),
-      "email": email,
-      "password": password,
-      "accountType": accountTypeString,
       if (profileImage != null)
         "profileImage": await MultipartFile.fromFile(
           profileImage!.path,

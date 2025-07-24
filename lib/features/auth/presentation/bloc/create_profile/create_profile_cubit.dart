@@ -1,40 +1,40 @@
+import 'dart:convert';
+
+import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/core/services/storage/storage.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
-import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/create_profile_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
-import 'package:beatask_flutter/features/auth/domain/usecase/register_usecase.dart';
+import 'package:beatask_flutter/features/auth/domain/usecase/create_profile_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_state.dart';
-import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit_state.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/create_profile/create_profile_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:image_picker/image_picker.dart';
 
-class AuthCubit extends Cubit<AuthCubitState> {
-  final RegisterUsecase _registerUsecase;
+class CreateProfileCubit extends Cubit<CreateProfileState> {
+  final CreateProfileUsecase _usecase;
 
-  AuthCubit(
-    this._registerUsecase,
-  ) : super(const AuthCubitState());
+  CreateProfileCubit(
+    this._usecase,
+  ) : super(const CreateProfileState());
 
   void validateFormFields({
-    required String email,
     required String firstName,
     required String lastName,
     required String phone,
-    required String password,
     required String address,
     required String description,
     required XFile? profileImage,
     required bool agreedToTerms,
     required bool twoFactorAuth,
   }) {
-    final isFormValid = email.isNotEmpty &&
-        firstName.isNotEmpty &&
+    final isFormValid = firstName.isNotEmpty &&
         lastName.isNotEmpty &&
         phone.isNotEmpty &&
-        password.isNotEmpty &&
         address.isNotEmpty &&
         description.isNotEmpty &&
         profileImage != null &&
@@ -42,11 +42,9 @@ class AuthCubit extends Cubit<AuthCubitState> {
         twoFactorAuth;
 
     emit(state.copyWith(
-      email: email,
       firstName: firstName,
       lastName: lastName,
       phone: phone,
-      password: password,
       address: address,
       description: description,
       profilePicture: profileImage,
@@ -83,11 +81,9 @@ class AuthCubit extends Cubit<AuthCubitState> {
 
   void _validateCurrentState() {
     validateFormFields(
-      email: state.email ?? '',
       firstName: state.firstName ?? '',
       lastName: state.lastName ?? '',
       phone: state.phone ?? '',
-      password: state.password ?? '',
       address: state.address ?? '',
       description: state.description ?? '',
       profileImage: state.profilePicture,
@@ -96,9 +92,7 @@ class AuthCubit extends Cubit<AuthCubitState> {
     );
   }
 
-  Future<void> register({
-    required String email,
-    required String password,
+  Future<void> createProfile({
     required String firstName,
     required String lastName,
     required String phone,
@@ -111,10 +105,28 @@ class AuthCubit extends Cubit<AuthCubitState> {
     debugPrint(
         '[AUTH_CUBIT] Starting registration - accountType: $accountType');
     try {
-      final model = ResgisterRequestModel(
-          email: email,
-          password: password,
-          accountType: accountType,
+      final savedUserString = StorageService.getValue(StorageKeys.user);
+
+      if (savedUserString == null) {
+        throw Exception('No user data found in storage');
+      }
+
+      final decodedJson = jsonDecode(savedUserString);
+
+      if (decodedJson is! Map<String, dynamic>) {
+        throw Exception('Invalid user data in storage');
+      }
+
+      final userModel = UserModel.fromJson(decodedJson);
+
+      if (userModel.user == null || userModel.user?.id == null) {
+        throw Exception('User info is incomplete in stored user model');
+      }
+
+      final userId = userModel.user!.id!;
+      final userRole = userModel.user!.accountType;
+      final model = CreateProfileRequestModel(
+          userId: userId,
           agreedToTerms: state.agreedToTerms,
           description: description,
           firstName: firstName,
@@ -127,7 +139,7 @@ class AuthCubit extends Cubit<AuthCubitState> {
           '[AUTH_CUBIT] Model created: ${await model.toFormData().then((fd) => fd.fields)}');
       FocusManager.instance.primaryFocus?.unfocus();
       progress?.show();
-      final result = await _registerUsecase.call(model);
+      final result = await _usecase.call(model);
 
       result.fold(
         (response) {
@@ -137,21 +149,11 @@ class AuthCubit extends Cubit<AuthCubitState> {
 
           if (response.statusCode.toString() == '201') {
             toast(response.message.toString());
-
-            // navigationService.to(name: Routes.OTPVERIFICATION, arguments: {
-            //   'user': User(name: firstName, email: email).toJson(),
-            //   'isProfessional': accountType == SelectedAccountType.professional,
-            // });
-            navigationService.to(name: Routes.OTPVERIFICATION, arguments: {
-              'user': User(
-                name: firstName,
-                email: email,
-                accountType: accountType == SelectedAccountType.provider
-                    ? 'provider'
-                    : 'customer',
-              ).toJson(),
-              'isProfessional': accountType == SelectedAccountType.provider,
-            });
+            if (userRole == 'customer') {
+              navigationService.to(name: Routes.ACCOUNTCREATEDSUCCESS);
+            } else {
+              navigationService.to(name: Routes.PROVIDERSTRIPEVERIFICATION);
+            }
             print("Selected account type in cubit is: $accountType");
           } else {
             toast(response.message.toString());

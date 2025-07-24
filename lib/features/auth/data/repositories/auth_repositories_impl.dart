@@ -9,7 +9,7 @@ import 'package:beatask_flutter/features/auth/data/models/request/forgot_passwor
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/reset_password_request_model.dart';
-import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/create_profile_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/sign_up_request_model.dart';
 import 'package:beatask_flutter/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dartz/dartz.dart';
@@ -67,10 +67,10 @@ class AuthRepositoriesImpl extends AuthRepository {
 
 //
   @override
-  Future<Either<ResponseModel, Failure>> register(
-      ResgisterRequestModel model) async {
+  Future<Either<ResponseModel, Failure>> createProfile(
+      CreateProfileRequestModel model) async {
     try {
-      final responce = await _authDatasource.signUp(model);
+      final responce = await _authDatasource.createProfile(model);
       return left(responce);
     } on ServerException {
       return right(

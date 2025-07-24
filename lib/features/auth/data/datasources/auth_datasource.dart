@@ -8,7 +8,7 @@ import 'package:beatask_flutter/features/auth/data/models/request/deactivate_acc
 import 'package:beatask_flutter/features/auth/data/models/request/delete_account_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
-import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/create_profile_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/sign_up_request_model.dart';
 import 'package:dio/dio.dart';
 
@@ -97,7 +97,7 @@ class AuthDatasource {
   //
 
   //
-  Future<ResponseModel> signUp(ResgisterRequestModel model) async {
+  Future<ResponseModel> createProfile(CreateProfileRequestModel model) async {
     try {
       final formData = await model.toFormData();
 

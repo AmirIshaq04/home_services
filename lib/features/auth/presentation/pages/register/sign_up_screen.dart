@@ -234,7 +234,7 @@ class SignUpScreen extends StatelessWidget {
                   toast(state.error);
                 }
                 if (state is SignUpStateSuccess) {
-                  toast("A verification code has been sent to your email");
+                  toast("Verification code has been sent to your email");
                 }
               },
               builder: (context, state) {

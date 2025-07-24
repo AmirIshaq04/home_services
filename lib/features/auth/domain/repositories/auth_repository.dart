@@ -6,13 +6,14 @@ import 'package:beatask_flutter/features/auth/data/models/request/forgot_passwor
 import 'package:beatask_flutter/features/auth/data/models/request/google_auth_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/otp_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/reset_password_request_model.dart';
-import 'package:beatask_flutter/features/auth/data/models/request/resgister_request_model.dart';
+import 'package:beatask_flutter/features/auth/data/models/request/create_profile_request_model.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/sign_up_request_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
 abstract class AuthRepository {
-  Future<Either<ResponseModel, Failure>> register(ResgisterRequestModel model);
+  Future<Either<ResponseModel, Failure>> createProfile(
+      CreateProfileRequestModel model);
   Future<Either<ResponseModel, Failure>> googleLogin(
       GoogleAuthRequestModel model);
   Future<Either<ResponseModel, Failure>> verifyOtp(OtpRequestModel model);

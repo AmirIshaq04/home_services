@@ -19,7 +19,7 @@ class _OtpSuccessState extends State<OtpSuccess> {
   @override
   void initState() {
     Future.delayed(Duration(seconds: 2), () {
-      navigationService.to(name: Routes.CUSTOMERDETAILSSCREEN);
+      navigationService.to(name: Routes.CREATEPROFILESCREEN);
     });
     super.initState();
   }

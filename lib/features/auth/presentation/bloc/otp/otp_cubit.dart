@@ -48,9 +48,14 @@ class OtpCubit extends Cubit<OtpState> {
           if (response.statusCode == 200) {
             if (response.data != null && response.data['user'] != null) {
               final userMap = response.data['user'];
-              final user = User.fromJson(userMap);
+              final userModel = UserModel.fromJson(response.data);
               StorageService.saveValue(
-                  StorageKeys.user, jsonEncode(user.toJson()));
+                StorageKeys.user,
+                jsonEncode(userModel.toJson()),
+              );
+              // final user = User.fromJson(userMap);
+              // StorageService.saveValue(
+              //     StorageKeys.user, jsonEncode(user.toJson()));
               debugPrint('Saved user data: ${response.data}');
               debugPrint('Saved user data: ${response.data}');
             }

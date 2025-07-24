@@ -77,15 +77,33 @@ class BaseHttp {
   static String? getToken() {
     try {
       if (StorageService.hasData(StorageKeys.user)) {
-        return UserModel.fromJson((StorageService.getValue(StorageKeys.user)))
-            .accessToken;
+        final raw = StorageService.getValue(StorageKeys.user);
+
+        // DECODE the saved string back to Map
+        final decoded = jsonDecode(raw);
+        final userModel = UserModel.fromJson(decoded);
+
+        return userModel.accessToken;
       }
     } catch (e) {
-      print('token error$e');
+      print('token error: $e');
       kLog("error getting token!", tag: classTag, logStatus: LogStatus.ERROR);
     }
     return null;
   }
+
+  // static String? getToken() {
+  //   try {
+  //     if (StorageService.hasData(StorageKeys.user)) {
+  //       return UserModel.fromJson((StorageService.getValue(StorageKeys.user)))
+  //           .accessToken;
+  //     }
+  //   } catch (e) {
+  //     print('token error$e');
+  //     kLog("error getting token!", tag: classTag, logStatus: LogStatus.ERROR);
+  //   }
+  //   return null;
+  // }
 
   /// Clears the [apiCacheStorage] and clears the Stored Token.
   static clearCacheStorage() async {

@@ -8,8 +8,9 @@ import 'package:beatask_flutter/features/auth/presentation/pages/login/login_scr
 import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_screen.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/otp/otp_success.dart';
 import 'package:beatask_flutter/features/auth/presentation/pages/register/sign_up_screen.dart';
+import 'package:beatask_flutter/features/customer/presentation/pages/account_created_success_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/background_check.dart';
-import 'package:beatask_flutter/features/customer/presentation/pages/customer_details_screen.dart';
+import 'package:beatask_flutter/features/auth/presentation/pages/create_profile/create_profile_screen.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_otp.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/customer_registeration_success.dart';
 import 'package:beatask_flutter/features/customer/presentation/pages/nav_bar_screens/home/booking_type/calendar_booking_payment_screen.dart';
@@ -76,7 +77,7 @@ abstract class Routes {
   static const OTPVERIFICATION = '/otpverification';
   static const OTPSUCCESS = '/otpsuccess';
   static const ACCOUNTTYPE = '/accountType';
-  static const CUSTOMERDETAILSSCREEN = '/customerDetailsScreen';
+  static const CREATEPROFILESCREEN = '/createProfileScreen';
   static const CUSTOMERREGISTERATIONSUCCESS = '/customerRegisterationSuccess';
   static const CUSTOMERREGISTERATIONOTP = '/customerRegisterationOtp';
   static const BACKGROUNDCHECK = '/backgrounCheck';
@@ -134,6 +135,7 @@ abstract class Routes {
   static const SENDQUOTE = '/sendQuote';
   static const QUOTEANALYTICSSCREEN = '/quoteAnalyticsScreen';
   static const SETTINGSSCREEN = '/settingsScreen';
+  static const ACCOUNTCREATEDSUCCESS = '/accountCreatedSuccess';
 }
 
 abstract class RouteServices {
@@ -149,7 +151,7 @@ abstract class RouteServices {
     //Routes.OTPVERIFICATION: (context) => const OtpScreen(),
     Routes.OTPSUCCESS: (context) => const OtpSuccess(),
     // Routes.ACCOUNTTYPE: (context) => const AccountType(),
-    Routes.CUSTOMERDETAILSSCREEN: (context) => CustomerDetailsScreen(),
+    Routes.CREATEPROFILESCREEN: (context) => CreateProfileScreen(),
     Routes.CUSTOMERREGISTERATIONSUCCESS: (context) =>
         CustomerRegisterationSuccess(),
     Routes.CUSTOMERREGISTERATIONOTP: (context) => CustomerRegisterationOtp(),
@@ -209,6 +211,7 @@ abstract class RouteServices {
     Routes.SENDQUOTE: (context) => SendQuote(),
     Routes.SETTINGSSCREEN: (context) => SettingsScreen(),
     Routes.QUOTEANALYTICSSCREEN: (context) => QuoteAnalyticsScreen(),
+    Routes.ACCOUNTCREATEDSUCCESS: (context) => AccountCreatedSuccessScreen(),
   };
 
   //  add routing animation here!!

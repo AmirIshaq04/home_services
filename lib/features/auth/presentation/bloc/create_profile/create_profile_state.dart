@@ -3,7 +3,7 @@ import 'package:image_picker/image_picker.dart';
 
 enum AuthStatus { initial, loading, success, failure }
 
-class AuthCubitState extends Equatable {
+class CreateProfileState extends Equatable {
   final AuthStatus status;
   final bool isFormValid;
   final bool showImageError;
@@ -11,15 +11,15 @@ class AuthCubitState extends Equatable {
   final bool agreedToTerms;
   final bool twoFactorAuth;
   final XFile? profilePicture;
-  final String? email;
+
   final String? firstName;
   final String? lastName;
   final String? phone;
-  final String? password;
+
   final String? address;
   final String? description;
 
-  const AuthCubitState({
+  const CreateProfileState({
     this.status = AuthStatus.initial,
     this.errorMessage,
     this.isFormValid = false,
@@ -27,16 +27,14 @@ class AuthCubitState extends Equatable {
     this.agreedToTerms = false,
     this.twoFactorAuth = false,
     this.profilePicture,
-    this.email,
     this.firstName,
     this.lastName,
     this.phone,
-    this.password,
     this.address,
     this.description,
   });
 
-  AuthCubitState copyWith({
+  CreateProfileState copyWith({
     AuthStatus? status,
     XFile? profilePicture,
     bool? isFormValid,
@@ -53,7 +51,7 @@ class AuthCubitState extends Equatable {
     String? address,
     String? description,
   }) {
-    return AuthCubitState(
+    return CreateProfileState(
       status: status ?? this.status,
       agreedToTerms: agreedToTerms ?? this.agreedToTerms,
       isFormValid: isFormValid ?? this.isFormValid,
@@ -61,11 +59,9 @@ class AuthCubitState extends Equatable {
       showImageError: showImageError ?? this.showImageError,
       profilePicture: profilePicture ?? this.profilePicture,
       errorMessage: errorMessage ?? this.errorMessage,
-      email: email ?? this.email,
       firstName: firstName ?? this.firstName,
       lastName: lastName ?? this.lastName,
       phone: phone ?? this.phone,
-      password: password ?? this.password,
       address: address ?? this.address,
       description: description ?? this.description,
     );
@@ -80,11 +76,9 @@ class AuthCubitState extends Equatable {
         twoFactorAuth,
         showImageError,
         isFormValid,
-        email,
         firstName,
         lastName,
         phone,
-        password,
         address,
         description,
       ];

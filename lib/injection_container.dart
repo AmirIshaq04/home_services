@@ -8,13 +8,13 @@ import 'package:beatask_flutter/features/auth/domain/usecase/delete_account_usec
 import 'package:beatask_flutter/features/auth/domain/usecase/forgot_password_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/google_signin_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/login_usecase.dart';
-import 'package:beatask_flutter/features/auth/domain/usecase/register_usecase.dart';
+import 'package:beatask_flutter/features/auth/domain/usecase/create_profile_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/reset_password_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/signup_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/upload_documents_usecase.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/verify_otp_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
-import 'package:beatask_flutter/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/create_profile/create_profile_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/deactivate_account/deactivate_account_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/delete_account/delete_account_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/forgot_password/forgot_password_cubit.dart';
@@ -151,7 +151,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => CreatePaymentIntentUsecase(sl()));
   sl.registerLazySingleton(() => CreateSubscriptionUsecase(sl()));
   sl.registerLazySingleton(() => StripeAccountLinkUsecase(sl()));
-  sl.registerLazySingleton(() => RegisterUsecase(sl()));
+  sl.registerLazySingleton(() => CreateProfileUsecase(sl()));
   sl.registerLazySingleton(() => CreateStripeAccountUsecase(
         sl(),
       ));
@@ -191,7 +191,7 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => CreateSubscriptionCubit(sl(), sl()));
   sl.registerFactory(() => NavBarCubit());
   sl.registerFactory(() => AccountLinkCubit(sl()));
-  sl.registerFactory(() => AuthCubit(
+  sl.registerFactory(() => CreateProfileCubit(
         sl(),
       ));
   sl.registerFactory(() => AccountTypeCubit());

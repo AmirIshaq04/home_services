@@ -42,6 +42,7 @@ class SuccessWidget extends StatelessWidget {
                 ),
                 const Gap(30),
                 Text(
+                  textAlign: TextAlign.center,
                   haederText,
                   style: headerTextStyle ??
                       Theme.of(context).textTheme.titleSmall?.copyWith(
