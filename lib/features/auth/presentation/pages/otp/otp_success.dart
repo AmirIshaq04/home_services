@@ -86,7 +86,6 @@ class _OtpSuccessState extends State<OtpSuccess> {
           color: Color(0xff12CCB7),
           label: "Enter Details",
           onTap: () {
-            navigationService.to(name: Routes.ACCOUNTTYPE);
           },
         ),
       ],

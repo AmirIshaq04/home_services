@@ -40,9 +40,7 @@ class AuthDatasource {
           e.type == DioExceptionType.connectionError ||
           e.type == DioExceptionType.unknown ||
           e.type == DioExceptionType.receiveTimeout) {
-
         throw ServerException("No internet connection. Please try again.");
-        
       } else {
         throw ServerException("Something went wrong: ${e.message}");
       }
@@ -166,7 +164,14 @@ class AuthDatasource {
         },
       );
     } on DioException catch (e) {
-      throw ServerException(e.toString());
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.receiveTimeout) {
+        throw ServerException("No internet connection. Please try again.");
+      } else {
+        throw ServerException("Something went wrong: ${e.message}");
+      }
     }
   }
 

@@ -2,6 +2,7 @@ import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_cubit.dart';
+import 'package:beatask_flutter/features/auth/presentation/bloc/account_type/account_type_state.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/google_login/google_login_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/sign_up/sign_up_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/sign_up/sign_up_state.dart';
@@ -76,6 +77,7 @@ class SignUpScreen extends StatelessWidget {
   }
 
   Widget _body(BuildContext context) {
+    final accountType = context.read<AccountTypeCubit>().state.selected;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -322,23 +324,25 @@ class SignUpScreen extends StatelessWidget {
               ],
             ),
             const Gap(20),
-            ButtonWidget(
-              height: 50,
-              label: "Continue as a Guest",
-              color: Color(0xff053138),
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontSize: 15,
-                  ),
-              borderRadius: 31,
-              onTap: () {},
-            ),
+            if (accountType == SelectedAccountType.customer)
+              ButtonWidget(
+                height: 50,
+                label: "Continue as a Guest",
+                color: Color(0xff053138),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontSize: 15,
+                    ),
+                borderRadius: 31,
+                onTap: () {},
+              ),
             const Gap(20),
-            SocialSigninWidget(
-                onTap: () {
-                  context.read<GoogleLoginCubit>().googleSignIn();
-                },
-                text: "Google",
-                image: Assets.images.main.google),
+            if (accountType == SelectedAccountType.customer)
+              SocialSigninWidget(
+                  onTap: () {
+                    context.read<GoogleLoginCubit>().googleSignIn();
+                  },
+                  text: "Google",
+                  image: Assets.images.main.google),
           ],
         ),
         const Gap(10),
