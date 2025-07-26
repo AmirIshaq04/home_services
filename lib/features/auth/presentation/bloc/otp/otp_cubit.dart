@@ -47,27 +47,17 @@ class OtpCubit extends Cubit<OtpState> {
         (response) {
           if (response.statusCode == 200) {
             if (response.data != null && response.data['user'] != null) {
-              final userMap = response.data['user'];
+
               final userModel = UserModel.fromJson(response.data);
               StorageService.saveValue(
                 StorageKeys.user,
                 jsonEncode(userModel.toJson()),
               );
-              // final user = User.fromJson(userMap);
-              // StorageService.saveValue(
-              //     StorageKeys.user, jsonEncode(user.toJson()));
               debugPrint('Saved user data: ${response.data}');
               debugPrint('Saved user data: ${response.data}');
             }
             kLog(jsonEncode(response.data));
             navigationService.to(name: Routes.OTPSUCCESS);
-            // Future.delayed(Duration.zero, () {
-            //   print("in futur${response.data}");
-            //   _navigateAfterVerification(
-            //     isProfessional: isProfessional,
-            //     userData: response.data,
-            //   );
-            // });
           } else {
             final message = response.data['message'];
             emit(OtpStateFailure(error: message ?? "Something went wrong"));
@@ -84,26 +74,4 @@ class OtpCubit extends Cubit<OtpState> {
       emit(OtpStateFailure(error: e.toString()));
     }
   }
-
-  // void _navigateAfterVerification({
-  //   required bool isProvider,
-  //   dynamic userData,
-  // }) {
-  //   debugPrint('Navigating with: isProfessional=$isProvider');
-  //   debugPrint('User data: $userData');
-
-  //   final accountType =
-  //       userData?['accountType'] ?? (isProvider ? 'provider' : 'customer');
-  //   if (accountType == 'provider') {
-  //     navigationService.replaceAll(
-  //       name: Routes.UPLOADDOCUMENTS,
-  //       arguments: {'user': userData},
-  //     );
-  //   } else {
-  //     navigationService.replaceAll(
-  //       name: Routes.UPLOADDOCUMENTS,
-  //       arguments: {'user': userData},
-  //     );
-  //   }
-  // }
 }

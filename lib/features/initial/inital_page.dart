@@ -216,31 +216,6 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-
-    // Future.delayed(const Duration(seconds: 1), () {
-    //   setState(() {
-    //     showText = true;
-    //   });
-    // });
-
-    // Timer(const Duration(seconds: 3), () async {
-    //   final userData = await StorageService.getValue(StorageKeys.user);
-    //   if (userData != null) {
-    //     final userModel =
-    //         UserModel.fromJson(Map<String, dynamic>.from(userData));
-    //     final accoutType = userModel.accountType;
-    //     if (accoutType == "customer") {
-    //      //navigationService.to(name: Routes.PROFESSIONALNAVBAR);
-    //       navigationService.to(name: Routes.CUSTOMERNAVBAR);
-    //     } else {
-    //       navigationService.to(name: Routes.CUSTOMERNAVBAR);
-    //      //navigationService.to(name: Routes.PROFESSIONALNAVBAR);
-    //     }
-    //   } else {
-    //     navigationService.to(name: Routes.ONBOARDING);
-    //   }
-    // });
-
     Future.delayed(const Duration(seconds: 1), () {
       if (mounted) setState(() => showText = true);
     });

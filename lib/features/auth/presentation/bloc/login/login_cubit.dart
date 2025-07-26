@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
 import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
@@ -39,9 +41,15 @@ class LoginCubit extends Cubit<LoginCubitState> {
           toast(response.message.toString());
           final data = response.data;
           if (data != null && data is Map && data['user'] != null) {
-            final userModel = UserModel(user: User.fromJson(data['user']));
+            final Map<String, dynamic> castedData =
+                Map<String, dynamic>.from(data);
+            castedData['accountType'] = castedData['user']['accountType'];
+            castedData['isProvider'] = castedData['user']['isProvider'];
 
-            StorageService.saveValue(StorageKeys.user, userModel.toJson());
+            final userModel = UserModel.fromJson(castedData);
+
+            StorageService.saveValue(
+                StorageKeys.user, jsonEncode(userModel.toJson()));
 
             if (state.rememberMe) {
               StorageService.saveValue(StorageKeys.rememberMe, true);

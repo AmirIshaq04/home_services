@@ -1,15 +1,40 @@
 import 'package:equatable/equatable.dart';
 
-class ResetPasswordState extends Equatable {
-  final String password;
-  final String? error;
+abstract class ResetPasswordState extends Equatable {
+  const ResetPasswordState();
+  @override
+  List<Object?> get props => [];
+}
 
-  const ResetPasswordState({required this.password, this.error});
-  ResetPasswordState copyWith({String? password, String? error}) {
-    return ResetPasswordState(
-        password: password ?? this.password, error: error ?? this.error);
+class ResetPasswordInital extends ResetPasswordState {}
+
+class ResetPasswordLoading extends ResetPasswordState {}
+
+class ResetPasswordSuccess extends ResetPasswordState {
+  final String password;
+
+  const ResetPasswordSuccess({
+    required this.password,
+  });
+
+  ResetPasswordSuccess copyWith({String? password, String? error}) {
+    return ResetPasswordSuccess(
+      password: password ?? this.password,
+    );
   }
 
   @override
-  List<Object?> get props => [password, error];
+  List<Object?> get props => [
+        password,
+      ];
+}
+
+class ResetPasswordFailure extends ResetPasswordState {
+  final String error;
+
+  const ResetPasswordFailure({required this.error});
+  @override
+  List<Object?> get props => [
+        error,
+      ];
 }
