@@ -20,15 +20,17 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
           isFormValid: false,
         ));
   bool _validateForm(String password, String confirmPassword) {
-    return password.trim().isNotEmpty &&
-        confirmPassword.trim().isNotEmpty &&
-        password == confirmPassword;
+    final passwordRegex =
+        RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$');
+
+    return passwordRegex.hasMatch(password) && password == confirmPassword;
   }
 
   void updatePassword(String password) {
     final current = state as ResetPasswordSuccess;
+    final trimmed = password.trim();
     final newState = current.copyWith(
-      password: password,
+      password: trimmed,
       isFormValid: _validateForm(password, current.confirmPassword),
     );
     emit(newState);
@@ -36,8 +38,9 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
 
   void updateConfirmPassword(String confirmPassword) {
     final current = state as ResetPasswordSuccess;
+    final trimmed = confirmPassword.trim();
     final newState = current.copyWith(
-      confirmPassword: confirmPassword,
+      confirmPassword: trimmed,
       isFormValid: _validateForm(current.password, confirmPassword),
     );
     emit(newState);
@@ -54,7 +57,10 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
       toast("Please connect to the internet and try again");
       return;
     }
-    if (password != confirmPassword) {
+    final trimmedPassword = password.trim();
+    final trimmedConfirmPassword = confirmPassword.trim();
+
+    if (trimmedPassword != trimmedConfirmPassword) {
       emit(ResetPasswordFailure(error: "Passwords do not match."));
       return;
     }
@@ -68,7 +74,7 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
         return;
       }
       emit(ResetPasswordLoading());
-      final model = ResetPasswordRequestModel(password: password);
+      final model = ResetPasswordRequestModel(password: trimmedPassword);
       FocusManager.instance.primaryFocus?.unfocus();
 
       final result = await _resetPasswordUsecase.call(token, model);

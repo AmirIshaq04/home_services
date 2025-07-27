@@ -178,6 +178,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 SizedBox(width: 8),
                 Expanded(
                   child: PasswordTextField(
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
                     controller: passwordController,
                     hint: "Password",
                   ),
