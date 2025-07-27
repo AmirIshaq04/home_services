@@ -33,6 +33,7 @@ class ForgotPassword extends StatelessWidget {
             }
           },
           builder: (context, state) {
+            final isFormValid = emailController.text.contains("@");
             return Column(
               children: [
                 Expanded(
@@ -50,17 +51,21 @@ class ForgotPassword extends StatelessWidget {
                 ),
                 ButtonWidget(
                   label: "Next",
-                  color: const Color(0xff12CCB7),
+                  color: isFormValid
+                      ? PrimaryColors.darkGreenColor
+                      : PrimaryColors.disableButtonColor,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontSize: 15,
                       ),
                   isLoading: state is ForgotPasswordLoading,
-                  onTap: () {
-                    final email = emailController.text.trim();
-                    context
-                        .read<ForgotPasswordCubit>()
-                        .sendPasswordLink(email: email);
-                  },
+                  onTap: isFormValid
+                      ? () {
+                          final email = emailController.text.trim();
+                          context
+                              .read<ForgotPasswordCubit>()
+                              .sendPasswordLink(email: email);
+                        }
+                      : null,
                   borderRadius: 31,
                 ).padding(
                   const EdgeInsets.symmetric(horizontal: 20, vertical: 20),

@@ -14,9 +14,34 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class ResetPasswordCubit extends Cubit<ResetPasswordState> {
   final ResetPasswordUsecase _resetPasswordUsecase;
   ResetPasswordCubit(this._resetPasswordUsecase)
-      : super(
-          ResetPasswordInital(),
-        );
+      : super(const ResetPasswordSuccess(
+          password: '',
+          confirmPassword: '',
+          isFormValid: false,
+        ));
+  bool _validateForm(String password, String confirmPassword) {
+    return password.trim().isNotEmpty &&
+        confirmPassword.trim().isNotEmpty &&
+        password == confirmPassword;
+  }
+
+  void updatePassword(String password) {
+    final current = state as ResetPasswordSuccess;
+    final newState = current.copyWith(
+      password: password,
+      isFormValid: _validateForm(password, current.confirmPassword),
+    );
+    emit(newState);
+  }
+
+  void updateConfirmPassword(String confirmPassword) {
+    final current = state as ResetPasswordSuccess;
+    final newState = current.copyWith(
+      confirmPassword: confirmPassword,
+      isFormValid: _validateForm(current.password, confirmPassword),
+    );
+    emit(newState);
+  }
 
   Future<void> resetYourPassword({
     required String password,
@@ -49,8 +74,12 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
       final result = await _resetPasswordUsecase.call(token, model);
       result.fold((response) {
         if (response.statusCode == 200) {
-          // toast(response.message.toString());
-          emit(ResetPasswordSuccess(password: password));
+          emit(ResetPasswordSuccess(
+            password: password,
+            confirmPassword: confirmPassword,
+            isFormValid: _validateForm(password, confirmPassword),
+            showSuccessMessage: true,
+          ));
           navigationService.replaceAll(name: Routes.PASSWORDUPDATED);
         } else {
           emit(ResetPasswordFailure(

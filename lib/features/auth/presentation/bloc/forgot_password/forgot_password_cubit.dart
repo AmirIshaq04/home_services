@@ -1,7 +1,4 @@
-import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
-import 'package:beatask_flutter/core/services/navigation/navigation.dart';
-import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/features/auth/data/models/request/forgot_password_request_model.dart';
 import 'package:beatask_flutter/features/auth/domain/usecase/forgot_password_usecase.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/forgot_password/forgot_password_cubit_state.dart';

@@ -1,6 +1,5 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
-import 'package:beatask_flutter/core/utils/utils.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/reset_password_cubit.dart';
 import 'package:beatask_flutter/features/auth/presentation/bloc/reset_password/reset_password_state.dart';
@@ -12,56 +11,47 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
-class ResetPasswordScreen extends StatelessWidget {
+class ResetPasswordScreen extends StatefulWidget {
+  const ResetPasswordScreen({super.key});
+
+  @override
+  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
+}
+
+class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final TextEditingController passwordController = TextEditingController();
+
   final TextEditingController confirmedPasswordController =
       TextEditingController();
-  ResetPasswordScreen({super.key});
+  @override
+  void initState() {
+    passwordController.addListener(_onPasswordChanged);
+    confirmedPasswordController.addListener(_onConfirmPasswordChanged);
+    super.initState();
+  }
+
+  void _onPasswordChanged() {
+    context
+        .read<ResetPasswordCubit>()
+        .updatePassword(passwordController.text.trim());
+  }
+
+  void _onConfirmPasswordChanged() {
+    context
+        .read<ResetPasswordCubit>()
+        .updateConfirmPassword(confirmedPasswordController.text.trim());
+  }
+
+  @override
+  void dispose() {
+    passwordController.dispose();
+    confirmedPasswordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return
-        // Scaffold(
-        //   resizeToAvoidBottomInset: false,
-        //   backgroundColor: Colors.white,
-        //   body: SafeArea(
-        //     child: Column(
-        //       children: [
-        //         Expanded(
-        //           child: SingleChildScrollView(
-        //             child: Column(
-        //               crossAxisAlignment: CrossAxisAlignment.start,
-        //               children: [
-        //                 const Gap(20),
-        //                 _header(context),
-        //                 const Gap(180),
-        //                 _body(context),
-        //               ],
-        //             ),
-        //           ),
-        //         ),
-        //         ButtonWidget(
-        //           label: "Next",
-        //           color: Color(0xff12CCB7),
-        //           style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        //                 fontSize: 15,
-        //               ),
-        //           onTap: () {
-        //             final password = passwordController.text.trim();
-        //             final confirmedPassword =
-        //                 confirmedPasswordController.text.trim();
-        //             context.read<ResetPasswordCubit>().resetYourPassword(
-        //                 password: password, confirmPassword: confirmedPassword);
-        //           },
-        //           borderRadius: 31,
-        //         ).padding(
-        //           EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        //         ),
-        //       ],
-        //     ),
-        //   ),
-        // );
-        Scaffold(
+    return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -70,13 +60,16 @@ class ResetPasswordScreen extends StatelessWidget {
             if (state is ResetPasswordFailure) {
               SnackBarHelper.show(context, state.error,
                   backgroundColor: PrimaryColors.whiteColor);
-            } else if (state is ResetPasswordSuccess) {
+            } else if (state is ResetPasswordSuccess &&
+                state.showSuccessMessage) {
               SnackBarHelper.show(
                   context, "Your password has been updated successfully",
                   backgroundColor: PrimaryColors.whiteColor);
             }
           },
           builder: (context, state) {
+            final isFormValid =
+                state is ResetPasswordSuccess && state.isFormValid;
             return Column(
               children: [
                 Expanded(
@@ -94,20 +87,24 @@ class ResetPasswordScreen extends StatelessWidget {
                 ),
                 ButtonWidget(
                   label: "Next",
-                  color: const Color(0xff12CCB7),
+                  color: isFormValid
+                      ? PrimaryColors.darkGreenColor
+                      : PrimaryColors.disableButtonColor,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontSize: 15,
                       ),
                   isLoading: state is ResetPasswordLoading,
-                  onTap: () {
-                    final password = passwordController.text.trim();
-                    final confirmedPassword =
-                        confirmedPasswordController.text.trim();
-                    context.read<ResetPasswordCubit>().resetYourPassword(
-                          password: password,
-                          confirmPassword: confirmedPassword,
-                        );
-                  },
+                  onTap: isFormValid
+                      ? () {
+                          final password = passwordController.text.trim();
+                          final confirmedPassword =
+                              confirmedPasswordController.text.trim();
+                          context.read<ResetPasswordCubit>().resetYourPassword(
+                                password: password,
+                                confirmPassword: confirmedPassword,
+                              );
+                        }
+                      : null,
                   borderRadius: 31,
                 ).padding(
                   const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
