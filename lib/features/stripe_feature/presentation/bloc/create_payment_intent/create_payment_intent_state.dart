@@ -11,18 +11,18 @@ class CreatePaymentIntentLoading extends CreatePaymentIntentState {}
 
 class CreatePaymentIntentSuccess extends CreatePaymentIntentState {
   final String amount;
-  final String userId;
+ 
   final String providerId;
   final String paymentMethodId;
   final String clientSecret;
   final String stripePaymentIntentId;
 
   CreatePaymentIntentSuccess(this.amount, this.paymentMethodId, this.providerId,
-      this.userId, this.clientSecret, this.stripePaymentIntentId);
+       this.clientSecret, this.stripePaymentIntentId);
 
   CreatePaymentIntentSuccess copyWith({
     String? amount,
-    String? userId,
+  
     String? providerId,
     String? paymentMethodId,
     String? clientSecret,
@@ -32,7 +32,7 @@ class CreatePaymentIntentSuccess extends CreatePaymentIntentState {
       amount ?? this.amount,
       paymentMethodId ?? this.paymentMethodId,
       providerId ?? this.providerId,
-      userId ?? this.userId,
+    
       clientSecret ?? this.clientSecret,
      stripePaymentIntentId??this.stripePaymentIntentId,
     );
@@ -40,7 +40,6 @@ class CreatePaymentIntentSuccess extends CreatePaymentIntentState {
 
   @override
   List<Object?> get props => [
-        userId,
         amount,
         providerId,
         paymentMethodId,

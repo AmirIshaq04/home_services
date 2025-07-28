@@ -1,3 +1,10 @@
+import 'dart:convert';
+
+import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/core/services/storage/storage.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/instant_booking_model.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/instant_booking_usecase.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_state.dart';
@@ -8,8 +15,18 @@ import 'package:beatask_flutter/core/services/log/log.dart';
 class InstantBookingCubit extends Cubit<InstantBookingState> {
   final InstantBookingUsecase _usecase;
   InstantBookingCubit(this._usecase)
-      : super(InstantBookingCalendarState(focusDay: DateTime.now()));
-      
+      : super(InstantBookingCalendarState(
+          focusDay: DateTime.now(),
+          selectedTimeFromCalendar: "08:00 AM",
+        ));
+
+  void initializeCalendarState({DateTime? focusDay, String? selectedTime}) {
+    emit(InstantBookingCalendarState(
+      focusDay: focusDay ?? DateTime.now(),
+      selectedTimeFromCalendar: selectedTime ?? "08:00 AM",
+    ));
+  }
+
   void selectDayFromCalendar(DateTime selectedDay, DateTime focusedDay) {
     final current = state as InstantBookingCalendarState;
     emit(current.copyWith(
@@ -24,7 +41,6 @@ class InstantBookingCubit extends Cubit<InstantBookingState> {
   }
 
   Future<void> createInstantBooking({
-    required String customerId,
     required String providerId,
     required String serviceId,
     required String type,
@@ -37,6 +53,25 @@ class InstantBookingCubit extends Cubit<InstantBookingState> {
   }) async {
     try {
       emit(InstantBookingLoading());
+      final savedUserString = StorageService.getValue(StorageKeys.user);
+
+      if (savedUserString == null) {
+        throw Exception('No user data found in storage');
+      }
+
+      final decodedJson = jsonDecode(savedUserString);
+
+      if (decodedJson is! Map<String, dynamic>) {
+        throw Exception('Invalid user data in storage');
+      }
+
+      final userModel = UserModel.fromJson(decodedJson);
+
+      if (userModel.user == null || userModel.user?.id == null) {
+        throw Exception('User info is incomplete in stored user model');
+      }
+
+      final customerId = userModel.user!.id!;
       final model = InstantBookingModel(
           customerId: customerId,
           providerId: providerId,
@@ -64,8 +99,9 @@ class InstantBookingCubit extends Cubit<InstantBookingState> {
               startTime,
               instructions,
               stripePaymentIntentId));
+          navigationService.to(name: Routes.CUSTOMERNAVBAR);
         } else {
-          emit(InstantBookingFailure("Failed to create PaymentIntent"));
+          emit(InstantBookingFailure("Failed to create Booking"));
         }
       }, (error) {
         emit(InstantBookingFailure(error.message));

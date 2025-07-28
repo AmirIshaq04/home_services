@@ -7,7 +7,6 @@ import 'package:beatask_flutter/core/services/log/log.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/capture_payment_models.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/create_payment_intent_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/create_subscription_model.dart';
-import 'package:beatask_flutter/features/customer/data/models/instant_booking_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/stripe_account_link_model.dart';
 import 'package:beatask_flutter/features/stripe_feature/data/models/stripe_create_account_model.dart';
 import 'package:dio/dio.dart';
@@ -59,6 +58,7 @@ class StripeDatasource {
 //
   Future<ResponseModel> createPaymentIntent(
       CreatePaymentIntentModel model) async {
+        kLog("🔼 Sending to API (userId): ${model.toJson()}");
     try {
       final response = await _baseHttp.post(
         endPointURL: ApiKeys.createPaymentIntent,

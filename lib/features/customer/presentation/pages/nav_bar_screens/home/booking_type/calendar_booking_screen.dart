@@ -9,8 +9,14 @@ import 'package:beatask_flutter/features/widgets/snack_bar_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class CalendarBookingScreen extends StatelessWidget {
-  CalendarBookingScreen({super.key});
+class CalendarBookingScreen extends StatefulWidget {
+  const CalendarBookingScreen({super.key});
+
+  @override
+  State<CalendarBookingScreen> createState() => _CalendarBookingScreenState();
+}
+
+class _CalendarBookingScreenState extends State<CalendarBookingScreen> {
   final List<String> timeSlots = [
     "08:00 AM",
     "09:00 AM",
@@ -23,6 +29,14 @@ class CalendarBookingScreen extends StatelessWidget {
     "04:00 PM",
     "05:00 PM"
   ];
+
+  final TextEditingController instructionsController = TextEditingController();
+  @override
+  void initState() {
+    final cubit = context.read<CalendarBookingCubit>();
+    cubit.initializeCalendarState();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +65,7 @@ class CalendarBookingScreen extends StatelessWidget {
           final cubit = context.read<CalendarBookingCubit>();
           if (state is CalendarBookingCalendarState) {
             return CalendarScreenWidget(
+              instructionsController: instructionsController,
               bookingType: BookingType.calendar,
               selectedTime: state.selectedTimeFromCalendar,
               timeSlots: timeSlots,
@@ -78,7 +93,6 @@ class CalendarBookingScreen extends StatelessWidget {
                   final now = DateTime.now();
                   final selectedDate = state.selectedDayFromCalendar;
                   final selectedTime = state.selectedTimeFromCalendar;
-
                   if (!selectedDate
                       .isAfter(DateTime(now.year, now.month, now.day))) {
                     SnackBarHelper.show(
@@ -101,6 +115,7 @@ class CalendarBookingScreen extends StatelessWidget {
                     arguments: {
                       'selectedDate': selectedDate,
                       'selectedTime': selectedTime,
+                      'instructions': instructionsController.text,
                     },
                   );
                 }

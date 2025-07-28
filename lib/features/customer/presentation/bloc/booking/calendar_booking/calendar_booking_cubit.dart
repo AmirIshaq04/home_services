@@ -1,3 +1,10 @@
+import 'dart:convert';
+
+import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/core/services/storage/storage.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/calendar_booking_model.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/calendar_booking_usecase.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/calendar_booking/calendar_booking_state.dart';
@@ -29,8 +36,15 @@ class CalendarBookingCubit extends Cubit<CalendarBookingState> {
     emit(current.copyWith(selectedTimeFromCalendar: time));
   }
 
+  void initializeCalendarState({DateTime? focusDay, String? selectedTime}) {
+    emit(CalendarBookingCalendarState(
+      selectedDayFromCalendar: DateTime.now().add(Duration(days: 1)),
+      focusDay: focusDay ?? DateTime.now(),
+      selectedTimeFromCalendar: selectedTime ?? "08:00 AM",
+    ));
+  }
+
   Future<void> createCalendarBooking({
-    required String customerId,
     required String providerId,
     required String serviceId,
     required String type,
@@ -43,6 +57,25 @@ class CalendarBookingCubit extends Cubit<CalendarBookingState> {
   }) async {
     try {
       emit(CalendarBookingLoading());
+      final savedUserString = StorageService.getValue(StorageKeys.user);
+
+      if (savedUserString == null) {
+        throw Exception('No user data found in storage');
+      }
+
+      final decodedJson = jsonDecode(savedUserString);
+
+      if (decodedJson is! Map<String, dynamic>) {
+        throw Exception('Invalid user data in storage');
+      }
+
+      final userModel = UserModel.fromJson(decodedJson);
+
+      if (userModel.user == null || userModel.user?.id == null) {
+        throw Exception('User info is incomplete in stored user model');
+      }
+
+      final customerId = userModel.user!.id!;
       final model = CalendarBookingModel(
           customerId: customerId,
           providerId: providerId,
@@ -70,6 +103,7 @@ class CalendarBookingCubit extends Cubit<CalendarBookingState> {
               startTime,
               instructions,
               stripePaymentIntentId));
+          navigationService.to(name: Routes.CUSTOMERNAVBAR);
         } else {
           emit(CalendarBookingCalendarState(
             selectedDayFromCalendar: startDate,

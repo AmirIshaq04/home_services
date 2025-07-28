@@ -24,7 +24,9 @@ class CalendarScreenWidget extends StatelessWidget {
   final List<String> timeSlots;
   final void Function(DateTime, DateTime) onDateSelected;
   final void Function(String) onTimeSelected;
-  CalendarScreenWidget({
+  final TextEditingController instructionsController;
+  final TextEditingController? summaryController;
+  const CalendarScreenWidget({
     super.key,
     required this.onTap,
     this.isRecurring = false,
@@ -35,8 +37,10 @@ class CalendarScreenWidget extends StatelessWidget {
     required this.timeSlots,
     required this.onDateSelected,
     required this.onTimeSelected,
+    required this.instructionsController,
+    this.summaryController,
   });
-  final TextEditingController summaryController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<RecurringBookingCubit>();
@@ -278,6 +282,7 @@ class CalendarScreenWidget extends StatelessWidget {
             borderRadius: AppBorderRadius.BORDER_RADIUS_8,
           ),
           child: TextField(
+            controller: instructionsController,
             style: TextStyle(color: PrimaryColors.darkBlack),
             cursorColor: PrimaryColors.paymentFeeColor,
             cursorHeight: 18,
@@ -717,11 +722,11 @@ class CalendarScreenWidget extends StatelessWidget {
               const Gap(5),
               ProfileSetupTextfield(
                 backgroundColor: PrimaryColors.whiteColor,
-                controller: summaryController,
+                controller: summaryController!,
                 hintText: "Write your summary...",
                 hintStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontSize: 14,
-                      color: PrimaryColors.recurringDropdownText,
+                      color: PrimaryColors.lightGray,
                     ),
                 maxLines: 3,
                 minLines: 3,

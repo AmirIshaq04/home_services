@@ -85,6 +85,7 @@ class CustomerDatasource {
   }
 
   Future<ResponseModel> createInstantBooking(InstantBookingModel model) async {
+    kLog("🔼 Sending to API booking: ${model.toJson()}");
     try {
       final response = await _baseHttp.post(
         endPointURL: ApiKeys.instantBooking,

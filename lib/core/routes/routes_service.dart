@@ -226,30 +226,37 @@ abstract class RouteServices {
           final args = settings.arguments as Map<String, dynamic>? ?? {};
           final selectedDate = args['selectedDate'] as DateTime?;
           final selectedTime = args['selectedTime'].toString();
-
+          final instructions = args['instructions'].toString();
           return InstantBookingPaymentScreen(
             selectedDate: selectedDate,
             selectedTime: selectedTime,
+            instructions: instructions,
           );
         }
         if (settings.name == Routes.CALENDARBOOKINGPAYMENTSCREEN) {
           final args = settings.arguments as Map<String, dynamic>? ?? {};
           final selectedDate = args['selectedDate'] as DateTime;
           final selectedTime = args['selectedTime'].toString();
+          final instructions = args['instructions'].toString();
 
           return CalendarBookingPaymentScreen(
             selectedDate: selectedDate,
             selectedTime: selectedTime,
+            instructions: instructions,
           );
         }
         if (settings.name == Routes.RECURRINGBOOKINGPAYMENTSCREEN) {
           final args = settings.arguments as Map<String, dynamic>? ?? {};
           final selectedDate = args['selectedDate'] as DateTime;
           final selectedTime = args['selectedTime'].toString();
+          final instructions = args['instructions'].toString();
+          final summary = args['summary'].toString();
 
           return RecurringBookingPaymentScreen(
             selectedDate: selectedDate,
             selectedTime: selectedTime,
+            instructions: instructions,
+            summary:summary,
           );
         }
         if (settings.name == Routes.OTPVERIFICATION) {

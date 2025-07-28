@@ -13,11 +13,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class RecurringBookingPaymentScreen extends StatelessWidget {
   final DateTime selectedDate;
   final String selectedTime;
-
+  final String instructions;
+  final String summary;
   const RecurringBookingPaymentScreen({
     super.key,
     required this.selectedDate,
     required this.selectedTime,
+    required this.instructions,
+    required this.summary,
   });
 
   @override
@@ -31,12 +34,12 @@ class RecurringBookingPaymentScreen extends StatelessWidget {
                   backgroundColor: PrimaryColors.lightGray);
             } else if (state is CreatePaymentIntentSuccess) {
               context.read<RecurringBookingCubit>().createRecurringBooking(
-                    customerId: "68402277fce24cc36309de4c",
-                    providerId: "685906991d26d5bd7157c34f",
+                    summary: summary,
+                    providerId: "688769eddd0c6204457bdb6f",
                     serviceId: "684fc57e18570a5c20a31e4e",
                     type: "recurring",
                     startTime: selectedTime,
-                    instructions: "from mobile",
+                    instructions: instructions,
                     startDate: DateTime.now(),
                     endDate: selectedDate,
                     amount: "20",
@@ -107,8 +110,7 @@ class RecurringBookingPaymentScreen extends StatelessWidget {
                                     .startStripePayment(
                                       serviceId: "684fc57e18570a5c20a31e4e",
                                       amount: "202.00",
-                                      userId: "685906031d26d5bd7157c346",
-                                      providerId: "685906991d26d5bd7157c34f",
+                                      providerId: "688769eddd0c6204457bdb6f",
                                     );
                               },
                             );

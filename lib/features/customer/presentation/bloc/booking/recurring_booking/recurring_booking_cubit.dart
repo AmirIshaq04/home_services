@@ -1,4 +1,11 @@
+import 'dart:convert';
+
+import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
 import 'package:beatask_flutter/core/services/log/log.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/core/services/storage/storage.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/recurring/recurring_booking_model.dart';
 import 'package:beatask_flutter/features/customer/data/models/recurring/recurring_details_model.dart';
 import 'package:beatask_flutter/features/customer/domain/usecases/recurring_booking_usecase.dart';
@@ -21,7 +28,7 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
   final List<String> frequencyOptions = ["Weekly", "Monthly"];
   String? _bookingErrorMessage;
   String? get bookingErrorMessage => _bookingErrorMessage;
-  int selectedOccurance = 2;
+
   final List<String> weekDays = const [
     'Monday',
     'Tuesday',
@@ -100,8 +107,17 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
     }
   }
 
+  void initializeCalendarState({DateTime? focusDay, String? selectedTime}) {
+    emit(RecurringBookingCalendarState(
+      selectedDayFromCalendar: DateTime.now().add(Duration(days: 1)),
+      focusDay: DateTime.now(),
+      selectedTimeFromCalendar: "08:00 AM",
+      endDate: DateTime.now(),
+      selectedDay: DateTime.now(),
+    ));
+  }
+
   Future<void> createRecurringBooking({
-    required String customerId,
     required String providerId,
     required String serviceId,
     required String type,
@@ -111,22 +127,43 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
     required String instructions,
     required String amount,
     required String stripePaymentIntentId,
+    required String summary,
   }) async {
     try {
       final currentState = state as RecurringBookingCalendarState;
 
       emit(RecurringBookingLoading());
-      final recurringDetails = (currentState.frequency != null &&
-              currentState.weekdays != null )
-          ? RecurringDetailsModel(
-              frequency: currentState.frequency!.toLowerCase(),
-              days: currentState.weekdays!
-                  .map((day) => day.toLowerCase())
-                  .toList(),
-              occurances: 4,
-            )
-          : null;
+      final savedUserString = StorageService.getValue(StorageKeys.user);
+
+      if (savedUserString == null) {
+        throw Exception('No user data found in storage');
+      }
+
+      final decodedJson = jsonDecode(savedUserString);
+
+      if (decodedJson is! Map<String, dynamic>) {
+        throw Exception('Invalid user data in storage');
+      }
+
+      final userModel = UserModel.fromJson(decodedJson);
+
+      if (userModel.user == null || userModel.user?.id == null) {
+        throw Exception('User info is incomplete in stored user model');
+      }
+
+      final customerId = userModel.user!.id!;
+      final recurringDetails =
+          (currentState.frequency != null && currentState.weekdays != null)
+              ? RecurringDetailsModel(
+                  frequency: currentState.frequency!.toLowerCase(),
+                  days: currentState.weekdays!
+                      .map((day) => day.toLowerCase())
+                      .toList(),
+                  occurances: 0,
+                )
+              : null;
       final model = RecurringBookingModel(
+        summary: summary,
         customerId: customerId,
         providerId: providerId,
         serviceId: serviceId,
@@ -157,6 +194,7 @@ class RecurringBookingCubit extends Cubit<RecurringBookingState> {
             stripePaymentIntentId,
             recurringDetails,
           ));
+          navigationService.to(name: Routes.CUSTOMERNAVBAR);
         } else {
           emit(RecurringBookingCalendarState(
             endDate: currentState.endDate,

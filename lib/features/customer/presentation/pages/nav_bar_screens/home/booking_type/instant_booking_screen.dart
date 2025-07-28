@@ -9,8 +9,14 @@ import 'package:beatask_flutter/features/widgets/snack_bar_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class InstantBookingScreen extends StatelessWidget {
-  InstantBookingScreen({super.key});
+class InstantBookingScreen extends StatefulWidget {
+ const  InstantBookingScreen({super.key});
+
+  @override
+  State<InstantBookingScreen> createState() => _InstantBookingScreenState();
+}
+
+class _InstantBookingScreenState extends State<InstantBookingScreen> {
   final List<String> timeSlots = [
     "08:00 AM",
     "09:00 AM",
@@ -24,6 +30,13 @@ class InstantBookingScreen extends StatelessWidget {
     "05:00 PM"
   ];
 
+  final TextEditingController instructionsController = TextEditingController();
+  @override
+  void initState() {
+   final cubit = context.read<InstantBookingCubit>();
+  cubit.initializeCalendarState(); 
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,7 +64,7 @@ class InstantBookingScreen extends StatelessWidget {
           final cubit = context.read<InstantBookingCubit>();
           if (state is InstantBookingCalendarState) {
             return CalendarScreenWidget(
-              bookingType:BookingType.instant ,
+              bookingType: BookingType.instant,
               selectedTime: state.selectedTimeFromCalendar,
               timeSlots: timeSlots,
               selectedDay: state.selectedDayFromCalendar,
@@ -72,11 +85,13 @@ class InstantBookingScreen extends StatelessWidget {
                       backgroundColor: PrimaryColors.whiteColor);
                 }
               },
+              instructionsController: instructionsController,
               onTap: () {
                 navigationService
                     .to(name: Routes.INSTANTBOOKINGPAYMENTSCREEN, arguments: {
                   'selectedDate': state.selectedDayFromCalendar,
                   'selectedTime': state.selectedTimeFromCalendar,
+                  'instructions': instructionsController.text,
                 });
               },
             );

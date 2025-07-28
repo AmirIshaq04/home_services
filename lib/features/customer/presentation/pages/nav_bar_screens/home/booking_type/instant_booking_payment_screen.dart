@@ -1,4 +1,5 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/payment_method_widget.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_state.dart';
@@ -9,11 +10,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_cubit.dart';
 
-class InstantBookingPaymentScreen extends StatelessWidget {
+class InstantBookingPaymentScreen extends StatefulWidget {
   final DateTime? selectedDate;
   final String selectedTime;
+  final String instructions;
   const InstantBookingPaymentScreen(
-      {super.key, this.selectedDate, required this.selectedTime});
+      {super.key,
+      this.selectedDate,
+      required this.selectedTime,
+      required this.instructions});
+
+  @override
+  State<InstantBookingPaymentScreen> createState() =>
+      _InstantBookingPaymentScreenState();
+}
+
+class _InstantBookingPaymentScreenState
+    extends State<InstantBookingPaymentScreen> {
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +41,12 @@ class InstantBookingPaymentScreen extends StatelessWidget {
               backgroundColor: PrimaryColors.lightGray);
         } else if (state is CreatePaymentIntentSuccess) {
           context.read<InstantBookingCubit>().createInstantBooking(
-                customerId: "68402277fce24cc36309de4c",
-                providerId: "685906991d26d5bd7157c34f",
+                providerId: "688769eddd0c6204457bdb6f",
                 serviceId: "684fc57e18570a5c20a31e4e",
                 type: "instant",
-                startTime: selectedTime,
-                instructions: "from mobile",
-                startDate: selectedDate??DateTime.now(),
+                startTime: widget.selectedTime,
+                instructions: widget.instructions,
+                startDate: widget.selectedDate ?? DateTime.now(),
                 endDate: DateTime.now(),
                 amount: "20",
                 stripePaymentIntentId: state.stripePaymentIntentId,
@@ -41,6 +57,7 @@ class InstantBookingPaymentScreen extends StatelessWidget {
         }
       },
       builder: (context, state) {
+        final isLoading = state is CreatePaymentIntentLoading;
         return Scaffold(
           backgroundColor: PrimaryColors.grayScaffoldColor,
           appBar: CustomAppBar(
@@ -60,36 +77,47 @@ class InstantBookingPaymentScreen extends StatelessWidget {
                   color: const Color(0xff181818),
                 ),
           ),
-          body: Column(
+          body: Stack(
             children: [
-              PaymentMethodWidget(
-                serviceFee: "\$200",
-                bookingFee: "\$2",
-                totalFee: "\$200",
-                onTap: () {
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (_) {
-                      return PaymentBottomSheet(
-                        totalFee: "202",
-                        onPayTap: () {
-                          Navigator.pop(context);
-                          context
-                              .read<CreatePaymentIntentCubit>()
-                              .startStripePayment(
-                                serviceId: "684fc57e18570a5c20a31e4e",
-                                amount: "202.00",
-                                userId: "685906031d26d5bd7157c346",
-                                providerId: "685906991d26d5bd7157c34f",
-                              );
+              Column(
+                children: [
+                  PaymentMethodWidget(
+                    serviceFee: "\$200",
+                    bookingFee: "\$2",
+                    totalFee: "\$200",
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (_) {
+                          return PaymentBottomSheet(
+                            totalFee: "202",
+                            onPayTap: () {
+                              Navigator.pop(context);
+                              context
+                                  .read<CreatePaymentIntentCubit>()
+                                  .startStripePayment(
+                                    serviceId: "684fc57e18570a5c20a31e4e",
+                                    amount: "202.00",
+                                    providerId: "688769eddd0c6204457bdb6f",
+                                  );
+                            },
+                          );
                         },
                       );
                     },
-                  );
-                },
+                  ),
+                ],
               ),
+              if (isLoading)
+                Container(
+                  color: Colors.black.withOpacity(0.4),
+                  alignment: Alignment.center,
+                  child: CircularProgressIndicator(
+                    color: PrimaryColors.darkGreenColor,
+                  ),
+                ),
             ],
           ),
         );

@@ -1,3 +1,8 @@
+import 'dart:convert';
+
+import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
+import 'package:beatask_flutter/core/services/storage/storage.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'create_payment_intent_state.dart';
@@ -11,7 +16,6 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
 
   Future<void> startStripePayment({
     required String amount,
-    required String userId,
     required String providerId,
     required String serviceId,
   }) async {
@@ -23,12 +27,31 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
           paymentMethodData: PaymentMethodData(),
         ),
       );
+       final savedUserString = StorageService.getValue(StorageKeys.user);
+
+      if (savedUserString == null) {
+        throw Exception('No user data found in storage');
+      }
+
+      final decodedJson = jsonDecode(savedUserString);
+
+      if (decodedJson is! Map<String, dynamic>) {
+        throw Exception('Invalid user data in storage');
+      }
+
+      final userModel = UserModel.fromJson(decodedJson);
+
+      if (userModel.user == null || userModel.user?.id == null) {
+        throw Exception('User info is incomplete in stored user model');
+      }
+
+      final customerId = userModel.user!.id!;
 
       final model = CreatePaymentIntentModel(
         amount: amount,
         paymentMethodId: paymentMethod.id,
         providerId: providerId,
-        userId: userId,
+        userId: customerId,
         serviceId: serviceId,
       );
       final result = await _usecase.call(model);
@@ -44,7 +67,6 @@ class CreatePaymentIntentCubit extends Cubit<CreatePaymentIntentState> {
             amount,
             paymentMethod.id,
             providerId,
-            userId,
             clientSecret,
              stripepaymentIntentId,
           ));

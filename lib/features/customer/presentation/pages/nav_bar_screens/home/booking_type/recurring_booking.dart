@@ -9,8 +9,14 @@ import 'package:beatask_flutter/features/widgets/snack_bar_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class RecurringBooking extends StatelessWidget {
+class RecurringBooking extends StatefulWidget {
   RecurringBooking({super.key});
+
+  @override
+  State<RecurringBooking> createState() => _RecurringBookingState();
+}
+
+class _RecurringBookingState extends State<RecurringBooking> {
   final List<String> timeSlots = [
     "08:00 AM",
     "09:00 AM",
@@ -24,6 +30,15 @@ class RecurringBooking extends StatelessWidget {
     "05:00 PM"
   ];
 
+  final TextEditingController instructionsController = TextEditingController();
+
+  final TextEditingController summaryController = TextEditingController();
+  @override
+  void initState() {
+      final cubit = context.read<RecurringBookingCubit>();
+    cubit.initializeCalendarState();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,6 +66,8 @@ class RecurringBooking extends StatelessWidget {
           final cubit = context.read<RecurringBookingCubit>();
           if (state is RecurringBookingCalendarState) {
             return CalendarScreenWidget(
+              summaryController: summaryController,
+              instructionsController: instructionsController,
               isRecurring: true,
               bookingType: BookingType.calendar,
               selectedTime: state.selectedTimeFromCalendar,
@@ -88,8 +105,7 @@ class RecurringBooking extends StatelessWidget {
                       );
                       return;
                     }
-                    if (state.weekdays == null ||
-                        state.weekdays!.isEmpty) {
+                    if (state.weekdays == null || state.weekdays!.isEmpty) {
                       SnackBarHelper.show(
                         context,
                         "Please select a weekday for recurrence.",
@@ -104,6 +120,8 @@ class RecurringBooking extends StatelessWidget {
                     arguments: {
                       'selectedDate': selectedDate,
                       'selectedTime': selectedTime,
+                      'instructions': instructionsController.text,
+                      'summary': summaryController.text,
                     },
                   );
                 }

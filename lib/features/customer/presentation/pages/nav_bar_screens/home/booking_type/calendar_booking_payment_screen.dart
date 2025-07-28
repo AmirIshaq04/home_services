@@ -13,12 +13,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class CalendarBookingPaymentScreen extends StatelessWidget {
   final DateTime selectedDate;
   final String selectedTime;
-
-  const CalendarBookingPaymentScreen({
-    super.key,
-    required this.selectedDate,
-    required this.selectedTime,
-  });
+  final String instructions;
+  const CalendarBookingPaymentScreen(
+      {super.key,
+      required this.selectedDate,
+      required this.selectedTime,
+      required this.instructions});
 
   @override
   Widget build(BuildContext context) {
@@ -31,12 +31,11 @@ class CalendarBookingPaymentScreen extends StatelessWidget {
                   backgroundColor: PrimaryColors.lightGray);
             } else if (state is CreatePaymentIntentSuccess) {
               context.read<CalendarBookingCubit>().createCalendarBooking(
-                    customerId: "68402277fce24cc36309de4c",
-                    providerId: "685906991d26d5bd7157c34f",
+                    providerId: "688769eddd0c6204457bdb6f",
                     serviceId: "684fc57e18570a5c20a31e4e",
                     type: "calendar",
                     startTime: selectedTime,
-                    instructions: "from mobile",
+                    instructions: instructions,
                     startDate: selectedDate,
                     endDate: selectedDate,
                     amount: "20",
@@ -107,8 +106,8 @@ class CalendarBookingPaymentScreen extends StatelessWidget {
                                     .startStripePayment(
                                       serviceId: "684fc57e18570a5c20a31e4e",
                                       amount: "202.00",
-                                      userId: "685906031d26d5bd7157c346",
-                                      providerId: "685906991d26d5bd7157c34f",
+                                    
+                                      providerId: "688769eddd0c6204457bdb6f",
                                     );
                               },
                             );

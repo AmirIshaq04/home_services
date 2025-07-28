@@ -12,6 +12,7 @@ class RecurringBookingModel {
   final String amount;
   final String stripePaymentIntentId;
   final RecurringDetailsModel? recurringDetails;
+  final String summary;
 
   RecurringBookingModel({
     required this.customerId,
@@ -25,6 +26,7 @@ class RecurringBookingModel {
     required this.amount,
     required this.stripePaymentIntentId,
     this.recurringDetails,
+    required this.summary,
   });
 
   factory RecurringBookingModel.fromJson(Map<String, dynamic> json) {
@@ -42,6 +44,7 @@ class RecurringBookingModel {
       recurringDetails: json['recurringDetails'] != null
           ? RecurringDetailsModel.fromJson(json['recurringDetails'])
           : null,
+      summary: json['summary'],
     );
   }
 
@@ -58,6 +61,7 @@ class RecurringBookingModel {
       "instructions": instructions,
       "stripePaymentIntentId": stripePaymentIntentId,
       "recurringDetails": recurringDetails?.toJson(),
+      "summary": summary,
     };
   }
 }

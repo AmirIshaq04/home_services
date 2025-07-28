@@ -226,9 +226,10 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> _checkAuthAndNavigate() async {
     try {
       final stored = StorageService.getValue<String>(StorageKeys.user);
+      //final stored = StorageService.getValue<String>(StorageKeys.user);
       if (stored != null) {
         final userMap = jsonDecode(stored) as Map<String, dynamic>;
-        final user = User.fromJson(userMap);
+        final user = UserModel.fromJson(userMap);
 
         if (user.accountType == 'customer') {
           navigationService.replaceAll(name: Routes.CUSTOMERNAVBAR);
