@@ -105,7 +105,7 @@ abstract class Routes {
   static const DEACTIVATEACCOUNT = '/deactivateAccount';
   static const CALENDARBOOKINGSCREEN = '/calendarBookingScreen';
   static const MESSAGE = '/message';
-  static const SENDREQUESTSCREEN = '/sendRequestScreen';
+  static const CREATETASKSCREEN = '/sendRequestScreen';
   static const SENDREQUESTSUCCESS = '/sedRequestSuccess';
   static const SUBSCRIPTIONSCREEN = '/subscriptionScreen';
   static const SENDQOUTEBID = '/sendQuoteBid';
@@ -182,7 +182,7 @@ abstract class RouteServices {
     Routes.DEACTIVATEACCOUNT: (context) => DeactivateAccount(),
     Routes.CALENDARBOOKINGSCREEN: (context) => CalendarBookingScreen(),
     Routes.MESSAGE: (context) => MessageScreen(),
-    Routes.SENDREQUESTSCREEN: (context) => SendRequestScreen(),
+    Routes.CREATETASKSCREEN: (context) => SendRequestScreen(),
     Routes.SENDREQUESTSUCCESS: (context) => SendRequestSuccess(),
     Routes.SUBSCRIPTIONSCREEN: (context) => SubscriptionScreen(),
     Routes.SENDQOUTEBID: (context) => SendQuoteBid(),

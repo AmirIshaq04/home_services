@@ -1,4 +1,6 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
+import 'package:beatask_flutter/core/routes/routes_service.dart';
+import 'package:beatask_flutter/core/services/navigation/navigation.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
 import 'package:beatask_flutter/core/widgets/custom_image_view.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/nav_bar_cubit.dart';
@@ -31,7 +33,9 @@ class CustomerNavbar extends StatelessWidget {
             backgroundColor: PrimaryColors.darkGreenColor,
             shape: CircleBorder(),
             child: ImageView(Assets.images.userProfile.briefcase),
-            onPressed: () {},
+            onPressed: () {
+              navigationService.to(name: Routes.CREATETASKSCREEN);
+            },
           ),
           backgroundColor: PrimaryColors.whiteColor,
           floatingActionButtonLocation:

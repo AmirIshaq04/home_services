@@ -12,26 +12,30 @@ class CreateJobsLoading extends CreateJobsState {}
 class CreateJobsSuccess extends CreateJobsState {
   final String categoryId;
   final String description;
+  final String customerId;
 
   CreateJobsSuccess({
     required this.categoryId,
     required this.description,
+    required this.customerId,
   });
 
   CreateJobsSuccess copyWith({
     String? categoryId,
     String? description,
+    String? customerId,
   }) {
     return CreateJobsSuccess(
-      categoryId: categoryId ?? this.categoryId,
-      description: description ?? this.description,
-    );
+        categoryId: categoryId ?? this.categoryId,
+        description: description ?? this.description,
+        customerId: customerId ?? this.customerId);
   }
 
   @override
   List<Object?> get props => [
         categoryId,
         description,
+        customerId
       ];
 }
 

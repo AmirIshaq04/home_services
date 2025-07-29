@@ -1,5 +1,4 @@
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
-import 'package:beatask_flutter/features/customer/presentation/bloc/booking/instant_booking/instant_booking_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/payment_method_widget.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_cubit.dart';
 import 'package:beatask_flutter/features/stripe_feature/presentation/bloc/create_payment_intent/create_payment_intent_state.dart';

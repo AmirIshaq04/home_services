@@ -7,7 +7,6 @@ import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_cubit.dart';
 import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
-import 'package:beatask_flutter/features/notifications/presentation/bloc/send/send_notifications_cubit.dart';
 import 'package:beatask_flutter/features/widgets/custom_app_bar.dart';
 import 'package:beatask_flutter/features/widgets/snack_bar_helper.dart';
 import 'package:beatask_flutter/gen/assets.gen.dart';
@@ -35,10 +34,13 @@ class _SendRequestScreenState extends State<SendRequestScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffF8F8F8),
+      backgroundColor: PrimaryColors.grayScaffoldColor,
       appBar: CustomAppBar(
+        backgrounColor: PrimaryColors.whiteColor,
         leadingIcon: Icons.chevron_left,
-        onTap: () {},
+        onTap: () {
+          Navigator.pop(context);
+        },
         leadingIconColor: Color(0xffB8B8B8),
         leadingText: "Back",
         leadingTextStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -68,20 +70,21 @@ class _SendRequestScreenState extends State<SendRequestScreen> {
           child: BlocConsumer<CreateJobsCubit, CreateJobsState>(
               listener: (context, state) {
             if (state is CreateJobsSuccess) {
-              context.read<SendNotificationsCubit>().sendNotification(
-                    toUserId: "685906991d26d5bd7157c34f",
-                    title: "Job Created",
-                    type: "job",
-                    jobId: "job100",
-                    scheduledTime: DateTime.now(),
-                  );
+              // context.read<SendNotificationsCubit>().sendNotification(
+              //       toUserId: "685906991d26d5bd7157c34f",
+              //       title: "Job Created",
+              //       type: "job",
+              //       jobId: "job100",
+              //       scheduledTime: DateTime.now(),
+              //     );
 
-              SnackBarHelper.show(context, "Job created successfully");
+              SnackBarHelper.show(context, "Job created successfully",
+                  backgroundColor: PrimaryColors.whiteColor);
             } else if (state is CreateJobsFailure) {
               SnackBarHelper.show(
                 context,
                 state.error,
-                backgroundColor: PrimaryColors.lightGray,
+                backgroundColor: PrimaryColors.whiteColor,
               );
             }
           }, builder: (context, state) {
@@ -97,6 +100,7 @@ class _SendRequestScreenState extends State<SendRequestScreen> {
                       categoryId: _selectedCategoryId!,
                       description: description,
                     );
+                descriptionController.clear();
               },
               height: context.height * 0.040,
               outerPadding: EdgeInsets.zero,
@@ -109,7 +113,7 @@ class _SendRequestScreenState extends State<SendRequestScreen> {
                     color: PrimaryColors.whiteColor,
                   ),
               borderColor:
-                  isLoading ? Colors.grey: PrimaryColors.darkGreenColor,
+                  isLoading ? Colors.grey : PrimaryColors.darkGreenColor,
               padding: EdgeInsets.symmetric(horizontal: 11.0, vertical: 0),
             );
           }),
@@ -131,10 +135,12 @@ class _SendRequestScreenState extends State<SendRequestScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Gap(30),
-        ImageView(
-          Assets.images.userProfile.facetimeMeeting.path,
-          height: context.height * 0.2,
-        ).center(),
+        Center(
+          child: ImageView(
+            Assets.images.userProfile.facetimeMeeting.path,
+            height: context.height * 0.2,
+          ),
+        ),
         Gap(15),
         Text(
           "Request a Service",
