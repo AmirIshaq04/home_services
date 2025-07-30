@@ -100,6 +100,8 @@ class AddServiceFormState extends AddServiceState {
   final String? experienceError;
   final String? priceError;
   final String? discountError;
+  final File? serviceImage;
+  final File? certificate;
 
   AddServiceFormState({
     this.categories = const [],
@@ -111,6 +113,8 @@ class AddServiceFormState extends AddServiceState {
     this.selectedSkill = const [],
     this.skillOptions = const [],
     this.selectedCategoryName,
+    this.serviceImage,
+    this.certificate,
   });
 
   AddServiceFormState copyWith({
@@ -123,6 +127,8 @@ class AddServiceFormState extends AddServiceState {
     String? selectedCategory,
     List<String>? selectedSkill,
     List<String>? skillOptions,
+    File? serviceImage,
+    File? certificate,
   }) {
     return AddServiceFormState(
       selectedCategoryName: selectedCategoryName ?? this.selectedCategoryName,
@@ -134,6 +140,8 @@ class AddServiceFormState extends AddServiceState {
       experienceError: experienceError,
       priceError: priceError,
       discountError: discountError,
+      serviceImage: serviceImage ?? this.serviceImage,
+      certificate: certificate ?? this.certificate,
     );
   }
 
@@ -148,7 +156,18 @@ class AddServiceFormState extends AddServiceState {
         priceError,
         experienceError,
         isAvailable,
+        serviceImage,
+        certificate
       ];
+}
+
+class AddServiceAvailabilityUpdated extends AddServiceState {
+  final bool isAvailable;
+
+  AddServiceAvailabilityUpdated(this.isAvailable);
+
+  @override
+  List<Object?> get props => [isAvailable];
 }
 
 class AddserviceFailure extends AddServiceState {

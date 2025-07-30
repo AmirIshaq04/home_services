@@ -175,23 +175,17 @@ class _NewServiceState extends State<NewService> {
           Fluttertoast.showToast(msg: state.message);
         } else if (state is AddServiceSuccess) {
           Fluttertoast.showToast(msg: "Service added successfully!");
+          Future.delayed(Duration(milliseconds: 500), () {
+            context.read<AddServiceCubit>().resetForm();
+          });
         }
       },
       builder: (context, state) {
         final cubit = context.read<AddServiceCubit>();
-        AddServiceFormState? formState;
-        if (state is AddServiceFormState) {
-          formState = state;
-        } else if (state is AddServiceSuccess) {
-          formState = AddServiceFormState(
-            selectedCategory: state.serviceCategory,
-            selectedSkill: state.relevantSkills,
-            skillOptions: cubit.categorySkillsMap[state.serviceCategory] ?? [],
-          );
-        } else {
-          formState = AddServiceFormState();
-        }
         final isLoading = state is AddServiceLoading;
+        final formState =
+            state is AddServiceFormState ? state : AddServiceFormState();
+
         return Stack(
           children: [
             SingleChildScrollView(
@@ -248,7 +242,9 @@ class _NewServiceState extends State<NewService> {
                       scale: 0.7,
                       child: Switch(
                         value: formState.isAvailable,
-                        onChanged: cubit.availability,
+                        onChanged: (value) {
+                          context.read<AddServiceCubit>().availability(value);
+                        },
                         activeTrackColor: PrimaryColors.darkGreenColor,
                         activeColor: PrimaryColors.whiteColor,
                         inactiveTrackColor: PrimaryColors.lightGray,
@@ -471,28 +467,41 @@ class _NewServiceState extends State<NewService> {
                   ?.copyWith(fontSize: 16, color: PrimaryColors.darkPurple),
             ),
             const Gap(15),
-            Text(
-              "Upload Service Image",
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: PrimaryColors.selectPaymentTextColor,
-                    fontSize: 15,
-                  ),
-            ),
-            const Gap(10),
-            UploadingWidget(
-              onTap: () => _pickImage(context),
-            ),
-            const Gap(15),
-            Text(
-              "Certificate of Service",
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: PrimaryColors.selectPaymentTextColor,
-                    fontSize: 15,
-                  ),
-            ),
-            const Gap(10),
-            UploadingWidget(
-              onTap: () => _pickFile(context),
+            BlocBuilder<AddServiceCubit, AddServiceState>(
+              builder: (context, state) {
+                if (state is AddServiceFormState) {
+                  return Column(
+                    children: [
+                      Text(
+                        "Upload Service Image",
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: PrimaryColors.selectPaymentTextColor,
+                              fontSize: 15,
+                            ),
+                      ),
+                      const Gap(10),
+                      UploadingWidget(
+                        file: state.serviceImage,
+                        onTap: () => _pickImage(context),
+                      ),
+                      const Gap(15),
+                      Text(
+                        "Certificate of Service",
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: PrimaryColors.selectPaymentTextColor,
+                              fontSize: 15,
+                            ),
+                      ),
+                      const Gap(10),
+                      UploadingWidget(
+                        file: state.certificate,
+                        onTap: () => _pickFile(context),
+                      ),
+                    ],
+                  );
+                }
+                return const SizedBox.shrink();
+              },
             ),
             const Gap(15),
             Text(

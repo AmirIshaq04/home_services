@@ -17,7 +17,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
 
   AddServiceCubit(
     this._usecase,
-  ) : super(AddServiceInitial());
+  ) : super(AddServiceFormState());
   File? _serviceImage;
   File? _certificate;
   bool get hasImage => _serviceImage != null;
@@ -152,8 +152,12 @@ class AddServiceCubit extends Cubit<AddServiceState> {
         isAvailable: value,
       ));
     } else if (current is AddServiceSuccess) {
-      emit(current.copyWith(isAvailable: value));
+      emit(AddServiceAvailabilityUpdated(value));
     }
+  }
+
+  void resetForm() {
+    emit(AddServiceFormState());
   }
 
   void selectedCategory(String categoryId) {
@@ -178,10 +182,18 @@ class AddServiceCubit extends Cubit<AddServiceState> {
 
   void addImage(File image) {
     _serviceImage = image;
+    final current = state;
+    if (current is AddServiceFormState) {
+      emit(current.copyWith(serviceImage: image));
+    }
   }
 
   void addCertificate(File certificate) {
     _certificate = certificate;
+    final current = state;
+    if (current is AddServiceFormState) {
+      emit(current.copyWith(certificate: certificate));
+    }
   }
 
   bool prepareServiceData(
