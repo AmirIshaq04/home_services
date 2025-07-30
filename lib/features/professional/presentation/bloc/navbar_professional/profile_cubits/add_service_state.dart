@@ -95,7 +95,7 @@ class AddServiceFormState extends AddServiceState {
   final List<String> categories;
   final String? selectedCategory;
   final bool isAvailable;
-  final String? selectedSkill;
+  final List<String>? selectedSkill;
   final List<String> skillOptions;
   final String? experienceError;
   final String? priceError;
@@ -108,7 +108,7 @@ class AddServiceFormState extends AddServiceState {
     this.isAvailable = true,
     this.discountError,
     this.selectedCategory,
-    this.selectedSkill,
+    this.selectedSkill = const [],
     this.skillOptions = const [],
     this.selectedCategoryName,
   });
@@ -121,7 +121,7 @@ class AddServiceFormState extends AddServiceState {
     String? priceError,
     String? discountError,
     String? selectedCategory,
-    String? selectedSkill,
+    List<String>? selectedSkill,
     List<String>? skillOptions,
   }) {
     return AddServiceFormState(

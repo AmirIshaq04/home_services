@@ -19,6 +19,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:gap/gap.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:multi_select_flutter/multi_select_flutter.dart';
 
 class NewService extends StatefulWidget {
   const NewService({super.key});
@@ -62,7 +63,6 @@ class _NewServiceState extends State<NewService> {
   String? _selectedCategoryId;
   @override
   void initState() {
-    context.read<ShowCategoriesCubit>().showCategories();
     super.initState();
   }
 
@@ -144,7 +144,7 @@ class _NewServiceState extends State<NewService> {
                 return;
               }
               cubit.addNewService(
-                categoryId: addServiceState.selectedCategory!, 
+                categoryId: addServiceState.selectedCategory!,
                 isAvailable: addServiceState.isAvailable,
                 pricingType: "hourly",
                 serviceName: serviceName,
@@ -185,7 +185,7 @@ class _NewServiceState extends State<NewService> {
         } else if (state is AddServiceSuccess) {
           formState = AddServiceFormState(
             selectedCategory: state.serviceCategory,
-            selectedSkill: state.relevantSkills.first,
+            selectedSkill: state.relevantSkills,
             skillOptions: cubit.categorySkillsMap[state.serviceCategory] ?? [],
           );
         } else {
@@ -343,8 +343,7 @@ class _NewServiceState extends State<NewService> {
                     final selectedCategory = categories.firstWhere(
                       (cat) => cat.id == newCategoryId,
                     );
-                    cubit.selectedCategory(selectedCategory
-                        .id); 
+                    cubit.selectedCategory(selectedCategory.id);
                   },
                 );
               }
@@ -359,58 +358,48 @@ class _NewServiceState extends State<NewService> {
                   ),
             ),
             const Gap(10),
-            DropdownButtonFormField<String>(
-              dropdownColor: PrimaryColors.whiteColor,
-              focusColor: PrimaryColors.whiteColor,
-              icon: Icon(
-                Icons.expand_more,
-                color: PrimaryColors.paymentFeeColor,
-              ),
-              hint: Text(
-                'Choose Skills',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: PrimaryColors.paymentFeeColor,
-                    ),
-              ),
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: PrimaryColors.whiteColor,
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                  borderSide: BorderSide(
-                    color: PrimaryColors.lightGray,
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: formState.skillOptions.isEmpty ? () {} : null,
+              child: AbsorbPointer(
+                absorbing: formState.skillOptions.isEmpty,
+                child: MultiSelectDialogField<String>(
+                  backgroundColor: PrimaryColors.whiteColor,
+                  chipDisplay: MultiSelectChipDisplay.none(),
+                  items: formState.skillOptions
+                      .map((skill) => MultiSelectItem<String>(skill, skill))
+                      .toList(),
+                  title: Text(
+                    "Choose Skills",
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(color: PrimaryColors.fullBlack),
                   ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                  borderSide: BorderSide(
-                    color: PrimaryColors.lightGray,
-                  ),
-                ),
-                hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: PrimaryColors.darkBlack,
+                  selectedColor: PrimaryColors.paymentFeeColor,
+                  decoration: BoxDecoration(
+                    color: PrimaryColors.whiteColor,
+                    borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                    border: Border.all(
+                      color: PrimaryColors.lightGray,
                     ),
-                border: OutlineInputBorder(),
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-              ),
-              value: formState.selectedSkill,
-              items: formState.skillOptions.map((skill) {
-                return DropdownMenuItem<String>(
-                  value: skill,
-                  child: Text(
-                    skill,
+                  ),
+                  buttonIcon: Icon(
+                    Icons.expand_more,
+                    color: PrimaryColors.paymentFeeColor,
+                  ),
+                  buttonText: Text(
+                    "Choose Skills",
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: PrimaryColors.paymentFeeColor,
                         ),
                   ),
-                );
-              }).toList(),
-              onChanged: (newValue) {
-                if (newValue != null) {
-                  cubit.selectSkill(newValue);
-                }
-              },
+                  initialValue: formState.selectedSkill ?? [],
+                  onConfirm: (List<String> selected) {
+                    cubit.selectMultipleSkills(selected);
+                  },
+                ),
+              ),
             ),
             const Gap(15),
             Text(

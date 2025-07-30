@@ -22,7 +22,8 @@ class ServiceListing extends StatefulWidget {
 class _ServiceListingState extends State<ServiceListing> {
   @override
   void initState() {
-    context.read<GetServicesCubit>().getServices();
+
+ 
     super.initState();
   }
 

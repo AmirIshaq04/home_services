@@ -166,14 +166,14 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     emit(AddServiceFormState(
       selectedCategory: categoryId,
       skillOptions: skills,
-      selectedSkill: null,
+      selectedSkill: [],
       isAvailable: isAvailable,
     ));
   }
 
-  void selectSkill(String skill) {
+  void selectMultipleSkills(List<String> skills) {
     final current = state as AddServiceFormState;
-    emit(current.copyWith(selectedSkill: skill));
+    emit(current.copyWith(selectedSkill: skills));
   }
 
   void addImage(File image) {
@@ -196,8 +196,13 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       re}) {
     final current = state;
     if (current is AddServiceFormState) {
-      if (current.selectedCategory == null || current.selectedSkill == null) {
-        emit(AddserviceFailure(message: "Please select category and skill"));
+      // if (current.selectedCategory == null || current.selectedSkill == null) {
+      //   emit(AddserviceFailure(message: "Please select category and skill"));
+      //   return false;
+      // }
+      if (current.selectedCategory == null || current.selectedSkill!.isEmpty) {
+        emit(AddserviceFailure(
+            message: "Please select category and at least one skill"));
         return false;
       }
 
@@ -257,14 +262,14 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     }
 
     final formState = state as AddServiceFormState;
-    
+
     final model = AddServiceModel(
       categoryId: categoryId,
       userId: userId,
       pricingType: pricingType,
       serviceName: serviceName,
       serviceCategory: formState.selectedCategory!,
-      relevantSkills: [formState.selectedSkill!],
+      relevantSkills: formState.selectedSkill!,
       experience: experience,
       pricing: pricing,
       discountedPrice: discountedPrice,
