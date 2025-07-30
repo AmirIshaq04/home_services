@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 
 class AddServiceModel {
+  final String categoryId;
   final String serviceName;
   final String pricingType;
   final String serviceCategory;
@@ -17,6 +18,7 @@ class AddServiceModel {
   final bool isAvailable;
 
   AddServiceModel({
+    required this.categoryId,
     required this.serviceName,
     required this.serviceCategory,
     required this.relevantSkills,
@@ -33,6 +35,7 @@ class AddServiceModel {
 
   Future<FormData> toFormData() async {
     return FormData.fromMap({
+      "categoryId": categoryId,
       "userId": userId,
       "pricingType": pricingType,
       "serviceName": serviceName,

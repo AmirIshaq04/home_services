@@ -1,6 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:beatask_flutter/core/common/constants/storage_keys.dart';
 import 'package:beatask_flutter/core/services/navigation/navigation.dart';
+import 'package:beatask_flutter/core/services/storage/storage.dart';
+import 'package:beatask_flutter/features/auth/data/models/user_model.dart';
 import 'package:beatask_flutter/features/professional/data/models/add_services_models.dart';
 import 'package:beatask_flutter/features/professional/domain/usecases/add_service_usecase.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/profile_cubits/add_service_state.dart';
@@ -13,15 +17,13 @@ class AddServiceCubit extends Cubit<AddServiceState> {
 
   AddServiceCubit(
     this._usecase,
-  ) : super(AddServiceInitial()) {
-    selectedCategory("Home Improvement");
-  }
+  ) : super(AddServiceInitial());
   File? _serviceImage;
   File? _certificate;
   bool get hasImage => _serviceImage != null;
   bool get hasCertificate => _certificate != null;
   final Map<String, List<String>> categorySkillsMap = {
-    'Home Improvement': [
+    '68891c085994cb3f0b78e740': [
       'Residential Cleaning Services',
       'Lawn Care and Trimming',
       'Interior Decorating and Design',
@@ -32,7 +34,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       'Appliance Setup and Installation',
       'Appliance Maintenance and Repair',
     ],
-    'Wellness': [
+    '68891d595994cb3f0b78e742': [
       'Fitness Coaching',
       'Personal Development Coaching',
       'Yoga Sessions',
@@ -44,14 +46,14 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       'Rehabilitation Therapy',
       'Mental Health Therapy and Counseling',
     ],
-    'Pets': [
+    '68891d9d5994cb3f0b78e744': [
       'Dog Walking',
       'Pet Sitting',
       'Grooming',
       'Dog Daycare',
       'Dog Training',
     ],
-    'Business': [
+    '68891e1b5994cb3f0b78e746': [
       'Accounting',
       'Corporate Law Attorney',
       'Business Tax Preparation',
@@ -63,7 +65,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       'Personal Financial Planning',
       'Real Estate Attorney',
     ],
-    'IT and Graphic Design': [
+    '68891e7c5994cb3f0b78e748': [
       'Animation',
       'Graphic Design',
       'Logo Design',
@@ -73,7 +75,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       'Web Design',
       'Writing and Editing Services',
     ],
-    'Events': [
+    '6889207043d3c1d594147eae': [
       'DJ',
       'Wedding planner',
       'Wedding and Event Catering',
@@ -93,7 +95,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       'Wedding and Event Venue Rental',
       'Wedding and Event Videography',
     ],
-    'Lessons': [
+    '688920e443d3c1d594147eb0': [
       'Singing',
       'Piano',
       'Personal Self-Defense Training',
@@ -106,7 +108,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       'Language Lessons',
       'Test Preparation Services',
     ],
-    'Legal': [
+    '688921a343d3c1d594147eb4': [
       'Business Law',
       'Contract Negotiation',
       'Legal Interpretation',
@@ -125,7 +127,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       'Traffic Violations',
       'Wills and Trusts',
     ],
-    'Troubleshooting and Repair': [
+    '688921f643d3c1d594147eb6': [
       'Computer Troubleshooting',
       'Data Retrieval',
       'Mobile Device Repair',
@@ -134,7 +136,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
       'Appliance Setup',
       'Network Support',
     ],
-    'Personal': [
+    '6889222643d3c1d594147eb8': [
       'CV writing',
       'House and Dog sitter',
       'Private Investigation',
@@ -154,15 +156,15 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     }
   }
 
-  void selectedCategory(String category) {
-    final skills = categorySkillsMap[category] ?? [];
+  void selectedCategory(String categoryId) {
+    final skills = categorySkillsMap[categoryId] ?? [];
     final current = state;
     bool isAvailable = true;
     if (current is AddServiceFormState) {
       isAvailable = current.isAvailable;
     }
     emit(AddServiceFormState(
-      selectedCategory: category,
+      selectedCategory: categoryId,
       skillOptions: skills,
       selectedSkill: null,
       isAvailable: isAvailable,
@@ -219,8 +221,27 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     required double discountedPrice,
     required String description,
     required bool isAvailable,
-    required String userId,
+    required String categoryId,
   }) async {
+    final savedUserString = StorageService.getValue(StorageKeys.user);
+
+    if (savedUserString == null) {
+      throw Exception('No user data found in storage');
+    }
+
+    final decodedJson = jsonDecode(savedUserString);
+
+    if (decodedJson is! Map<String, dynamic>) {
+      throw Exception('Invalid user data in storage');
+    }
+
+    final userModel = UserModel.fromJson(decodedJson);
+
+    if (userModel.user == null || userModel.user?.id == null) {
+      throw Exception('User info is incomplete in stored user model');
+    }
+
+    final userId = userModel.user!.id!;
     final progress = ProgressHUD.of(navigationService.context);
     if (!prepareServiceData(
       userId: userId,
@@ -234,8 +255,11 @@ class AddServiceCubit extends Cubit<AddServiceState> {
     )) {
       return;
     }
+
     final formState = state as AddServiceFormState;
+    
     final model = AddServiceModel(
+      categoryId: categoryId,
       userId: userId,
       pricingType: pricingType,
       serviceName: serviceName,
@@ -258,6 +282,7 @@ class AddServiceCubit extends Cubit<AddServiceState> {
         progress?.dismiss();
         if (response.statusCode == 201 && isSuccess) {
           emit(AddServiceSuccess(
+            categoryId: categoryId,
             userId: userId,
             pricingType: pricingType,
             isAvailable: isAvailable,

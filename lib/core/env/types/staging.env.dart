@@ -3,12 +3,12 @@ import 'package:beatask_flutter/core/env/environment.dart';
 class Staging extends Environment {
   @override
   String apiUrl() {
-    return "https://6941bb83a6d2.ngrok-free.app/api";
+    return "https://fc5c030da61c.ngrok-free.app/api";
   }
 
   @override
   String socketUrl() {
-    return "https://6941bb83a6d2.ngrok-free.app";
+    return "https://fc5c030da61c.ngrok-free.app";
   }
 
   @override

@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:beatask_flutter/core/common/theme/border_radius.dart';
 import 'package:beatask_flutter/core/common/theme/primary_colors.dart';
 import 'package:beatask_flutter/core/utils/extensions.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_cubit.dart';
+import 'package:beatask_flutter/features/customer/presentation/bloc/nav_bar/home/show_categories/show_categories_state.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/order_status_button.dart';
 import 'package:beatask_flutter/features/customer/presentation/widgets/profile_setup_textfield.dart';
 import 'package:beatask_flutter/features/professional/presentation/bloc/navbar_professional/professional_profile_edit_cubit.dart';
@@ -18,13 +20,22 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:gap/gap.dart';
 import 'package:image_picker/image_picker.dart';
 
-class NewService extends StatelessWidget {
-  NewService({super.key});
+class NewService extends StatefulWidget {
+  const NewService({super.key});
 
+  @override
+  State<NewService> createState() => _NewServiceState();
+}
+
+class _NewServiceState extends State<NewService> {
   final TextEditingController serviceNameController = TextEditingController();
+
   final TextEditingController experience = TextEditingController();
+
   final TextEditingController servicePrice = TextEditingController();
+
   final TextEditingController discountedPrice = TextEditingController();
+
   final TextEditingController description = TextEditingController();
 
   Future<void> _pickImage(BuildContext context) async {
@@ -46,6 +57,13 @@ class NewService extends StatelessWidget {
       final file = File(result.files.single.path!);
       cubit.addCertificate(file);
     }
+  }
+
+  String? _selectedCategoryId;
+  @override
+  void initState() {
+    context.read<ShowCategoriesCubit>().showCategories();
+    super.initState();
   }
 
   @override
@@ -125,9 +143,8 @@ class NewService extends StatelessWidget {
                     msg: "Discounted price must be less than original price");
                 return;
               }
-              final userId = "685906031d26d5bd7157c346";
               cubit.addNewService(
-                userId: userId,
+                categoryId: addServiceState.selectedCategory!, 
                 isAvailable: addServiceState.isAvailable,
                 pricingType: "hourly",
                 serviceName: serviceName,
@@ -270,59 +287,69 @@ class NewService extends StatelessWidget {
                   ),
             ),
             const Gap(10),
-            DropdownButtonFormField<String>(
-              dropdownColor: PrimaryColors.whiteColor,
-              focusColor: PrimaryColors.whiteColor,
-              icon: Icon(
-                Icons.expand_more,
-                color: PrimaryColors.paymentFeeColor,
-              ),
-              hint: Text(
-                'Select Service Category',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: PrimaryColors.paymentFeeColor,
-                    ),
-              ),
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: PrimaryColors.whiteColor,
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                  borderSide: BorderSide(
-                    color: PrimaryColors.lightGray,
+            BlocBuilder<ShowCategoriesCubit, ShowCategoriesState>(
+                builder: (context, state) {
+              if (state is ShowCategoriesLoaded) {
+                final categories = state.categories;
+                return DropdownButtonFormField<String>(
+                  dropdownColor: PrimaryColors.whiteColor,
+                  focusColor: PrimaryColors.whiteColor,
+                  icon: Icon(
+                    Icons.expand_more,
+                    color: PrimaryColors.paymentFeeColor,
                   ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: AppBorderRadius.BORDER_RADIUS_8,
-                  borderSide: BorderSide(
-                    color: PrimaryColors.lightGray,
-                  ),
-                ),
-                hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: PrimaryColors.darkBlack,
-                    ),
-                border: OutlineInputBorder(),
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-              ),
-              value: formState.selectedCategory,
-              items: cubit.categorySkillsMap.keys.map((category) {
-                return DropdownMenuItem<String>(
-                  value: category,
-                  child: Text(
-                    category,
+                  hint: Text(
+                    'Select Service Category',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: PrimaryColors.paymentFeeColor,
                         ),
                   ),
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: PrimaryColors.whiteColor,
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                      borderSide: BorderSide(
+                        color: PrimaryColors.lightGray,
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: AppBorderRadius.BORDER_RADIUS_8,
+                      borderSide: BorderSide(
+                        color: PrimaryColors.lightGray,
+                      ),
+                    ),
+                    hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: PrimaryColors.darkBlack,
+                        ),
+                    border: OutlineInputBorder(),
+                    contentPadding:
+                        EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                  ),
+                  value: _selectedCategoryId,
+                  items: categories.map((category) {
+                    return DropdownMenuItem<String>(
+                      value: category.id,
+                      child: Text(
+                        category.name,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: PrimaryColors.paymentFeeColor,
+                            ),
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: (newCategoryId) {
+                    _selectedCategoryId = newCategoryId;
+                    final selectedCategory = categories.firstWhere(
+                      (cat) => cat.id == newCategoryId,
+                    );
+                    cubit.selectedCategory(selectedCategory
+                        .id); 
+                  },
                 );
-              }).toList(),
-              onChanged: (newValue) {
-                if (newValue != null) {
-                  cubit.selectedCategory(newValue);
-                }
-              },
-            ),
+              }
+              return SizedBox.shrink();
+            }),
             const Gap(15),
             Text(
               "Relevant Skills",
