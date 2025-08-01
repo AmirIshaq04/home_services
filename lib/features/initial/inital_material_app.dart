@@ -40,7 +40,9 @@ class InitialMaterialApp extends StatelessWidget {
         themeMode: ThemeHelper.getTheme(),
         theme: ThemeHelper.lightThemeData,
         darkTheme: ThemeHelper.darkThemeData,
-        home: SplashScreen(),
+        home: 
+       // SubscriptionScreen(),
+        SplashScreen(),
        // ProfessionalNavbar(),
        // PasswordUpdated(),
         //ResetPasswordScreen(),
